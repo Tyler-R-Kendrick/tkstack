@@ -464,7 +464,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "0fa8d1f662f9a2341c858497fe3a031a7091b1f1"
+          "oid": "5843e5bef1bdb22b942426e46f6f3f998e0bf892"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -525,8 +525,8 @@
           "oid": "c388ab78669494b9e1a5f96b72131d33b450de6d"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Added standing impacted-only test rule to installed steering instructions, Cursor rule, and AGENTS.md without changing installer flags, catalog layout, or doc-check workflow"
+      "no_doc_impact": false,
+      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
     },
     "documentation": {
       "docs": {
@@ -546,7 +546,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "742b20d017f7ad43ffc6aaae8cb381cc5c2487ec"
+          "oid": "ad991fb857e54804c64eeb726307e12d384333ac"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -695,7 +695,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "727ab37dcd601029d4ed191d68aa7ab2ea514d5b"
+          "oid": "a5939448ae3688661b67ea4992933a662442a2b8"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -771,7 +771,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Reviewed the Evalify test fixture version update and existing test documentation"
+      "reason": "Reviewed the Landmines integration test and its risk record; documentation process unchanged"
     },
     "execution": {
       "docs": {
@@ -818,7 +818,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "0fa8d1f662f9a2341c858497fe3a031a7091b1f1"
+          "oid": "5843e5bef1bdb22b942426e46f6f3f998e0bf892"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -875,8 +875,8 @@
           "oid": "7cf7a807db4722209d13d6707a6126584c123cb1"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Added standing impacted-only test rule to installed steering instructions, Cursor rule, and AGENTS.md without changing installer flags, catalog layout, or doc-check workflow"
+      "no_doc_impact": false,
+      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
     },
     "skills": {
       "docs": {
@@ -906,7 +906,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "0fa8d1f662f9a2341c858497fe3a031a7091b1f1"
+          "oid": "5843e5bef1bdb22b942426e46f6f3f998e0bf892"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -3171,8 +3171,8 @@
           "oid": "eedb5eeac337b0464b53436c21d9ed340743674c"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Reviewed Evalify runtime pin and corrected its versioned reference for Promptfoo 0.126.0"
+      "no_doc_impact": false,
+      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
     }
   },
   "object_format": "sha1",

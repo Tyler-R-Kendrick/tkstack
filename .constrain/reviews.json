@@ -313,9 +313,9 @@
     "overlap": "Decision algebra uses controlled receipts; live benchmark/provider execution is intentionally outside this offline gate."
   },
   "tests/test_install.py": {
-    "sha256": "838c578ca7d1636bc0e3267d449eb48c1640dff557086a1fc88c7d0ae4565462",
+    "sha256": "77deb3330b2e1b33da85f8699d767bd8fc6f7536ce6d2e5018463a9fa089f64d",
     "risk": "Stale sources, incompatible Python, failed updates, missing generations, wrong workspaces or destructive reapply can misconfigure consumers or overwrite files.",
-    "oracle": "Exercise source and alias selection, interpreter constraints, update rollback and concurrency, missing-generation uninstall, Landmines rules, owned links, Codex discovery, Git gates and Serena argv/cwd. Verify scratch installation, ignore policy, check failure and preservation across reapply. Mutants cover rollback, interpreters and storage policy.",
+    "oracle": "Exercise source and alias selection, interpreter constraints, update rollback and concurrency, missing-generation uninstall, Landmines rules, owned links, Codex discovery, Git gates and Serena argv/cwd. Verify scratch installation, ignore policy, check failure and preservation across reapply. Mutants cover rollback, interpreters and storage policy. Landmines 0.4.0: fixed sleeps and conditional assertions; disabling the latter fails.",
     "kinds": [
       "contract",
       "simulation",

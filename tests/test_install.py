@@ -243,6 +243,7 @@ elif action == 'find':
         fixtures = {
             "bad.test.ts": "import { test } from 'vitest';\ntest('waits', async () => { await new Promise(resolve => setTimeout(resolve, 100)); });\n",
             "transfer.test.ts": "import { test } from 'vitest';\n// This comment should be removed.\ntest('waits again', async () => { await new Promise(resolve => globalThis.setTimeout(resolve, 100)); });\n",
+            "conditional.test.ts": "import { test, expect } from 'vitest';\ntest('conditional', () => { if (process.env.FLAG) expect(1).toBe(1); });\n",
             "good.test.ts": "import { test, expect } from 'vitest';\n// WARNING: Stable public behavior is under test.\ntest('returns', () => { expect(1 + 1).toBe(2); });\n",
             "typed.ts": "export function value(): number { return 1; }\n",
             "misnamed.spec.ts": "import { test, expect } from 'vitest';\ntest('works', () => { expect(1).toBe(1); });\n",
@@ -254,11 +255,9 @@ elif action == 'find':
         report = json.loads(linted.stdout)
         self.assertEqual(report["number_of_files"], len(fixtures))
         self.assertEqual({(item["filename"], item["code"]) for item in report["diagnostics"]}, {
-            ("bad.test.ts", "landmines-testing(no-fixed-sleep)"),
-            ("transfer.test.ts", "landmines-testing(no-fixed-sleep)"),
-            ("transfer.test.ts", "landmines-style(no-comments)"),
-            ("typed.ts", "landmines-types(no-explicit-return-types)"),
-            ("misnamed.spec.ts", "landmines-structure(test-file-names)"),
+            ("bad.test.ts", "landmines(no-fixed-sleep)"),
+            ("transfer.test.ts", "landmines(no-fixed-sleep)"),
+            ("conditional.test.ts", "landmines(no-conditional-expect)"),
         })
         clean = subprocess.run(command + ["good.test.ts"], cwd=self.target, text=True, capture_output=True, timeout=30)
         self.assertEqual(clean.returncode, 0, clean.stderr)

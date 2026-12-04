@@ -44,11 +44,9 @@ cd /absolute/path/to/project
 ```
 
 This selects upstream's recommended configuration, not the project's existing
-Oxlint configuration. Review its broad policies, including restrictions on test
-doubles, comments, file names and return annotations, before adopting it in a
-project-owned config or CI. Installation does not change project files or enable
-a gate. At the time of the November 18, 2026 probe, the latest published release
-was 0.1.0 and did not yet include upstream fixes for MSW 3, certain timer
-callbacks and Vitest config timeouts. A Node 24 probe in a separate temporary
-project reported testing, style, structure and type violations and accepted a
-clean file including an allowed `WARNING:` comment.
+Oxlint configuration. Installation does not change project files or enable a
+gate. In the December 4, 2026 probe, release 0.4.0's recommended config included
+correctness and suspicious rules, including fixed sleeps and conditional
+assertions. Policies for comments, file names and return annotations were in
+separate optional configurations, not the recommended config. Review the
+installed release's rules before adopting them in a project-owned config or CI.
