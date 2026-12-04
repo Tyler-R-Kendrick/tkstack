@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "files": [
+    "requirements/package-lock.json",
+    "requirements/package.json",
+    "scripts/calibrate.cjs",
+    "scripts/contract.json",
+    "scripts/evalify.py",
+    "scripts/json_contract.py",
+    "scripts/package_runtime.py",
+    "scripts/tkstack_state.py"
+  ]
+}

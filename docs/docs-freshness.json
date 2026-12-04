@@ -546,7 +546,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "6eaeb8a512d38ec02b7d76490b0aacad8bbbe014"
+          "oid": "742b20d017f7ad43ffc6aaae8cb381cc5c2487ec"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -599,7 +599,7 @@
         },
         "tests/test_evalify.py": {
           "mode": "100644",
-          "oid": "aa59bfc9a3f676f5b5a14309df68028ed636cee8"
+          "oid": "936b9fa379bc49acc5cf71192b6afd80f507fd02"
         },
         "tests/test_experiment_agent_arm.py": {
           "mode": "100644",
@@ -771,7 +771,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Added standing impacted-only test rule to installed steering instructions, Cursor rule, and AGENTS.md without changing installer flags, catalog layout, or doc-check workflow"
+      "reason": "Reviewed the Evalify test fixture version update and existing test documentation"
     },
     "execution": {
       "docs": {
@@ -1840,7 +1840,7 @@
         },
         "skills/learn/skills/evalify/references/evaluation.md": {
           "mode": "100644",
-          "oid": "76a0fd63de431c23d971b1b1a243ede484485c2f"
+          "oid": "d2bccab5e246e863a4e1b1acc0c46a53c03e156c"
         },
         "skills/learn/skills/evalify/references/execution.md": {
           "mode": "100644",
@@ -1848,11 +1848,11 @@
         },
         "skills/learn/skills/evalify/requirements/package-lock.json": {
           "mode": "100644",
-          "oid": "f66760b41acd4aca68f64117f1a005db3b9483a1"
+          "oid": "71e0a105f23afd828f2e98fb99cb5d6563fbff66"
         },
         "skills/learn/skills/evalify/requirements/package.json": {
           "mode": "100644",
-          "oid": "40f6680e37f4cbc268c6794f36b130c4e52f9411"
+          "oid": "01d0e220faa50897b0562762e716ce644d081ef5"
         },
         "skills/learn/skills/evalify/scripts/calibrate.cjs": {
           "mode": "100644",
@@ -1864,11 +1864,15 @@
         },
         "skills/learn/skills/evalify/scripts/evalify.py": {
           "mode": "100644",
-          "oid": "3f404cec9a912816a5b26bfcf2ea28a8c496b58c"
+          "oid": "2a9d5517f6dec0fd3cd38111448086c8e24dff11"
         },
         "skills/learn/skills/evalify/scripts/json_contract.py": {
           "mode": "100644",
           "oid": "7b12683b116ee4368438b1cffd77cf7c5d504954"
+        },
+        "skills/learn/skills/evalify/scripts/lock-runtime.json": {
+          "mode": "100644",
+          "oid": "a666d23818e3b9a2020e28b3e4085da055706d0e"
         },
         "skills/learn/skills/evalify/scripts/normalization.json": {
           "mode": "100644",
@@ -1892,7 +1896,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "d5b9031754fb222d362a87c7f65cba0f2ba1a46f"
+          "oid": "12e6ec4f1359ac7c01cd7c9aa688955a1efd5874"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -3168,7 +3172,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Recompiled tkstack-principles workflow.lock.json and added lock-runtime.json after updating references/evidence-and-context.md in previous commit"
+      "reason": "Reviewed Evalify runtime pin and corrected its versioned reference for Promptfoo 0.126.0"
     }
   },
   "object_format": "sha1",

@@ -21,7 +21,7 @@ class EvalifyTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         package = self.root / '.tkstack/runtime/evalify/node_modules/promptfoo'
         package.mkdir(parents=True)
-        (package / 'package.json').write_text(json.dumps({'version': '0.125.1'}))
+        (package / 'package.json').write_text(json.dumps({'version': '0.126.0'}))
         (package / 'index.js').write_text('''
 const fs = require('fs'), cp = require('child_process');
 module.exports = {assertions: {runAssertion: async ({assertion, providerResponse}) => {
