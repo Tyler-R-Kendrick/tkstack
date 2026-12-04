@@ -11,8 +11,10 @@ its PR workflow. Preserve existing work and keep actions within the workload.
 
 ## 1. Define and freeze the workload
 
-For a new feature or improvement with an observable quality difference, use
-[measured feature work](measured-feature-work.md) during requirements planning.
+For web implementation affecting loading, rendering, or interaction, native
+binary-size work, or a new feature or improvement with an observable quality
+difference, use [measured feature work](measured-feature-work.md) during
+requirements planning, including web and binary work with pass/fail outcomes.
 It routes to a task-scoped harness and a feedback-driven harness revision
 alongside the feature. Record non-applicability when the task instead has a
 straightforward pass/fail outcome. SDLC keeps ownership of the outer loop.
@@ -26,7 +28,9 @@ fill [the workload definition](../templates/workload.md). Capture stable require
 IDs, Given/When/Then scenarios, real producer/consumer boundaries, compatibility,
 acceptance, exclusions, and applicable evidence before implementation. BDD and
 contract tests are the acceptance strategy; use narrow component tests where
-appropriate. Browser evidence does not require adding an E2E suite.
+appropriate. Use [testing strategy](testing-strategy.md) to select the method and
+[behavioral verification](behavioral-verification.md) to exercise it and
+review a proposed replacement. Browser evidence does not require adding an E2E suite.
 
 Freeze both the complete initial workload and each task branch's assigned
 workload. Branch atoms state their own bounded acceptance obligations and trace

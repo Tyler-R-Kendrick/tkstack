@@ -24,8 +24,14 @@ SDLC planning includes a task-scoped rubric and measurement harness. The
 [measured feature procedure](../skills/sdlc/references/measured-feature-work.md)
 routes this work to `hill-climb`, including revisions to the harness when user
 feedback exposes a gap. It uses only the integration targets needed by the
-task. Routine pass/fail work records why the measurement subworkflow does not
-apply. Installing either skill starts no experiment or paid calls.
+task. Routine pass/fail work outside the web and binary triggers below records
+why the measurement subworkflow does not apply. Installing either skill starts
+no experiment or paid calls.
+
+For web changes that affect loading, rendering, or interaction, SDLC uses the
+installed `web-performance` skill for browser measurements and Chrome guidance.
+Binary-size work uses the profile-guided procedure in `hill-climb`, with actual
+size and runtime guardrails. Missing tools or measurements remain explicit gaps.
 
 The outer loop defines the outcome, decomposes it, challenges the result, and
 delivers it. Each worker runs an inner red → green → refactor loop at a public
@@ -72,6 +78,19 @@ changes in short version-checked transactions outside Git/proof I/O, updates
 changed task rows, and batches branch-ref reads. Static ownership/cycle checks
 run at graph registration/revision. The complete engineering lifecycle still
 requires actual agents, evidence judgments, and authorized delivery operations.
+
+## Selecting and replacing tests
+
+At planning time, identify what would go wrong and where a caller could observe
+it. At review, compare two executable tests on a fault and a correct build.
+For a formal replacement, check its scope and connection to production code.
+Use the existing requirement evidence plan to retain a checker verdict when
+acceptance depends on a particular history or schedule. The evidence gate
+checks the selected report. The reviewer inspects the history and the oracle.
+Use an eval for quality across cases, a bounded model check for protocol
+interleavings, and a Lean theorem for a universal rule. Keep implementation
+checks for assumptions about the actual parser, transaction, or deployed
+dependency. [Method and framework selection](../skills/sdlc/references/testing-strategy.md) · [Verification methods](../skills/sdlc/references/behavioral-verification.md) · [Evidence format](../skills/sdlc/references/evidence-format.md)
 
 ## Workload to delivery
 

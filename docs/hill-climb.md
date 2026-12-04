@@ -45,6 +45,11 @@ Examples:
 /hill-climb improve this landing page against the brief, using unslop as a quality gate
 ```
 
+For browser performance, the separately installable `web-performance` skill
+uses Chrome guidance and repeated agent-browser measurements. For native binary
+size, [profile-guided experiments](../skills/hill-climb/references/binary-size.md)
+compare the actual release artifact and preserve runtime guardrails.
+
 Visual examples require actual rendering and artifact inspection; source-only
 or keyword scores cannot establish a design win. A fixed unslop rubric snapshot
 is hashed with the run; new user corrections change the rubric and require a
@@ -72,8 +77,10 @@ revisions so the evidence remains auditable.
 Git branches identify distinct hypotheses. The trial records the exact commit
 and tree, and repeats use clean inputs at that same revision. When equivalent
 trees share a measurement, decisions retain the commit that actually ran and
-label the reuse. Experiment refs,
-worktrees, and evidence belong outside the developer's checkout. Git worktrees
+label the reuse. Exploratory plans, local eval outputs and notes can live in a
+task-owned `.tkstack/.scratch/` directory until reviewed or no longer needed.
+The native Git experiment controller requires its private repository, worktrees
+and controller evidence outside every source checkout. Git worktrees
 share objects but do not guarantee filesystem copy-on-write or isolate an
 untrusted process. Preserve the necessary objects or a verified bundle when
 source replay is required; deleting a branch does not immediately reclaim

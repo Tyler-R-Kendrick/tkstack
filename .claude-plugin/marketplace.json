@@ -11,7 +11,7 @@
       "name": "constrain",
       "source": "./skills/constrain",
       "description": "Enforce repository constraints when adding or reviewing tests, files, folders, or documentation. Use for constrain, test-value review, sparsity budgets, or preventing low-value CI noise. Run deterministic checks, inspect behavioral oracles, and retain only tests with distinct regression value.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "strict": false,
       "skills": [
@@ -107,10 +107,21 @@
       ]
     },
     {
+      "name": "scratch",
+      "source": "./skills/scratch",
+      "description": "Use an ignored, task-owned workspace for drafts, whiteboarding, notes, and exploratory evaluation artifacts. Select when temporary working material needs a place during a task, then preserve requested results and clean up the finished task's own files.",
+      "version": "0.1.1",
+      "license": "MIT",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "sdlc",
       "source": "./skills/sdlc",
       "description": "Run the BDD/contract lifecycle or scoped planning, architecture, verification, review, delivery, and handoff. Invoke only when the user explicitly asks for /sdlc or one of those modes. Coordinate durable SQLite task DAGs with fenced leases and explicit development-to-requirements/ADR revisions. Full mode retains sparse COW worktrees, independent evidence review, and squash-merged stacked PRs.",
-      "version": "0.5.2",
+      "version": "0.6.1",
       "license": "MIT",
       "strict": false,
       "skills": [
@@ -133,6 +144,17 @@
       "source": "./skills/unslop",
       "description": "Identify and correct AI slop in writing, code, tests, websites, images, video, and audio. Use for /unslop, output grading, anti-slop review, or whenever the user identifies a slop pattern. Record actual corrections in the shared steering ledger, extract a scoped reusable criterion, and grade against the evolving catalog with artifact evidence and legitimate exceptions.",
       "version": "0.4.0",
+      "license": "MIT",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "web-performance",
+      "source": "./skills/web-performance",
+      "description": "Improve web performance with Chrome Modern Web Guidance and agent-browser vitals in a bounded, measured loop. Use for web performance optimization or as part of SDLC web implementation when rendering or loading can change. Compare actual browser measurements and preserve behavior and accessibility.",
+      "version": "0.1.0",
       "license": "MIT",
       "strict": false,
       "skills": [

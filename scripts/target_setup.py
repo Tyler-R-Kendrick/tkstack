@@ -1,4 +1,4 @@
-"""Owned target initialization; source packages stay shared, workspace state stays local."""
+"""Owned target initialization; source packages stay shared, managed state stays local."""
 import hashlib
 import json
 import os
@@ -43,7 +43,9 @@ def instruction_changes(root, target, harnesses, scope="project", remove=False, 
     helper = instructify(root)
     content = (
         'Read `.agents/principles/SKILL.md` and applicable references before designing changes.\n'
-        'Use the installed learn skill for corrections; store workspace state under this workspace’s `.tkstack/`, never in the dotfiles checkout.\n'
+        'Always run only tests related to your changes (file-scoped, package-scoped, or affected lanes) rather than full unrelated suites unless explicitly requested.\n'
+        'Use the installed learn skill for corrections and the scratch skill for drafts, notes, and exploratory evaluations in a task-owned `.tkstack/.scratch/` directory. '
+        'Never commit scratch; promote requested durable artifacts and clean up only your own finished task directory.\n'
         'When changing tests or repository structure, read the installed constrain skill. '
         'If `.constrain/config.json` exists, run `.tkstack/tkstack skills constrain -- native check --repo .` before completion.\n'
         'Invoke compiled skills with `.tkstack/tkstack skills <name> -- <command>` from the working workspace.\n'
@@ -56,9 +58,11 @@ def instruction_changes(root, target, harnesses, scope="project", remove=False, 
         paths = {name: None for name in ("AGENTS.md", "CLAUDE.md")}
         home_body = (f"Read <{target / '.agents/principles/SKILL.md'}> and applicable references.\n"
                      f"Read matching learned rules in <{target / '.agents/steering/rules.md'}>.\n"
+                     "Always run only tests related to your changes (file-scoped, package-scoped, or affected lanes) rather than full unrelated suites unless explicitly requested.\n"
                      f"From the active project invoke `{shlex.quote(str(target / '.tkstack/tkstack'))} skills <name> -- <command>`. "
                      f"Bundled tool commands are in `{target / '.tkstack/bin'}`. "
-                     "Keep project state in the active project's .tkstack directory.\n")
+                     "Use the scratch skill for task-owned drafts, notes and exploratory evaluations in the active project's ignored .tkstack/.scratch directory. "
+                     "Never commit scratch; promote requested durable artifacts and clean up only your own finished task directory.\n")
         if "codex" in harnesses or "codex" in previous:
             paths[codex_directory(target, scope) / "AGENTS.md"] = home_body if "codex" in harnesses else None
         if "claude" in harnesses or "claude" in previous:
@@ -141,8 +145,12 @@ def git_excludes(target, plan, remove=False):
     if remove:
         after = prefix + suffix if marker else before
     else:
-        entries = {destination.relative_to(target).as_posix() for _, destination in plan}
-        entries.add(".tkstack/install.json")
+        entries = {
+            destination.relative_to(target).as_posix()
+            for _, destination in plan
+            if destination.relative_to(target).parts[0] != ".tkstack"
+        }
+        entries.add(".tkstack/")
         block = "".join("/" + name + "\n" for name in sorted(entries))
         after = prefix + ("\n" if prefix and not prefix.endswith("\n") else "") + start + block + end + suffix
     return [] if before == after else [(path, before, after)]

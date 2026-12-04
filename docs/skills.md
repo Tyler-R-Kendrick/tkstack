@@ -7,10 +7,10 @@ reference snapshots; a current upstream may add or remove skills. See
 Landmines is an Oxlint plugin rather than a skill. Its installed runtime
 and project invocation are in [integration readiness](integrations.md#landmines).
 
-All 19 repository packages share reserved help/version, explicit contract models,
-retained-report verification, native helper bindings where applicable, and
-reviewed compiled artifacts. [Normalization coverage](normalization.md) describes
-what runs mechanically and what still requires actual semantic/provider work.
+Executable repository packages provide typed contracts and reviewed compiled
+artifacts. `scratch` and `web-performance` are guidance-only skills.
+[Normalization coverage](normalization.md) describes what runs mechanically
+and what still requires actual semantic/provider work.
 
 
 In the catalog profile, skills install by origin. Personal skills in `skills/` join every selected
@@ -45,7 +45,7 @@ Kowalski's UI prototype is `emil-prototype`; Matt's engineering prototype keeps
 calls. Upstream bytes stay unchanged. Phase routing for every installed skill
 is in [the SDLC routing guide](../skills/sdlc/references/skill-routing.md).
 
-## Skills under development (8)
+## Skills under development (10)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
@@ -53,9 +53,11 @@ is in [the SDLC routing guide](../skills/sdlc/references/skill-routing.md).
 | [`hill-climb`](../skills/hill-climb/SKILL.md) | personal | User or SDLC subworkflow |
 | [`investigate`](../skills/investigate/SKILL.md) | personal | User or model |
 | [`learn`](../skills/learn/SKILL.md) | personal | User or model |
+| [`scratch`](../skills/scratch/SKILL.md) | personal | User or model |
 | [`sdlc`](../skills/sdlc/SKILL.md) | personal | User only |
 | [`tkstack-principles`](../skills/tkstack-principles/SKILL.md) | personal | User or model; native startup pointer |
 | [`unslop`](../skills/unslop/SKILL.md) | personal | User or model |
+| [`web-performance`](../skills/web-performance/SKILL.md) | development | User or SDLC subworkflow |
 | [`write`](../skills/write/SKILL.md) | personal | User or model |
 
 ## Learn subskills (7)
@@ -396,7 +398,9 @@ replace Pstack's `tdd` name.
 
 `constrain` owns test-value selection, verification-category review, repository
 sparsity and deployment artifact budgets. See [its index](../skills/constrain/SKILL.md)
-for the CLI and category references. Each adopted workspace owns its policy in
+for the CLI and category references. The [verification selection policy](../skills/constrain/references/selection.md)
+covers evals, bounded state models, proofs, and the runtime boundaries each
+method leaves open. Each adopted workspace owns its policy in
 `.constrain/`. Its duplicate-body gate compares tests within the same fixture
 context and decorators; matching assertions across different contexts still
 need semantic review. See the [project adoption instructions](bootstrap.md#adopt-team-constraints).
