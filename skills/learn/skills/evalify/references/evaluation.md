@@ -33,7 +33,7 @@ what it actually exposes and mark unavailable values unknown.
 
 ## Offline framework scoring
 
-Promptfoo 0.125.1 is pinned in the package lock and is used as an established
+Promptfoo 0.126.0 is pinned in the package lock and is used as an established
 assertion library, not as an agent harness or model provider. The helper invokes
 only its fixed `equals` assertion on judgments already supplied by the invoking
 agent; it accepts no framework config, custom executable, provider or model.
