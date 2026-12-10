@@ -30,6 +30,7 @@ _KEEP = ('PATH', 'LANG', 'TMPDIR')
 _SECRET = ('SECRET', 'TOKEN', 'PASSWORD', 'PASSWD', 'CREDENTIAL', 'API_KEY', 'APIKEY', 'PRIVATE', 'SESSION', 'COOKIE', 'AUTH')
 WINDOWS = ('skipping host registration on Windows; Cursor support is macOS and Linux only, '
            'and the te launcher and plugin symlinks are POSIX-only.')
+_OWNED = '.tkstack-owned'
 
 # `install` / `update` / `remove` are argv templates; `{clone}` is the absolute clone.
 HOSTS = {
@@ -257,7 +258,11 @@ def obtain(destination, home, cwd):
     """Return (revision, changed). None means no usable clone was obtained."""
     if (destination / '.git').is_dir():
         try:
-            return local_revision(destination, home, cwd), False
+            local = local_revision(destination, home, cwd)
+            # A readable HEAD with no origin is incomplete, not a foreign checkout.
+            if not trusted_origin(destination, home, cwd):
+                raise ValueError('incomplete TokenEconomizer clone')
+            return local, False
         except _EXPECTED:
             say('replacing an incomplete TokenEconomizer clone.')
             try:
@@ -279,12 +284,16 @@ def obtain(destination, home, cwd):
         return None
 
 
-def trusted_origin(destination, home, cwd):
+def origin_url(destination, home, cwd):
+    """Return the origin URL, or '' when the checkout has no usable origin."""
     try:
-        url = git(['git', '-C', str(destination), 'remote', 'get-url', 'origin'], home, cwd).strip().rstrip('/')
+        return git(['git', '-C', str(destination), 'remote', 'get-url', 'origin'], home, cwd).strip().rstrip('/')
     except _EXPECTED:
-        return False
-    return url in (REPOSITORY, REPOSITORY + '.git')
+        return ''
+
+
+def trusted_origin(destination, home, cwd):
+    return origin_url(destination, home, cwd) in (REPOSITORY, REPOSITORY + '.git')
 
 
 def keep_local(root, destination, local, changed, error, home, cwd):
@@ -308,9 +317,12 @@ def prepare(root, home, cwd):
     validate_repository()
     destination = clone_path(root)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    if (destination / '.git').is_dir() and not trusted_origin(destination, home, cwd):
-        skip_clone('the existing clone origin is not microsoft/TokenEconomizer')
-        return None
+    if (destination / '.git').is_dir():
+        url = origin_url(destination, home, cwd)
+        # Missing origin falls through so obtain can reclone. A different URL does not.
+        if url and url not in (REPOSITORY, REPOSITORY + '.git'):
+            skip_clone('the existing clone origin is not microsoft/TokenEconomizer')
+            return None
     got = obtain(destination, home, cwd)
     if got is None:
         return None
@@ -393,7 +405,9 @@ def backup_cursor_market(home, produced):
 
 def build_cursor(home, clone, cwd, owned_before, produced):
     plugin = cursor_plugin(home)
-    if (plugin.exists() or plugin.is_symlink()) and 'cursor' not in owned_before:
+    # Receipt ownership is stale once the user replaces the directory or swaps in a symlink.
+    replaced = plugin.is_symlink() or not (plugin / _OWNED).is_file()
+    if (plugin.exists() or plugin.is_symlink()) and ('cursor' not in owned_before or replaced):
         say('preserving the existing Cursor plugin; not replacing it.')
         return ''
     script = clone / 'scripts/build_plugin.py'
@@ -415,6 +429,7 @@ def build_cursor(home, clone, cwd, owned_before, produced):
         raise
     if not market.is_file():
         raise ValueError(f'TokenEconomizer Cursor build did not write {market}')
+    (plugin / _OWNED).write_text('1\n')
     return digest(market)
 
 
@@ -581,11 +596,13 @@ def restore_market(home, produced):
 
 def remove_cursor(home):
     plugin = cursor_plugin(home)
-    if plugin.is_symlink():
-        plugin.unlink()
-    elif plugin.exists():
-        inside(home, plugin)
-        shutil.rmtree(plugin)
+    if not plugin.exists() and not plugin.is_symlink():
+        return
+    if plugin.is_symlink() or not (plugin / _OWNED).is_file():
+        say('preserving the existing Cursor plugin; not replacing it.')
+        return
+    inside(home, plugin)
+    shutil.rmtree(plugin)
 
 
 def remove_opencode(home, clone):

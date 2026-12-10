@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Merged origin/main vendor re-sync and dependency updates into feat/token-economizer and reviewed the combined TokenEconomizer and vendor-sync documentation."
+      "reason": "Vendor re-sync; authoring docs unchanged."
     },
     "catalog": {
       "docs": {
@@ -456,15 +456,15 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "a98bbffa94e8ee8034b832867dfc49545b1ef76a"
+          "oid": "07405fdedac090d831c745f4b01bd6c1852f5679"
         },
         "docs/harnesses.md": {
           "mode": "100644",
-          "oid": "f630b9f256a0a733f5e6d3bd9d5e2d35d690476a"
+          "oid": "90d075bc8628b8837a9edcad510844e9a41d94c4"
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "c668390595a7ae952a9353504e705db531902423"
+          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -476,7 +476,7 @@
         },
         "docs/t3code.md": {
           "mode": "100644",
-          "oid": "cfec2596befd8ed8cc0ace652ec0bda51ca99254"
+          "oid": "840a2be2025a9d1a8c8951198aa15daed8a2c080"
         }
       },
       "inputs": {
@@ -510,7 +510,7 @@
         },
         "integrations/tokeneconomizer.py": {
           "mode": "100644",
-          "oid": "a517fc64100e10973a02699ea5c94536dc145404"
+          "oid": "d920b0cef18c6e96930d0309d5a03e1b7e7bfe23"
         },
         "integrations/vendor_sync.py": {
           "mode": "100644",
@@ -534,7 +534,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Merged origin/main vendor re-sync and dependency updates into feat/token-economizer and reviewed the combined TokenEconomizer and vendor-sync documentation."
+      "reason": "TokenEconomizer registration, trust, and ownership."
     },
     "documentation": {
       "docs": {
@@ -554,7 +554,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "5217263c5b51b83d92a2ccefa30502969a9b951c"
+          "oid": "12d3f779f881c307dedfce40affc5e7924a924e6"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -703,7 +703,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "2b7a4fc1f61b8d1126c442a61f2e28e685d94250"
+          "oid": "9025c93f67834b7bef65756ee70dccf38e2d4c94"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -783,7 +783,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Merged install and vendor-sync tests and the review digest. README.md and docs/documentation.md are unchanged."
+      "reason": "TokenEconomizer install tests and review digest."
     },
     "execution": {
       "docs": {
@@ -811,7 +811,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Merged origin/main vendor re-sync and dependency updates into feat/token-economizer and reviewed the combined TokenEconomizer and vendor-sync documentation."
+      "reason": "Vendor re-sync; execution docs unchanged."
     },
     "setup": {
       "docs": {
@@ -821,7 +821,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "a98bbffa94e8ee8034b832867dfc49545b1ef76a"
+          "oid": "07405fdedac090d831c745f4b01bd6c1852f5679"
         },
         "docs/bootstrap.md": {
           "mode": "100644",
@@ -829,7 +829,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "c668390595a7ae952a9353504e705db531902423"
+          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -887,7 +887,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Merged origin/main vendor re-sync and dependency updates into feat/token-economizer and reviewed the combined TokenEconomizer and vendor-sync documentation."
+      "reason": "TokenEconomizer registration, trust, and ownership."
     },
     "skills": {
       "docs": {
@@ -897,7 +897,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "a98bbffa94e8ee8034b832867dfc49545b1ef76a"
+          "oid": "07405fdedac090d831c745f4b01bd6c1852f5679"
         },
         "docs/authoring.md": {
           "mode": "100644",
@@ -917,7 +917,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "c668390595a7ae952a9353504e705db531902423"
+          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -3183,7 +3183,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Merged origin/main vendor re-sync and dependency updates into feat/token-economizer and reviewed the combined TokenEconomizer and vendor-sync documentation."
+      "reason": "TokenEconomizer registration, trust, and ownership."
     }
   },
   "object_format": "sha1",
