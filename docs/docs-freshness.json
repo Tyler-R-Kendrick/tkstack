@@ -1659,7 +1659,7 @@
         },
         "skills/investigate/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "223a2d760db2e642afffeb7f05ae1b4daacf7540"
+          "oid": "4b7c388bb77765a89ce255a56851b68e4d510762"
         },
         "skills/learn/LICENSE": {
           "mode": "100644",
@@ -2283,7 +2283,7 @@
         },
         "skills/learn/skills/instructify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "2539bddf4326fdb2517b01e3a4fb9f54fe97b2ea"
+          "oid": "3e59c557e9316d40cbcf1ff673cc5ef0569a7653"
         },
         "skills/learn/skills/lintify/LICENSE": {
           "mode": "100644",
@@ -2575,7 +2575,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "8dadfc15feadb5c4aba7358dd20bbcd98c8e4e17"
+          "oid": "e96eafa8f5a2dfdc282d2ac20a253a4962c7cfd0"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -3195,7 +3195,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Reusify again says three occurrences or a requested third use normally trigger extraction, and explicit init or an asset request can start earlier. The routing guide was regenerated from that description. Mapped skills docs were not edited."
+      "reason": "v1 locks for investigate, reusify, and instructify were resnapshotted without zlib. Each existing case was replayed with codify.invoke: read-skill-model twice, reject-unknown-operation, and reject-unknown-model-parameter. check() reported current. Mapped skills docs were not edited."
     }
   },
   "object_format": "sha1",
