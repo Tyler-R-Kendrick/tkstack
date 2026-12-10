@@ -383,11 +383,12 @@ def produced_sha(record):
 
 
 def backup_cursor_market(home, produced):
-    """Back up any pre-existing marketplace unless this installer wrote it."""
+    """Copy a pre-existing marketplace once. Never replace that backup."""
     market, backup = cursor_market(home), cursor_backup(home)
-    if market.is_file() and digest(market) != produced:
-        backup.parent.mkdir(parents=True, exist_ok=True)
-        backup.write_bytes(market.read_bytes())
+    if backup.exists() or backup.is_symlink() or not market.is_file() or digest(market) == produced:
+        return
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    backup.write_bytes(market.read_bytes())
 
 
 def build_cursor(home, clone, cwd, owned_before, produced):
