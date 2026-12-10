@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "99ff9a13db3e392fab90486dc660543ea4ef5922"
+          "oid": "15de063d77fbf9c66b294059b34e61b7be08a946"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -603,7 +603,7 @@
         },
         "tests/test_evalify.py": {
           "mode": "100644",
-          "oid": "936b9fa379bc49acc5cf71192b6afd80f507fd02"
+          "oid": "a4d215c613f21b0a775f9c59dc6e74221b265d74"
         },
         "tests/test_experiment_agent_arm.py": {
           "mode": "100644",
@@ -719,7 +719,7 @@
         },
         "tests/test_lintify.py": {
           "mode": "100644",
-          "oid": "f6280a72fd05dfb85a5dd6a6311c53886ee8750b"
+          "oid": "e3a3110196e3c04302f625a1344f53415db39bfe"
         },
         "tests/test_project_skill_placement.py": {
           "mode": "100644",
@@ -779,7 +779,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "The install-suite review digest matches the 60-file Pstack inventory assertion. README and documentation.md do not quote that count."
+      "reason": "Evalify and lintify tests now expect Promptfoo 0.127.0 and ESLint 9.39.5. Mapped documentation pages are unchanged."
     },
     "execution": {
       "docs": {
@@ -922,7 +922,7 @@
         },
         "docs/lintify.md": {
           "mode": "100644",
-          "oid": "032c8324a9ed89bf208bbc24993101d64af3bdff"
+          "oid": "c5799a99fd165002131075c456978e5699d1867c"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -1848,7 +1848,7 @@
         },
         "skills/learn/skills/evalify/references/evaluation.md": {
           "mode": "100644",
-          "oid": "d2bccab5e246e863a4e1b1acc0c46a53c03e156c"
+          "oid": "f29ad0573114e2ea1be3d3388b7aaada6d445872"
         },
         "skills/learn/skills/evalify/references/execution.md": {
           "mode": "100644",
@@ -1856,11 +1856,11 @@
         },
         "skills/learn/skills/evalify/requirements/package-lock.json": {
           "mode": "100644",
-          "oid": "71e0a105f23afd828f2e98fb99cb5d6563fbff66"
+          "oid": "cf552d8bef406d7b8ee4672562e66d87dffa0ec3"
         },
         "skills/learn/skills/evalify/requirements/package.json": {
           "mode": "100644",
-          "oid": "01d0e220faa50897b0562762e716ce644d081ef5"
+          "oid": "818bda55c97ef4497f4513a2efb968b1b2a20402"
         },
         "skills/learn/skills/evalify/scripts/calibrate.cjs": {
           "mode": "100644",
@@ -1872,7 +1872,7 @@
         },
         "skills/learn/skills/evalify/scripts/evalify.py": {
           "mode": "100644",
-          "oid": "2a9d5517f6dec0fd3cd38111448086c8e24dff11"
+          "oid": "6dc7eabe94d6bc3cafc47ea93e5eb5aae654deae"
         },
         "skills/learn/skills/evalify/scripts/json_contract.py": {
           "mode": "100644",
@@ -1904,7 +1904,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "12e6ec4f1359ac7c01cd7c9aa688955a1efd5874"
+          "oid": "7d15e70231d248ef3f63793e1c6dbc568e5a3c31"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -2304,7 +2304,7 @@
         },
         "skills/learn/skills/lintify/references/backends.md": {
           "mode": "100644",
-          "oid": "69c983e50bd2322cdf9613d3d634086d5b595a9e"
+          "oid": "5b0b67efb3d087e6fef8b97268d76b8804bf9213"
         },
         "skills/learn/skills/lintify/references/execution.md": {
           "mode": "100644",
@@ -2316,7 +2316,7 @@
         },
         "skills/learn/skills/lintify/references/sources.md": {
           "mode": "100644",
-          "oid": "e69e4606576dee68374ec29c73f69c428fdd3e5d"
+          "oid": "ac4f0dfae3c359e3c747aed685f4b4fbc88499da"
         },
         "skills/learn/skills/lintify/references/storage.md": {
           "mode": "100644",
@@ -2360,7 +2360,7 @@
         },
         "skills/learn/skills/lintify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "0135f72eafac4cb764ba7b04aba2655ad359a134"
+          "oid": "6dd2274f74d0676916f5c6e7d4b2f53cf3bb4707"
         },
         "skills/learn/skills/lintify/templates/eslint/README.md": {
           "mode": "100644",
@@ -2380,11 +2380,11 @@
         },
         "skills/learn/skills/lintify/templates/eslint/package-lock.json": {
           "mode": "100644",
-          "oid": "9d9e03c556e88c33b3c4ca52adfc01383927d895"
+          "oid": "de837f7ef2911af87515e983f7c527b38d66b16e"
         },
         "skills/learn/skills/lintify/templates/eslint/package.json": {
           "mode": "100644",
-          "oid": "3112f157a6a216738587ea8fcb7cba8b2acfdf85"
+          "oid": "b0e3b797728f41050ca371af648d8b50102855fa"
         },
         "skills/learn/skills/lintify/templates/eslint/require-audit-reason.mjs": {
           "mode": "100644",
@@ -3180,7 +3180,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed re-synced rtk, headroom 0.46.0, open-design, skillopt, lever, openwiki 0.9.0, and graphify 0.9.129. Counts, placement, and graphify-mcp are unchanged. Live pins moved; the distillation record and SkillOpt trial did not."
+      "reason": "Promptfoo is pinned to 0.127.0 and the ESLint example to 9.39.5. ESLint 10.16.0 rejects the template RuleTester type property, so the example stays on the latest 9.x release. docs/lintify.md records the validated ESLint version."
     }
   },
   "object_format": "sha1",

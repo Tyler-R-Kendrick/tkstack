@@ -30,7 +30,7 @@ npm run lint:bad
 
 Run from the generated package with its bundled npm integrity lock. The exact
 direct requirement is ESLint
-9.39.1. Adapt the rule to the real requirement; for an existing rule such as
+9.39.5. Adapt the rule to the real requirement; for an existing rule such as
 `no-debugger`, configure the built-in instead of copying this plugin pattern.
 
 ## Lintbook example

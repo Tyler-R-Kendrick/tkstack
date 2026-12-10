@@ -40,7 +40,7 @@ publication, hooks, broad autofixes, and scheduling remain separate operations.
 
 Ignored receipts live under `.tkstack/evidence/lintify/`:
 
-- Real **ESLint 9.39.1** RuleTester cases and CLI good/bad diagnostics/exits.
+- Real **ESLint 9.39.5** RuleTester cases and CLI good/bad diagnostics/exits.
   Its sample requires a static literal reason in a direct `auditEvent` call.
   It is a syntactic contract, without binding identity or reason-quality claims.
 - **Lintbook source inspection only.** No compatible binary was available;
