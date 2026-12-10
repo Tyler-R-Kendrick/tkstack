@@ -118,6 +118,21 @@ def say(*parts):
     print('TokenEconomizer:', *parts)
 
 
+_EXPECTED = (ValueError, TimeoutError, OSError)
+
+
+def flat(error):
+    return ' '.join(str(error).split())
+
+
+def host_failed(name, error):
+    say(f'{name} failed: {flat(error)}; continuing.')
+
+
+def skip_clone(error):
+    say(f'skipping TokenEconomizer; {flat(error)}.')
+
+
 def explain():
     print(KIMI)
     print(MUSE)
@@ -224,41 +239,66 @@ def reclone(destination, home, cwd):
         shutil.rmtree(staging, ignore_errors=True)
 
 
+def obtain(destination, home, cwd):
+    """Return (revision, changed). None means no usable clone was obtained."""
+    if (destination / '.git').is_dir():
+        try:
+            return local_revision(destination, home, cwd), False
+        except _EXPECTED:
+            say('replacing an incomplete TokenEconomizer clone.')
+            try:
+                reclone(destination, home, cwd)
+                return local_revision(destination, home, cwd), True
+            except _EXPECTED as error:
+                skip_clone(error)
+                return None
+    if destination.exists():
+        skip_clone(f'refusing to replace {destination}')
+        return None
+    try:
+        git(['git', 'clone', '--quiet', '--depth', '1', REPOSITORY + '.git', str(destination)], home, cwd, network=True)
+        return local_revision(destination, home, cwd), True
+    except _EXPECTED as error:
+        if destination.exists() and not (destination / '.git').is_dir():
+            shutil.rmtree(destination, ignore_errors=True)
+        skip_clone(error)
+        return None
+
+
+def keep_local(root, destination, local, changed, error):
+    """A usable clone stays in place when the network update cannot finish."""
+    say(f'using the existing TokenEconomizer clone; network update failed: {flat(error)}.')
+    write_receipt(root, local)
+    return destination, local, changed
+
+
 def prepare(root, home, cwd):
-    """Clone or fast-forward the default branch and record the revision."""
+    """Clone or fast-forward the default branch and record the revision.
+
+    Returns None when the clone cannot be obtained, so home setup continues.
+    A usable clone already on disk is kept when the update fails.
+    """
     validate_repository()
     destination = clone_path(root)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    changed = False
-    if (destination / '.git').is_dir():
-        try:
-            local = local_revision(destination, home, cwd)
-        except TimeoutError:
-            raise
-        except (OSError, ValueError):
-            say('replacing an incomplete TokenEconomizer clone.')
-            reclone(destination, home, cwd)
-            local = local_revision(destination, home, cwd)
-            changed = True
-    else:
-        if destination.exists():
-            raise ValueError(f'Refusing to replace TokenEconomizer path: {destination}')
-        try:
-            git(['git', 'clone', '--quiet', '--depth', '1', REPOSITORY + '.git', str(destination)], home, cwd, network=True)
-        except Exception:
-            if destination.exists() and not (destination / '.git').is_dir():
-                shutil.rmtree(destination, ignore_errors=True)
-            raise
-        local = local_revision(destination, home, cwd)
-        changed = True
-    remote = revision_of(git(['git', 'ls-remote', REPOSITORY + '.git', 'HEAD'], home, cwd, network=True))
+    got = obtain(destination, home, cwd)
+    if got is None:
+        return None
+    local, changed = got
+    try:
+        remote = revision_of(git(['git', 'ls-remote', REPOSITORY + '.git', 'HEAD'], home, cwd, network=True))
+    except _EXPECTED as error:
+        return keep_local(root, destination, local, changed, error)
     receipt = read_receipt(root)
     if not changed and receipt and receipt.get('repository') == REPOSITORY and receipt.get('revision') == local == remote:
         return destination, local, False
     if local != remote:
-        git(['git', '-C', str(destination), 'pull', '--ff-only', '--quiet'], home, cwd, network=True)
-        local = local_revision(destination, home, cwd)
-        changed = True
+        try:
+            git(['git', '-C', str(destination), 'pull', '--ff-only', '--quiet'], home, cwd, network=True)
+            local = local_revision(destination, home, cwd)
+            changed = True
+        except _EXPECTED as error:
+            return keep_local(root, destination, local, changed, error)
     write_receipt(root, local)
     return destination, local, changed
 
@@ -382,9 +422,8 @@ def bind_cli(home, clone, cwd, name, spec, changed, owned):
         result = run(rendered, home, cwd, ALREADY, scrub=True)
         if record.get(key) or added(result):
             record[key] = True
-    if record:
-        owned[name] = record
-    else:
+            owned[name] = record
+    if not record:
         owned.pop(name, None)
 
 
@@ -413,7 +452,10 @@ def write_registration(home, clone, revision, owned):
 def install(root, home):
     with tempfile.TemporaryDirectory(prefix='tokeneconomizer-') as raw:
         cwd = Path(raw)
-        clone, revision, changed = prepare(root, home, cwd)
+        prepared = prepare(root, home, cwd)
+        if prepared is None:
+            return
+        clone, revision, changed = prepared
         previous = load_json(registration_path(home))
         owned = dict(previous.get('hosts') or {})
         owned_before = dict(owned)
@@ -427,7 +469,10 @@ def install(root, home):
             for name, spec, command, config_exists in considered(home):
                 if skipped(name, command, config_exists):
                     continue
-                register_host(home, clone, cwd, name, spec, changed or name not in owned_before, owned, owned_before)
+                try:
+                    register_host(home, clone, cwd, name, spec, changed or name not in owned_before, owned, owned_before)
+                except _EXPECTED as error:
+                    host_failed(name, error)
         write_registration(home, clone, revision, owned)
 
 
@@ -512,13 +557,17 @@ def remove(root, home):
             if name not in hosts:
                 continue
             info = hosts[name] if isinstance(hosts[name], dict) else {}
-            if spec['remove'] and not unbind_cli(home, cwd, name, spec, info):
+            try:
+                if spec['remove'] and not unbind_cli(home, cwd, name, spec, info):
+                    kept[name] = info
+                    continue
+                if name == 'cursor':
+                    remove_cursor(home)
+                elif name == 'opencode':
+                    remove_opencode(home, clone)
+            except _EXPECTED as error:
+                host_failed(name, error)
                 kept[name] = info
-                continue
-            if name == 'cursor':
-                remove_cursor(home)
-            elif name == 'opencode':
-                remove_opencode(home, clone)
     path = registration_path(home)
     if kept:
         record['hosts'] = kept

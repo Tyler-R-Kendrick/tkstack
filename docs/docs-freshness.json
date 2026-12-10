@@ -464,7 +464,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "1004e159be253eac77b6bb4309d17ee6b1c48048"
+          "oid": "0b4a9a62f51f7a2036bb8e7376026899db1a0c93"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -510,7 +510,7 @@
         },
         "integrations/tokeneconomizer.py": {
           "mode": "100644",
-          "oid": "616cdc77aa1d728f00491cf97d70a9b9d7f8baaf"
+          "oid": "9d6d8a4124e158c23d90eefeba407add9f0ede7d"
         },
         "mcp.json": {
           "mode": "100644",
@@ -530,7 +530,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented TokenEconomizer trust, scrubbed commands, and uninstall ownership."
+      "reason": "Documented per-host failures and skipping an unfetched TokenEconomizer clone."
     },
     "documentation": {
       "docs": {
@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "1753462b68ba359e79a09935d26d406fe9850161"
+          "oid": "bd1fcd5621f09fa08ae929d618663f32d6fd22ac"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -699,7 +699,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "ae996cf60e5c66f4690eccd933f9edf26050e21c"
+          "oid": "2e4d83791b4d5606edb2b6f2de19be5e7760938b"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -775,7 +775,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "TokenEconomizer tests keep user-owned state under a stub PATH; no documentation.md change."
+      "reason": "TokenEconomizer failures stay isolated; no documentation.md change."
     },
     "execution": {
       "docs": {
@@ -822,7 +822,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "1004e159be253eac77b6bb4309d17ee6b1c48048"
+          "oid": "0b4a9a62f51f7a2036bb8e7376026899db1a0c93"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -880,7 +880,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented TokenEconomizer trust, scrubbed commands, and uninstall ownership."
+      "reason": "Documented per-host failures and skipping an unfetched TokenEconomizer clone."
     },
     "skills": {
       "docs": {
@@ -910,7 +910,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "1004e159be253eac77b6bb4309d17ee6b1c48048"
+          "oid": "0b4a9a62f51f7a2036bb8e7376026899db1a0c93"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -3176,7 +3176,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented TokenEconomizer trust, scrubbed commands, and uninstall ownership."
+      "reason": "Documented per-host failures and skipping an unfetched TokenEconomizer clone."
     }
   },
   "object_format": "sha1",
