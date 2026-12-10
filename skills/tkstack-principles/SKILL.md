@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Markdown only; no provider, harness, or runtime dependency. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Tkstack principles

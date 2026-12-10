@@ -26,7 +26,7 @@
         },
         "skills/learn/skills/codify/SKILL.md": {
           "mode": "100644",
-          "oid": "95a7dd184f90e288f732ecb7b47118cad2be2acb"
+          "oid": "35eb3ddaa3b3a3b33fbdbb75ae501786db72d056"
         },
         "skills/learn/skills/codify/commands/help.md": {
           "mode": "100644",
@@ -226,7 +226,7 @@
         },
         "skills/learn/skills/skillify/SKILL.md": {
           "mode": "100644",
-          "oid": "99f9aac6800703d71e4ab0721637b072d6fa18d0"
+          "oid": "c37f33eb5a43e6d6ecedfcaa846d42a90c71927f"
         },
         "skills/learn/skills/skillify/commands/help.md": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored lost natural-language triggers in owned and Learn skill descriptions, rewrote Learn subskill commands to /learn <name> in the routing generator, regenerated the routing inventory, and synced marketplace descriptions. Mapped pages already document that invocation."
+      "reason": "Bumped patch versions for every owned and Learn skill whose index changed in this branch, synced marketplace versions, and set the root plugin to 0.8.1 because Scratch was added. Mapped pages do not quote those version numbers."
     },
     "catalog": {
       "docs": {
@@ -482,11 +482,11 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "ea826a6ba2bbf6036744457f53e30abdcbf6e39d"
+          "oid": "c32fc179ff6a71b0673257152df82cea9d1c6095"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
-          "oid": "714bd17d8029a71673e89d49b03a055122151c1a"
+          "oid": "8892eb13dc69a3d92c29b17b3696eab8bbe53ca9"
         },
         ".cursor/rules/graphify.mdc": {
           "mode": "100644",
@@ -526,7 +526,7 @@
         },
         "plugin.json": {
           "mode": "100644",
-          "oid": "0b04dc5894fbe2a11cf72b031abb0e0b5992231e"
+          "oid": "c01eec0c6414dd4bf19d128e9bf97b3d538c7bcb"
         },
         "skills/skills.json": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored lost natural-language triggers in owned and Learn skill descriptions, rewrote Learn subskill commands to /learn <name> in the routing generator, regenerated the routing inventory, and synced marketplace descriptions. Mapped pages already document that invocation."
+      "reason": "Bumped patch versions for every owned and Learn skill whose index changed in this branch, synced marketplace versions, and set the root plugin to 0.8.1 because Scratch was added. Mapped pages do not quote those version numbers."
     },
     "documentation": {
       "docs": {
@@ -1143,7 +1143,7 @@
         },
         "skills/constrain/SKILL.md": {
           "mode": "100644",
-          "oid": "7cf2b94655a2bee89f41ff91492d41f9d13134b3"
+          "oid": "d4ee17fa13b7f9aeaca63ddad323f5a44b3347af"
         },
         "skills/constrain/commands/help.md": {
           "mode": "100644",
@@ -1283,7 +1283,7 @@
         },
         "skills/document/SKILL.md": {
           "mode": "100644",
-          "oid": "abb7c76528bb42b92b882d117dca8b07f753aa2b"
+          "oid": "6c89f2cf58ddfea022720f59daeab0c26fcf227e"
         },
         "skills/document/commands/help.md": {
           "mode": "100644",
@@ -1363,7 +1363,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "8989281e6cef38547a2c1793c68f7593de757843"
+          "oid": "6c9aeac6c733d25193dff85dd3b9385d555297ad"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -1583,7 +1583,7 @@
         },
         "skills/investigate/SKILL.md": {
           "mode": "100644",
-          "oid": "82f5ada6f6dd50955a54ac04913db9671c93ce55"
+          "oid": "8f77acf2ddc885682292abb150dca493bd7521c3"
         },
         "skills/investigate/commands/help.md": {
           "mode": "100644",
@@ -1663,7 +1663,7 @@
         },
         "skills/learn/SKILL.md": {
           "mode": "100644",
-          "oid": "2312271099c66a6dff2bcf1fa932ad7414b50b85"
+          "oid": "c06578e1ed7f1d84f7370711a64e34bd7c5bbedf"
         },
         "skills/learn/commands/codify.md": {
           "mode": "100644",
@@ -1923,7 +1923,7 @@
         },
         "skills/learn/skills/flowify/SKILL.md": {
           "mode": "100644",
-          "oid": "ab5028c420e1a3949aaa20ba68feffa898466826"
+          "oid": "2198e092da8207c50cda730ff00e428d8cdf8185"
         },
         "skills/learn/skills/flowify/commands/help.md": {
           "mode": "100644",
@@ -2071,7 +2071,7 @@
         },
         "skills/learn/skills/hookify/SKILL.md": {
           "mode": "100644",
-          "oid": "df2e22fb6718d6524f0738a35786598dee97bc1a"
+          "oid": "4b69f60f95b4b2e117028631ae54a6e4dcb3dcc7"
         },
         "skills/learn/skills/hookify/commands/help.md": {
           "mode": "100644",
@@ -2183,7 +2183,7 @@
         },
         "skills/learn/skills/instructify/SKILL.md": {
           "mode": "100644",
-          "oid": "1dbf51cb24e0d5bf1411d4bed2625669a2ab2712"
+          "oid": "b828839f53b882585226628776cf44c0c1693b90"
         },
         "skills/learn/skills/instructify/commands/help.md": {
           "mode": "100644",
@@ -2287,7 +2287,7 @@
         },
         "skills/learn/skills/lintify/SKILL.md": {
           "mode": "100644",
-          "oid": "65323f3ae489fa9755e4b1b4684067838359239f"
+          "oid": "444e875843070bb995ebbe3321db078067ed3614"
         },
         "skills/learn/skills/lintify/commands/help.md": {
           "mode": "100644",
@@ -2435,7 +2435,7 @@
         },
         "skills/learn/skills/reusify/SKILL.md": {
           "mode": "100644",
-          "oid": "aace1b772d9bfd462de1a5d9754e9069b0187954"
+          "oid": "417271e959ce8ef902fe67b2a7d67f051fe39506"
         },
         "skills/learn/skills/reusify/commands/help.md": {
           "mode": "100644",
@@ -2579,7 +2579,7 @@
         },
         "skills/learn/skills/testify/SKILL.md": {
           "mode": "100644",
-          "oid": "d52eb636f47bd38342fa628d711c925c5768aa90"
+          "oid": "82af73f89a7d08519ae86ff01d873872126e6177"
         },
         "skills/learn/skills/testify/commands/help.md": {
           "mode": "100644",
@@ -2675,7 +2675,7 @@
         },
         "skills/scratch/SKILL.md": {
           "mode": "100644",
-          "oid": "1524e2e00b544310773fcf51502654fd0f08f63a"
+          "oid": "82d2c8b6bb61fb1b58e6a29d805c05ec9e598ef8"
         },
         "skills/sdlc/LICENSE": {
           "mode": "100644",
@@ -2683,7 +2683,7 @@
         },
         "skills/sdlc/SKILL.md": {
           "mode": "100644",
-          "oid": "5eb8aaf0900b78a811abc9a91462128614600010"
+          "oid": "d25fc6cdb8aa4b7d8604a33046138fcf50ab1e7e"
         },
         "skills/sdlc/commands/claim.md": {
           "mode": "100644",
@@ -2911,7 +2911,7 @@
         },
         "skills/tkstack-principles/SKILL.md": {
           "mode": "100644",
-          "oid": "c7bca9d82c895715aca894de4211801f27eb90fe"
+          "oid": "36c49cc8e5750bd003478761d0857c382ea7358c"
         },
         "skills/tkstack-principles/commands/help.md": {
           "mode": "100644",
@@ -3003,7 +3003,7 @@
         },
         "skills/unslop/SKILL.md": {
           "mode": "100644",
-          "oid": "960129652991d9bc0a626e27385ae2d0e5c47b72"
+          "oid": "ec080ce791bf1d3eb2114916604d5d34c91a17df"
         },
         "skills/unslop/catalog/seeds.json": {
           "mode": "100644",
@@ -3111,7 +3111,7 @@
         },
         "skills/web-performance/SKILL.md": {
           "mode": "100644",
-          "oid": "73c1c099ad1602adf4d805d8457706bf40a846f9"
+          "oid": "0f696723099ebf033f34205687373eeab3bb35ca"
         },
         "skills/write/LICENSE": {
           "mode": "100644",
@@ -3119,7 +3119,7 @@
         },
         "skills/write/SKILL.md": {
           "mode": "100644",
-          "oid": "ec9e6ec774478e991b47402b4a4e2c2c69090c82"
+          "oid": "abb1913736f460fe5f0009178a1d66b84049f505"
         },
         "skills/write/commands/help.md": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored a short execute and verify sequence in the document, write, and hill-climb entrypoints. Mapped skills pages already require an execution spine and do not quote these steps."
+      "reason": "Bumped patch versions for every owned and Learn skill whose index changed in this branch, synced marketplace versions, and set the root plugin to 0.8.1 because Scratch was added. Mapped pages do not quote those version numbers."
     }
   },
   "object_format": "sha1",

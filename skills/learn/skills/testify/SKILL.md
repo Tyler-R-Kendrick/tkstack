@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Python 3.11+ for the bundled Python CLI test generator. The typed command interface requires tkstack's managed command-schema runtime. Other test types use their native project tooling."
 metadata:
   author: Tyler Kendrick
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Testify

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Python 3.11+ for the optional offline planner and writer. Portable instruction data; project-file adapters for AGENTS.md, CLAUDE.md, Cursor, and Copilot. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Instructify

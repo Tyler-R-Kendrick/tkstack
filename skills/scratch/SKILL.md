@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Any agent harness; TKstack's state helper requires Python 3.11+."
 metadata:
   author: Tyler Kendrick
-  version: "0.1.1"
+  version: "0.1.2"
   kind: guidance
 ---
 

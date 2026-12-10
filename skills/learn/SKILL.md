@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires Python 3.11 or newer for the bundled helper. The steering format has no harness dependency. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.8.0"
+  version: "0.8.1"
 ---
 
 # Learn

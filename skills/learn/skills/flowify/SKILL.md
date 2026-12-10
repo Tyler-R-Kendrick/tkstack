@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Python 3.11+ for the offline authoring helper. MAF inspection needs PyYAML 6.x; native MAF or Grok/Rhai validation/execution requires its actual runtime. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Flowify

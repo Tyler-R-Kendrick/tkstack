@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Requires Node.js, agent-browser with a compatible browser, and the project's runnable web app. Modern Web Guidance is retrieved with its npm CLI."
 metadata:
   author: Tyler Kendrick
-  version: "0.1.0"
+  version: "0.1.1"
   kind: guidance
 ---
 

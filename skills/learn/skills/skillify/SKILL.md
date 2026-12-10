@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Markdown command interfaces require the bundled hash-locked PyYAML/jsonschema environment. Python 3.11+ for packaging and pure-code workflows. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # Skillify

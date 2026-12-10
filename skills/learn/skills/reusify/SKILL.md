@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Harness independent. Python 3.11+ for optional read-only catalog/evidence helpers. Actual generation, compilation, editor expansion, and package checks require their native engines. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Reusify

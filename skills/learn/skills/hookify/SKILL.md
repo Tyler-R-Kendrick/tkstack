@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Python 3.11+ for the offline rule engine and replay. Bundled native adapter supports Claude Code PreToolUse and Stop command hooks; other harnesses require verified adapters. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Hookify

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Harness independent. Python 3.11+ for the optional offline comparison helper. Actual experiments require the project's runner and relevant runtime or media tools. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.4.1"
+  version: "0.4.2"
   disable-model-invocation: "true"
 ---
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Markdown and repository tools suffice. OpenWiki's real MCP lifecycle is optional and must be available before claiming its state/Claims guarantees. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Document

@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Markdown guidance works in any harness. Use available repository, search, history, and runtime tools; unavailable sources remain gaps. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Investigate

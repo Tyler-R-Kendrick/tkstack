@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Harness independent. Python 3.11+ for the optional example scaffolder. Native validation requires the selected CLI/runtime; semantic review stays with the invoking agent. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Lintify

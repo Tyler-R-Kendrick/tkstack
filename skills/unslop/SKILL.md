@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Python 3.11+ for the optional offline catalog helper. Visual and runtime review require tools that can inspect the actual artifacts. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Unslop
