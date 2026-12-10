@@ -37,7 +37,7 @@ Grok's host functions, journal, cancellation, or agent budget controls.
 
 ## Native setup and validation
 
-The generated MAF package pins the published `agent-framework-declarative==1.4.0`
+The generated MAF package pins the published `agent-framework-declarative==2.0.0`
 and includes a hash-locked dependency set for the tested CPython 3.12/Linux
 profile. Its Power Fx expressions need a supported .NET runtime; installing the
 Python packages alone does not satisfy that dependency. Regenerate/test a lock
@@ -76,12 +76,16 @@ bindings rather than inventing a `Parallel` YAML action. See
 
 ## Verification performed here
 
-The checked-out Microsoft source advertises 1.4.1, while PyPI's published release
-is 1.4.0. The generated pin was verified against PyPI rather than assumed from
-source metadata. Native checks ran in an isolated ignored environment under
+The checked-out Microsoft source advertises 1.4.1. PyPI's current published
+release is 2.0.0, and the generated pin matches that release. The earlier native
+checks ran in an isolated ignored environment under
 `.tkstack/evidence/flowify/maf-venv`, with a project-local .NET **8.0.33** runtime
 whose SHA-512 matched Microsoft's release metadata. Global Python/home
-configuration was left alone.
+configuration was left alone. Those receipts are for the previous 1.4.0 pin.
+
+The 2.0.0 pin was hash-installed on CPython 3.12. `WorkflowFactory.create_workflow_from_yaml`
+built the example graph. Power Fx execution was not repeated, so the .NET 8.0.33
+receipt stays historical.
 
 Actual MAF 1.4.0 graph construction and execution passed:
 

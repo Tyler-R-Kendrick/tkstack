@@ -102,7 +102,7 @@
         },
         "skills/learn/skills/codify/references/command-definitions.md": {
           "mode": "100644",
-          "oid": "bb75fb317362eb27887e1428dfebd9f0fd09858f"
+          "oid": "ddda9bece2b9c894206f122f55456eb2b3e0cda3"
         },
         "skills/learn/skills/codify/references/commands.md": {
           "mode": "100644",
@@ -134,11 +134,11 @@
         },
         "skills/learn/skills/codify/requirements/requirements.in": {
           "mode": "100644",
-          "oid": "1c1b1a8bab053f8c0a746922a673a560f955878f"
+          "oid": "e05e128d229764f46a1ae8deda81dd5d98388542"
         },
         "skills/learn/skills/codify/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "916c4c6e58d8e15f73c38d3ec2b7221609e37d9d"
+          "oid": "a35a6f47eb0f620e18d3c0aed0f3c2dca1efe29a"
         },
         "skills/learn/skills/codify/scripts/codify.py": {
           "mode": "100644",
@@ -190,7 +190,7 @@
         },
         "skills/learn/skills/codify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "c7c02db3866e6eb712a45ef62acd96b81378567d"
+          "oid": "769d7923c168c9ad23115123ebe972221afce40f"
         },
         "skills/learn/skills/codify/scripts/workflow_authoring.py": {
           "mode": "100644",
@@ -314,15 +314,15 @@
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/references/command-definitions.md": {
           "mode": "100644",
-          "oid": "bb75fb317362eb27887e1428dfebd9f0fd09858f"
+          "oid": "ddda9bece2b9c894206f122f55456eb2b3e0cda3"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.in": {
           "mode": "100644",
-          "oid": "1c1b1a8bab053f8c0a746922a673a560f955878f"
+          "oid": "e05e128d229764f46a1ae8deda81dd5d98388542"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "916c4c6e58d8e15f73c38d3ec2b7221609e37d9d"
+          "oid": "a35a6f47eb0f620e18d3c0aed0f3c2dca1efe29a"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/scripts/codify.py": {
           "mode": "100644",
@@ -426,7 +426,7 @@
         },
         "skills/learn/skills/skillify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "be886c48b9b32e4b5a33652e898100631062a2c8"
+          "oid": "3f89dd285b554cfd15bf127096d8c2b13831c700"
         },
         "skills/learn/skills/skillify/templates/SKILL.md.tmpl": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Skillify lever provenance now cites the current lever snapshot. Authoring docs do not describe that pin."
+      "reason": "PyYAML pin moved to 6.0.4 in the codify and skillify command-schema locks. The version is recorded in command-definitions.md; mapped authoring docs do not cite package versions."
     },
     "catalog": {
       "docs": {
@@ -902,7 +902,7 @@
         },
         "docs/flowify.md": {
           "mode": "100644",
-          "oid": "ffb4224e2841715362944f794a2ed23f4318f66b"
+          "oid": "621f1115fedc45d1696301a1b0c3ecfef2f54ccb"
         },
         "docs/grok-learn.md": {
           "mode": "100644",
@@ -934,7 +934,7 @@
         },
         "docs/reusify.md": {
           "mode": "100644",
-          "oid": "6aa7340871450c8eb75bbe1216f3401a3a7f4279"
+          "oid": "cc03c65485542b3111dfd08632a3811563f39cf3"
         },
         "docs/sdlc.md": {
           "mode": "100644",
@@ -1212,7 +1212,7 @@
         },
         "skills/constrain/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "c768e4ab9df1fb4f7d7b5296ab40d720d6f7b2f4"
+          "oid": "6776032df6faf0ec0469d1535ce6d28d85bfff64"
         },
         "skills/constrain/scripts/boundaries.py": {
           "mode": "100644",
@@ -1264,7 +1264,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "516ea6eb00a6c582fb867c4bd0cc493c95127721"
+          "oid": "cf349d3d02288615cace0afb3339b71fd2ea154f"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -1540,7 +1540,7 @@
         },
         "skills/hill-climb/scripts/requirements-gepa.lock": {
           "mode": "100644",
-          "oid": "dada3d19e738b06e4c51809f263f99f1fc5e4128"
+          "oid": "6431c3db8630901dfc9fe3317f64277925504e01"
         },
         "skills/hill-climb/scripts/run.py": {
           "mode": "100644",
@@ -1944,7 +1944,7 @@
         },
         "skills/learn/skills/flowify/references/backends.md": {
           "mode": "100644",
-          "oid": "912d1c85ca46182d06f88273cd6223078b0caa03"
+          "oid": "847626a1967dbb9747281848bf42c11037335ff8"
         },
         "skills/learn/skills/flowify/references/distilled-sources.md": {
           "mode": "100644",
@@ -1964,7 +1964,7 @@
         },
         "skills/learn/skills/flowify/references/sources.md": {
           "mode": "100644",
-          "oid": "89ba4bb79955186af870767b771b7b22a6ec10ff"
+          "oid": "3f9fb9a43ad53caf7a55f03525ab43d70be97793"
         },
         "skills/learn/skills/flowify/references/storage.md": {
           "mode": "100644",
@@ -1980,7 +1980,7 @@
         },
         "skills/learn/skills/flowify/scripts/flowify.py": {
           "mode": "100644",
-          "oid": "040a7cf343b18186693bee2ce070c688848ee46b"
+          "oid": "4e03fdab482d4bf28c6ab1a496d394849d651058"
         },
         "skills/learn/skills/flowify/scripts/json_contract.py": {
           "mode": "100644",
@@ -2012,11 +2012,11 @@
         },
         "skills/learn/skills/flowify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "d1358889c493e514b079966455da790c1b39d17c"
+          "oid": "5070e0b989315efabcbb6d77cfdf384d4cb53137"
         },
         "skills/learn/skills/flowify/templates/maf/README.md.tmpl": {
           "mode": "100644",
-          "oid": "700360cd1e9bfe72514fd6a3f1ddf208f227c162"
+          "oid": "f53f333b09c1ad2029acc5122db25152d66cc987"
         },
         "skills/learn/skills/flowify/templates/maf/bindings.py": {
           "mode": "100644",
@@ -2028,11 +2028,11 @@
         },
         "skills/learn/skills/flowify/templates/maf/requirements.lock": {
           "mode": "100644",
-          "oid": "b3900d52cec4df83cd2a80e6e48bdd8ba3c7cb26"
+          "oid": "71b3ace8929d7f8ec68a9c1fbed106e4039ae0c9"
         },
         "skills/learn/skills/flowify/templates/maf/requirements.txt": {
           "mode": "100644",
-          "oid": "e6ba153d268d84292eea30906218364d40de6968"
+          "oid": "4d0d81ddfa3bc0f0ac713ea791c02af1980f8185"
         },
         "skills/learn/skills/flowify/templates/maf/run.py": {
           "mode": "100644",
@@ -2456,15 +2456,15 @@
         },
         "skills/learn/skills/reusify/examples/copier/copier.yml": {
           "mode": "100644",
-          "oid": "378b92a3d7e71542427f8c0b894a81aa99249b96"
+          "oid": "fa1626a56b35a90b2a99cca1d7cfe066bae35b8d"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.lock": {
           "mode": "100644",
-          "oid": "4ca7188e5b4d3bd0902dd186177aef4acb6791ac"
+          "oid": "6bfde37f7bf4ff322280d39023545581f6c142b9"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.txt": {
           "mode": "100644",
-          "oid": "19d4ab74aa7f23c964bdec0236aa37318ceb4caa"
+          "oid": "08212e7f7d4c81a3d7ab88e7c2b1c4aafe5b4cf0"
         },
         "skills/learn/skills/reusify/examples/copier/template/README.md.jinja": {
           "mode": "100644",
@@ -2516,7 +2516,7 @@
         },
         "skills/learn/skills/reusify/references/sources.md": {
           "mode": "100644",
-          "oid": "069a57de39434d2abf2f8e621de5c69236e45a6b"
+          "oid": "037a6cb15a6c9f3387bb87f26ac8068990453925"
         },
         "skills/learn/skills/reusify/references/storage.md": {
           "mode": "100644",
@@ -2524,7 +2524,7 @@
         },
         "skills/learn/skills/reusify/references/templates.md": {
           "mode": "100644",
-          "oid": "ba73bf81907b096e6daec04a1883f4543cf44b59"
+          "oid": "2a6971269b40e2e7556727f67cdc35f4b24217f9"
         },
         "skills/learn/skills/reusify/scripts/contract.json": {
           "mode": "100644",
@@ -2560,7 +2560,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "23fe9b36f585fb8ce982e1ffb3bbc6b88a2fa77f"
+          "oid": "61ebcdccc9d1a806165908bf8c6ed8256ab69fb6"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -3180,7 +3180,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Promptfoo is pinned to 0.127.0 and the ESLint example to 9.39.5. ESLint 10.16.0 rejects the template RuleTester type property, so the example stays on the latest 9.x release. docs/lintify.md records the validated ESLint version."
+      "reason": "Raised the flowify MAF pin to agent-framework-declarative 2.0.0 and the Copier example to 9.19.1, and refreshed their hash locks. Cosmic Ray stays 8.9.0 and GEPA stays 0.1.4."
     }
   },
   "object_format": "sha1",

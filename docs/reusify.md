@@ -66,7 +66,7 @@ Use their actual language/build contracts; the catalog supports `macro` entries
 and filtered discovery. Keep source generation additive where the native API
 requires it; source rewriting is a different tool.
 
-The working Copier 9.7.1 example uses native YAML/Jinja, typed validated inputs,
+The working Copier 9.19.1 example uses native YAML/Jinja, typed validated inputs,
 and a hashed dependency lock resolved/tested on CPython 3.12/Linux.
 Its reusable verifier runs the actual CLI, compiles/consumes generated Python,
 checks quotes/non-BMP Unicode/code-shaped literals, rejects invalid input, and
