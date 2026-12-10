@@ -33,7 +33,7 @@ what it actually exposes and mark unavailable values unknown.
 
 ## Offline framework scoring
 
-Promptfoo 0.126.0 is pinned in the package lock and is used as an established
+Promptfoo 0.127.0 is pinned in the package lock and is used as an established
 assertion library, not as an agent harness or model provider. The helper invokes
 only its fixed `equals` assertion on judgments already supplied by the invoking
 agent; it accepts no framework config, custom executable, provider or model.
@@ -49,7 +49,8 @@ cp <evalify>/requirements/package*.json /project/.tkstack/runtime/evalify/
 npm ci --prefix /project/.tkstack/runtime/evalify --ignore-scripts --no-audit --no-fund
 ```
 
-The runtime needs Node.js 22.22.0 or newer. Update the manifests together and
+The runtime needs Node.js `^22.22.2`, `^24.15.0`, or `>=26`, matching the
+pinned Promptfoo engines field. Update the manifests together and
 review the lock. A project-owned input must be at most 1 MiB and contain:
 
 ```json

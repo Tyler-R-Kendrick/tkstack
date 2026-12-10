@@ -2,7 +2,7 @@
 
 [GitHub Lever](https://github.com/github/lever) is a Copilot plugin for measured
 feedback loops and delivery playbooks. This repository pins version 0.1.0 at
-`f859d0aa2be96981157ee0480655c84877e3cd98` in `sources.lock.json`.
+`a0acf31d730d90248c30237225442bdd991f17b2` in `sources.lock.json`.
 
 The selected snapshot contains all 16 skills and their scripts, text guides,
 templates, configuration examples, automation recipes, official plugin manifest,
@@ -75,8 +75,10 @@ Copilot goals, background agents, automations, and entitled model panels need
 their real Copilot tools and account access; installing Markdown does not
 provide those capabilities in another harness.
 
-For a native Copilot plugin installation on a host with Copilot available,
-the pinned checkout can be registered with:
+`/lever <plain words>` picks the verb. The Copilot app install is one
+confirmation for marketplace `github/lever` and plugin `lever@lever`:
+`ghapp://plugins/install?source=lever%40lever&marketplace=github%2Flever`.
+From this checkout, register the local marketplace:
 
 ```sh
 copilot plugin marketplace add ./vendor/lever

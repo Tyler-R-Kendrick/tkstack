@@ -42,7 +42,7 @@ class LintifyTests(unittest.TestCase):
             self.assertEqual((target / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         self.assertTrue((self.root / "lintbook/.lintbook/gen/no-dbg.df").is_file())
         self.assertFalse(list((self.root / "lintbook/.lintbook/gen").glob("*.json")))
-        for backend, version in (("eslint", "9.39.1"),):
+        for backend, version in (("eslint", "9.39.5"),):
             lock = json.loads((self.root / backend / "package-lock.json").read_text())
             self.assertEqual(lock["packages"]["node_modules/" + backend]["version"], version)
         with self.assertRaisesRegex(ValueError, 'Unsupported backend'):

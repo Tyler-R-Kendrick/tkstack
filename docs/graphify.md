@@ -12,7 +12,11 @@ generation under `.tkstack/cache/upstreams/`. The copy is the upstream bytes.
 Home dotfiles setup installs `graphifyy`; it does not start an index.
 
 When `graphify` is on PATH, the upstream skill's own commands are the interface.
-tkstack does not wrap them.
+tkstack does not wrap them. Structural lookups are `graphify def`, `callers`,
+`callees`, `chain`, `importers`, `tests`, and `outline`. `--force` rebuilds
+and may shrink the graph. The vendored package requires Python `>=3.11.5,<3.15`.
+The `mcp` extra and `graphify-mcp` script (`graphify.serve:_main`) are unchanged,
+so the installer wrapper and `mcp.json` entry still match.
 
 Code parsing uses the native tree-sitter extractors. Preserve `EXTRACTED` versus
 `INFERRED` relationship labels and verify current source. Semantic extraction
@@ -75,11 +79,12 @@ the host's configuration route.
 
 ## Verification and limits
 
-The historical source snapshot records **32 files** from
-[`0a8cd4e1e342235fe53e881fb5d591bf0460071f`](https://github.com/Graphify-Labs/graphify/tree/0a8cd4e1e342235fe53e881fb5d591bf0460071f),
+The pinned source snapshot is graphify 0.9.129: **32 files** from
+[`10e7522ede1b4ddd1421bdc6c710988dfe9bc35a`](https://github.com/Graphify-Labs/graphify/tree/10e7522ede1b4ddd1421bdc6c710988dfe9bc35a),
 including the native skill variants, all their sidecars, metadata, Apache 2.0
 license, original MIT license, and NOTICE. Git blob identities and file modes
 are recorded in `sources.lock.json`. A separate PyPI hash lock is not committed.
+Home setup installs current PyPI `graphifyy[mcp]`, not this git tag.
 
 Native checks build a two-file fixture (5 nodes, 7 edges), verify an extracted
 `calculate → double` call, query/path output, missing-symbol exit 4, the managed

@@ -13,7 +13,7 @@ interface principles. Research does not create new correction evidence.
   scheduling/caching, additional inputs, native diagnostics, and additive output.
 - [Copier configuration](https://github.com/copier-org/copier/blob/18150bd3605a144db86cb87341add7313634f23f/docs/configuring.md)
   documents native questions, validation, template roots, Jinja rendering, tasks,
-  and input/update settings. The concrete example targets Copier 9.7.1.
+  and input/update settings. The concrete example targets Copier 9.19.1.
 - [VS Code native snippets](https://github.com/microsoft/vscode-docs/blob/af4859a5fb06e699ca687d0bd56367f5ed0f3399/docs/editing/userdefinedsnippets.md)
   establishes JSON snippet scope, prefixes, bodies, and placeholders. Editor
   settings are adapters, not prerequisites for the portable reuse procedure.

@@ -95,14 +95,15 @@ choices, conditional references, and retained native specialists.
 ## Graphify (1)
 
 The official Graphify Labs skill uses matching native Codex/Claude variants and
-its generic Agent Skills variant for Cursor. All eight reference sidecars are
-bundled in each generated view. This repository does not commit a PyPI lock for
-the host `graphifyy` package. MCP, hooks, state conventions, and native
-validation are described in [Graphify setup](graphify.md).
+its generic Agent Skills variant for Cursor. The pinned snapshot is graphifyy
+0.9.129, with the same eight reference sidecars and unchanged `graphify-mcp`
+entry. This repository does not commit a PyPI lock for the host `graphifyy`
+package. MCP, hooks, state conventions, and native validation are described in
+[Graphify setup](graphify.md).
 
 ## Official Caveman (22)
 
-The official 4.0.1 snapshot includes all root skills below and the three
+The official 5.1.0 snapshot includes all root skills below and the three
 Cavecrew agents. Native hook behavior, startup controls, and host limits are
 documented in [Caveman setup](caveman.md).
 
@@ -135,14 +136,16 @@ documented in [Caveman setup](caveman.md).
 
 [`openwiki`](../vendor/openwiki/integrations/openwiki/SKILL.md) is LangChain's
 official skill for repository wiki retrieval, generation, and updates through
-its resumable MCP lifecycle. The local runtime and all three MCP host identities
-are configured; see [installation and evidence](openwiki.md).
+its resumable MCP lifecycle. The vendored copy is the 0.9.0 snapshot. The
+local runtime and all three MCP host identities are configured; see
+[installation and evidence](openwiki.md).
 
 ## GitHub Lever (16)
 
-Lever's native menu exposes `/lever`; the other skills are routed verbs with
-upstream `user-invocable: false` metadata preserved. Menus and Copilot-specific
-capabilities depend on the actual host. See [setup and dials](lever.md).
+Lever's native menu exposes `/lever <verb>` and `/lever <plain words>`. The
+other skills are routed verbs with upstream `user-invocable: false` metadata
+preserved. Menus and Copilot-specific capabilities depend on the actual host.
+See [setup and dials](lever.md).
 
 | Verb | Skill |
 | --- | --- |
@@ -163,7 +166,7 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | health | [`run-health-review`](../vendor/lever/skills/run-health-review/SKILL.md) |
 | steer | [`steer-once`](../vendor/lever/skills/steer-once/SKILL.md) |
 
-## Pstack (58)
+## Pstack (60)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
@@ -186,6 +189,7 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | [`maintain-verification-skill`](../vendor/pstack/skills/maintain-verification-skill/SKILL.md) | main | User only |
 | [`make-bot-ui`](../vendor/pstack/skills/make-bot-ui/SKILL.md) | main | User only |
 | [`no-comments`](../vendor/pstack/skills/no-comments/SKILL.md) | main | User only |
+| [`no-prose`](../vendor/pstack/skills/no-prose/SKILL.md) | main | User only |
 | [`poteto-help`](../vendor/pstack/skills/poteto-help/SKILL.md) | main | User only |
 | [`poteto-mode`](../vendor/pstack/skills/poteto-mode/SKILL.md) | main | User only |
 | [`principle-attack-the-premise`](../vendor/pstack/skills/principle-attack-the-premise/SKILL.md) | main | User only |
@@ -214,6 +218,7 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | [`principle-type-system-discipline`](../vendor/pstack/skills/principle-type-system-discipline/SKILL.md) | main | User only |
 | [`recall`](../vendor/pstack/skills/recall/SKILL.md) | main | User only |
 | [`reflect`](../vendor/pstack/skills/reflect/SKILL.md) | main | User only |
+| [`reframe`](../vendor/pstack/skills/reframe/SKILL.md) | main | User only |
 | [`setup-pstack`](../vendor/pstack/skills/setup-pstack/SKILL.md) | main | User or model |
 | [`sharpen`](../vendor/pstack/skills/sharpen/SKILL.md) | main | User only |
 | [`show-me-your-work`](../vendor/pstack/skills/show-me-your-work/SKILL.md) | main | User only |
@@ -249,11 +254,12 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | [`what-did-i-get-done`](../vendor/cursor-team-kit/skills/what-did-i-get-done/SKILL.md) | main | User or model |
 | [`workflow-from-chats`](../vendor/cursor-team-kit/skills/workflow-from-chats/SKILL.md) | main | User or model |
 
-## Theo's Tstack (9)
+## Theo's Tstack (10)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
 | [`babysit-pr`](../vendor/tstack/skills/babysit-pr/SKILL.md) | main | User or model |
+| [`catch-up`](../vendor/tstack/skills/catch-up/SKILL.md) | main | User or model |
 | [`council`](../vendor/tstack/skills/council/SKILL.md) | main | User or model |
 | [`file-pr`](../vendor/tstack/skills/file-pr/SKILL.md) | main | User or model |
 | [`full-send`](../vendor/tstack/skills/full-send/SKILL.md) | main | User or model |
@@ -263,7 +269,7 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | [`sol-loop`](../vendor/tstack/skills/sol-loop/SKILL.md) | main | User or model |
 | [`takeover`](../vendor/tstack/skills/takeover/SKILL.md) | main | User or model |
 
-## Matt Pocock (38)
+## Matt Pocock (40)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
@@ -285,6 +291,7 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | [`loop-me`](../vendor/matt-pocock/skills/in-progress/loop-me/SKILL.md) | beta | User only |
 | [`matt-tdd`](../vendor/matt-pocock/skills/engineering/tdd/SKILL.md) | engineering | User or model |
 | [`migrate-to-shoehorn`](../vendor/matt-pocock/skills/misc/migrate-to-shoehorn/SKILL.md) | misc | User or model |
+| [`perfect-docs`](../vendor/matt-pocock/skills/in-progress/perfect-docs/SKILL.md) | beta | User or model |
 | [`pr`](../vendor/matt-pocock/skills/engineering/pr/SKILL.md) | engineering | User or model |
 | [`prototype`](../vendor/matt-pocock/skills/engineering/prototype/SKILL.md) | engineering | User or model |
 | [`research`](../vendor/matt-pocock/skills/engineering/research/SKILL.md) | engineering | User or model |
@@ -293,6 +300,7 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | [`setup-matt-pocock-skills`](../vendor/matt-pocock/skills/engineering/setup-matt-pocock-skills/SKILL.md) | engineering | User only |
 | [`setup-pre-commit`](../vendor/matt-pocock/skills/misc/setup-pre-commit/SKILL.md) | misc | User or model |
 | [`setup-ts-deep-modules`](../vendor/matt-pocock/skills/in-progress/setup-ts-deep-modules/SKILL.md) | beta | User only |
+| [`software-factory`](../vendor/matt-pocock/skills/in-progress/software-factory/SKILL.md) | beta | User only |
 | [`teach`](../vendor/matt-pocock/skills/productivity/teach/SKILL.md) | productivity | User only |
 | [`to-questionnaire`](../vendor/matt-pocock/skills/productivity/to-questionnaire/SKILL.md) | productivity | User only |
 | [`to-spec`](../vendor/matt-pocock/skills/engineering/to-spec/SKILL.md) | engineering | User only |
@@ -350,18 +358,24 @@ capabilities depend on the actual host. See [setup and dials](lever.md).
 | [`wikiskill-maintainer`](../vendor/wikiskill/skills/wikiskill-maintainer/SKILL.md) | main | User or model |
 | [`wikiskill-proposer`](../vendor/wikiskill/skills/wikiskill-proposer/SKILL.md) | main | User or model |
 
-## Google Stitch design-md (1)
+## Google Stitch (5)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
 | [`design-md`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/design-md/SKILL.md) | main | User or model |
+| [`enhance-prompt`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/enhance-prompt/SKILL.md) | main | User or model |
+| [`site-md`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/site-md/SKILL.md) | main | User or model |
+| [`stitch-loop`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/stitch-loop/SKILL.md) | main | User or model |
+| [`taste-design`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/taste-design/SKILL.md) | main | User or model |
 
-## Emil Kowalski (17)
+## Emil Kowalski (22)
 
 Design engineering, UI polish, and animation from `emilkowalski/skills`. The
 snapshot is the complete upstream tree at the pinned revision, including the
 skill trees, both cheatsheets, LICENSE, and README (MIT). It installs only into
-shared `.agents/skills`. `emil-design-eng` is the default. The UI variant picker
+shared `.agents/skills`. `ask-emil` routes inside this set and is user-invoked.
+`learn-taste` records this session's design corrections and is user-invoked.
+`emil-design-eng` is the default. The UI variant picker
 installs as `emil-prototype` so Matt's `prototype` keeps its name.
 
 | Skill | Bucket | Invocation |
@@ -371,13 +385,18 @@ installs as `emil-prototype` so Matt's `prototype` keeps its name.
 | [`animation-performance`](../vendor/emil-kowalski/skills/animation-performance/SKILL.md) | main | User or model |
 | [`animation-vocabulary`](../vendor/emil-kowalski/skills/animation-vocabulary/SKILL.md) | main | User or model |
 | [`apple-design`](../vendor/emil-kowalski/skills/apple-design/SKILL.md) | main | User or model |
+| [`ask-emil`](../vendor/emil-kowalski/skills/ask-emil/SKILL.md) | main | User only |
 | [`ask-sonner`](../vendor/emil-kowalski/skills/ask-sonner/SKILL.md) | main | User or model |
 | [`break-ui`](../vendor/emil-kowalski/skills/break-ui/SKILL.md) | main | User or model |
 | [`choreograph`](../vendor/emil-kowalski/skills/choreograph/SKILL.md) | main | User or model |
 | [`emil-design-eng`](../vendor/emil-kowalski/skills/emil-design-eng/SKILL.md) | main | User or model |
 | [`emil-prototype`](../vendor/emil-kowalski/skills/prototype/SKILL.md) | main | User only |
 | [`find-animation-opportunities`](../vendor/emil-kowalski/skills/find-animation-opportunities/SKILL.md) | main | User or model |
+| [`fix-layout-shift`](../vendor/emil-kowalski/skills/fix-layout-shift/SKILL.md) | main | User or model |
+| [`gestures`](../vendor/emil-kowalski/skills/gestures/SKILL.md) | main | User or model |
 | [`improve-animations`](../vendor/emil-kowalski/skills/improve-animations/SKILL.md) | main | User or model |
+| [`interrupt-ui`](../vendor/emil-kowalski/skills/interrupt-ui/SKILL.md) | main | User or model |
+| [`learn-taste`](../vendor/emil-kowalski/skills/learn-taste/SKILL.md) | main | User only |
 | [`mobile-native`](../vendor/emil-kowalski/skills/mobile-native/SKILL.md) | main | User or model |
 | [`pick-ui-library`](../vendor/emil-kowalski/skills/pick-ui-library/SKILL.md) | main | User only |
 | [`remove-animations`](../vendor/emil-kowalski/skills/remove-animations/SKILL.md) | main | User or model |

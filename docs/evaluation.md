@@ -14,14 +14,14 @@ companion skills Pstack references.
 
 | Source | Pinned revision | Skills | Snapshot files |
 | --- | --- | ---: | ---: |
-| Pstack 0.15.43 | `93b916d4a1e806507e22f4716b352fa91f2b227e` | 58 | 551 |
+| Pstack 0.15.51 | `86f7cdeff476dad1196e2edc7137488e68b97788` | 60 | 643 |
 | Cursor Team Kit 1.2.0 | `74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12` | 18 | 29 |
-| Tstack | `1085050f3baed1ac724caa4a8166145fb2ac88af` | 9 | 16 |
-| Matt Pocock 1.3.2 | `a496f5513d4a4cf889bc48e189e579f4b0bdf6aa` | 38 | 176 |
+| Tstack | `1a1d7b076a633d31a33b2f3b984b7f9a9351246d` | 10 | 17 |
+| Matt Pocock 1.3.2 | `1fffdf0c54d934d4cde43044cdf7477ec5284dfd` | 40 | 189 |
 
-The 306 source files retain their licenses, byte contents, executable modes,
+The 878 source files retain their licenses, byte contents, executable modes,
 and symlink targets. Matt's collection includes the 27 promoted skills, four
-misc skills, and all seven beta skills currently present upstream. Beta skills
+misc skills, and all nine beta skills currently present upstream. Beta skills
 can change or disappear upstream; their pinned versions remain reproducible.
 
 ## Later sources
@@ -34,16 +34,16 @@ limited to skills, agents, LICENSE, and README: Matt Pocock's snapshot includes
 `.github/`, `.changeset/`, and plugin manifests. SkillOpt and Lever record a
 `selection` because those snapshots are partial. Emil Kowalski and ub-mode
 omit `selection` because their pins are the complete upstream trees. Other
-later packages can omit `selection` and still lock a subset; Google Stitch
-`design-md` and OpenWiki do.
+later packages can omit `selection` and still lock a subset; Google Stitch's
+utility skills and OpenWiki do.
 
 | Source | Pinned revision | Skills | Snapshot files | License |
 | --- | --- | ---: | ---: | --- |
-| Emil Kowalski skills | `c8a79627b59d72d764d6ab6f2c87c09a48169833` | 17 | 33 | MIT |
+| Emil Kowalski skills | `5feb47473c2b4f0b160c7d82f5361e0669e6864f` | 22 | 38 | MIT |
 | ub-mode | `3da62bf3fcfd2034de41f30d920d2739e566171f` | 1 | 3 | MIT |
 
 Emil Kowalski's collection is design engineering, UI polish, and animation.
-The snapshot is the full 33-file upstream tree, including the performance and
+The snapshot is the full 38-file upstream tree, including the performance and
 UI cheatsheets. `emil-design-eng` is the default. His `prototype` installs as
 `emil-prototype` so Matt's `prototype` keeps its name. The generated view
 rewrites that skill's name and quoted calls, including the call from `break-ui`.
@@ -52,19 +52,19 @@ ub-mode is Robert C. Martin's reduced make-it-work, make-it-right, then practice
 skill, and its three-file snapshot is already the whole repository. Its
 `SKILL.md` is at the repository root, so `paths.skills` is `.`. The companion
 crapper, dryer, and mutator repositories are not vendored. Both install only
-into shared `.agents/skills`. The current pin is 19 sources and 1560 files.
+into shared `.agents/skills`. The current pin is 19 skill sources and 1700 locked files, besides the separate Landmines snapshot.
 
 ## Findings and decisions
 
 ### Pstack and Cursor Team Kit
 
-The 0.15.43 snapshot is pinned byte-for-byte, including its executable modes.
+The 0.15.51 snapshot is pinned byte-for-byte, including its executable modes.
 The compatibility checks cover the installer, aliases, routing, and the
 statechart smoke test. The upstream skills remain instructions, and their
 Cursor-specific delegation, model routing, automations, and tools still depend
 on the active host. See [Pstack in Codex](bootstrap.md#pstack-in-codex).
 
-Pstack provides 34 workflow/reference skills and 24 engineering principles.
+Pstack provides 36 workflow/reference skills and 24 engineering principles.
 Its most useful default is `poteto-mode`; `architect`, `how`, `why`, and
 `interrogate` supply the deeper design and investigation paths. These are a
 strong fit for the requested Pstack-focused baseline.
@@ -83,9 +83,9 @@ translated into native Codex agent configuration.
 
 ### Tstack
 
-All nine skills are installed together, so the dependency chains from
+All ten skills are installed together, so the dependency chains from
 `full-send`, `full-stop`, and `takeover` are present. `file-pr`, `babysit-pr`,
-`modernize`, and `leaving-pr-comments` provide the reusable PR building blocks.
+`catch-up`, `modernize`, and `leaving-pr-comments` provide the reusable PR building blocks.
 
 `council` requires models from three providers. `sol-loop` specifically requires
 Sol and explicitly rejects silently substituting another model. T3 Code can

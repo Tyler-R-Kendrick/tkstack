@@ -69,9 +69,17 @@ class InstallTests(unittest.TestCase):
 
     def test_pinned_snapshot_is_complete_and_unchanged(self):
         install.verify_vendor(ROOT)
-        self.assertEqual(len(list((ROOT / "vendor/pstack/skills").glob("*/SKILL.md"))), 58)
-        destinations = {destination.parent.relative_to(self.target) for _, destination in self.plan}
-        self.assertEqual(destinations, {Path(".agents/skills"), Path(".claude/skills"), Path(".cursor/skills"), Path(".claude/agents"), Path(".cursor/agents"), Path(".cursor/rules"), Path(".agents"), Path(".tkstack"), Path(".grok/skills"), Path(".kimi/skills"), Path(".config/opencode/skills"), Path(".copilot/skills"), Path(".config/muse/skills")})
+        self.assertEqual(len(list((ROOT / "vendor/pstack/skills").glob("*/SKILL.md"))), 60)
+        destinations = {destination.parent.relative_to(self.target)
+                        for _, destination in self.plan}
+        self.assertEqual(destinations, {Path(".agents/skills"), Path(".claude/skills"),
+                                       Path(".cursor/skills"), Path(".claude/agents"),
+                                       Path(".cursor/agents"), Path(".cursor/rules"),
+                                       Path(".agents"), Path(".tkstack"), Path(".grok/skills"),
+                                       Path(".kimi/skills"),
+                                       Path(".config/opencode/skills"),
+                                       Path(".copilot/skills"),
+                                       Path(".config/muse/skills")})
 
         skills = install.collect(ROOT, "skills")
         self.assertEqual(skills["tdd"], ROOT / "vendor/pstack/skills/tdd")

@@ -11,7 +11,7 @@ This is independently written synthesis from the installed pinned catalog. Gener
 | higgsfield-brandkit | [Primary source](https://github.com/higgsfield-ai/skills/blob/4d0757471a704dac8729ea3c2ef0f3f330e0d9b6/higgsfield-brandkit/SKILL.md) | MIT |
 | higgsfield-websites | [Primary source](https://github.com/higgsfield-ai/skills/blob/4d0757471a704dac8729ea3c2ef0f3f330e0d9b6/higgsfield-websites/SKILL.md) | MIT |
 | impeccable | [Primary source](https://github.com/pbakaus/impeccable/blob/02523aec3e4c4580102d996d1b6a71fbe062e03f/.agents/skills/impeccable/SKILL.md) | Apache-2.0 |
-| open-design integration | [Pinned source](https://github.com/nexu-io/open-design/tree/be0403e9ffc876fd5c706864d2be768f7010e9a5) | Apache-2.0 |
+| open-design integration | [Pinned source](https://github.com/nexu-io/open-design/tree/5898d2fe6b4fe3696dac5b813a52a2ddeabbff45) | Apache-2.0 |
 
 Selected by static reuse/portability fit, not a benchmark of quality or usage. Host tools and model names are capability-dependent; missing execution or independence remains explicit. Source defaults never create new user authority, private-history access, model spend, publication, or merge permission.
 
