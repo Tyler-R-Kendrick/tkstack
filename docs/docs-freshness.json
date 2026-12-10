@@ -456,15 +456,15 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "4bbb9d797f0b85f7657545c0ff649aad9751d623"
+          "oid": "a98bbffa94e8ee8034b832867dfc49545b1ef76a"
         },
         "docs/harnesses.md": {
           "mode": "100644",
-          "oid": "6f556ff757cea2c334e95e54421640f4b8c38a51"
+          "oid": "06006d0306480d010dcb0844c5e152159920a1ba"
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "5843e5bef1bdb22b942426e46f6f3f998e0bf892"
+          "oid": "4a20e798e7ad2bb4a8aed4ec5feb183054164c7d"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -476,7 +476,7 @@
         },
         "docs/t3code.md": {
           "mode": "100644",
-          "oid": "9411acdc5aa81d526e88e52f44f42caaee0c9d67"
+          "oid": "cfec2596befd8ed8cc0ace652ec0bda51ca99254"
         }
       },
       "inputs": {
@@ -506,7 +506,11 @@
         },
         "integrations/latest.py": {
           "mode": "100644",
-          "oid": "c0637edbbbd55e6fbe2e271f637b5fa90d3b7500"
+          "oid": "2b9509ee05dcf25e206458d1af985f6eab46b3df"
+        },
+        "integrations/tokeneconomizer.py": {
+          "mode": "100644",
+          "oid": "735bf70eab691fbd7ee8f2987728612f9866d783"
         },
         "mcp.json": {
           "mode": "100644",
@@ -526,7 +530,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
+      "reason": "Documented TokenEconomizer home registration, harness limits, and the mcp.json omission."
     },
     "documentation": {
       "docs": {
@@ -771,7 +775,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Reviewed the Landmines integration test and its risk record; documentation process unchanged"
+      "reason": "This snapshot keeps the existing installer tests. README and documentation.md are unchanged."
     },
     "execution": {
       "docs": {
@@ -810,7 +814,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "4bbb9d797f0b85f7657545c0ff649aad9751d623"
+          "oid": "a98bbffa94e8ee8034b832867dfc49545b1ef76a"
         },
         "docs/bootstrap.md": {
           "mode": "100644",
@@ -818,7 +822,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "5843e5bef1bdb22b942426e46f6f3f998e0bf892"
+          "oid": "4a20e798e7ad2bb4a8aed4ec5feb183054164c7d"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -876,7 +880,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
+      "reason": "Documented TokenEconomizer home registration, harness limits, and the mcp.json omission."
     },
     "skills": {
       "docs": {
@@ -886,7 +890,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "4bbb9d797f0b85f7657545c0ff649aad9751d623"
+          "oid": "a98bbffa94e8ee8034b832867dfc49545b1ef76a"
         },
         "docs/authoring.md": {
           "mode": "100644",
@@ -906,7 +910,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "5843e5bef1bdb22b942426e46f6f3f998e0bf892"
+          "oid": "4a20e798e7ad2bb4a8aed4ec5feb183054164c7d"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -3172,7 +3176,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
+      "reason": "Documented TokenEconomizer home registration, harness limits, and the mcp.json omission."
     }
   },
   "object_format": "sha1",

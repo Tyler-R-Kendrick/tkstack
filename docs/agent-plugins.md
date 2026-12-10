@@ -60,6 +60,10 @@ plugin variables.
 
 Serena requires the consumer project's absolute path. The portable protocol starts stdio processes in the plugin root by default. Use the project-scoped config emitted by `./install.sh --target /path/to/project --serena-command`. See [runtime provisioning and probes](integrations.md).
 
+## Host hook plugins
+
+TokenEconomizer is a host hook plugin. Home setup registers a current clone with the harness CLIs that load it ([integrations](integrations.md#tokeneconomizer), [harnesses](harnesses.md#tokeneconomizer)). Agent Plugins discovers `skills/*/SKILL.md` and reads `mcp.json`. The package ships hooks and a local `te` command and exposes no MCP server, so `plugin.json`, `skills/skills.json`, and `mcp.json` omit it. `EXPECTED_SERVERS` in `evals/repo-quality/repo_mcp_policy.py` stays Playwright, Firecrawl, Vercel, and Graphify.
+
 ## Client files that stay where the host reads them
 
 The spec puts client-specific plugin data under a reverse-domain `extensions`

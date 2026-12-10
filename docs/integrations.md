@@ -14,6 +14,7 @@ A fresh dotfiles installation verifies selected links, launcher, steering and in
 | Lever and GitHub Copilot | Catalog skills and repository-specific dial examples | Project owners choose their dials and native automations. [Lever](lever.md). |
 | Constrain | Personal skill and project policy initializer | Adopt and review project policy, run the public checker, then exercise a failing staged change with the selected Git hook or CI job. [Bootstrap](bootstrap.md). |
 | Landmines | Current published plugin and Oxlint runtime | Run its recommended config against selected JS/TS files. [Landmines setup](#landmines). |
+| TokenEconomizer | Current default-branch clone at `.tkstack/runtime/integrations/tokeneconomizer`, with the observed revision in that directory's `sources.json` | Home setup registers each present supported harness, then `~/.tokeneconomizer/bin/te --host <host> status` initializes `~/.tokeneconomizer` and prints host status. [TokenEconomizer](#tokeneconomizer). |
 
 Native Claude, Cursor and Codex do not acquire the portable MCP document merely by running the dotfiles installer. Inspect the client's actual registration (for example, `codex mcp list`). Plugin-capable hosts load the portable document through their own plugin route. Keep secrets in client-managed credentials or its environment. The installer performs no provider sign-in or network smoke call. The [portable specification and client packaging notes](agent-plugins.md) describe the distribution boundaries.
 
@@ -50,3 +51,11 @@ correctness and suspicious rules, including fixed sleeps and conditional
 assertions. Policies for comments, file names and return annotations were in
 separate optional configurations, not the recommended config. Review the
 installed release's rules before adopting them in a project-owned config or CI.
+
+## TokenEconomizer
+
+Home setup clones the current default branch of [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer) into `.tkstack/runtime/integrations/tokeneconomizer` and records `repository` and `revision` in `.tkstack/runtime/integrations/sources.json`. Nothing is pinned or copied into `vendor/`. Project setup does not clone or register it. `--dry-run` prints the plan. `TKSTACK_OFFLINE=1` waits for an online home setup. `--status` and `--check` print the recorded revision.
+
+Per-harness commands are in [Harness preferences](harnesses.md#tokeneconomizer). `~/.tokeneconomizer/bin/te --host <host> status` creates `~/.tokeneconomizer` and is the check. It records the installer's current git repository. Defaults stay as shipped: tool pruning and the loop guard on, micro-skills off. Setup writes no API key and no setting that adds a model call.
+
+Kimi Code and Muse Code have no install route. Pi, Hermes, Antigravity, and Droid are not tkstack harnesses. T3 Code inherits the plugin of the harness it launches ([t3code](t3code.md)). `--uninstall` removes the recorded registration in `~/.tkstack/tokeneconomizer.json`: host plugin entries, the opencode symlink, and `~/.cursor/plugins/local/tokeneconomizer`. A Cursor marketplace the build replaced is restored from `~/.tkstack/tokeneconomizer-cursor-marketplace.json`. The clone and `~/.tokeneconomizer` stay. The package is a host hook plugin, so `mcp.json`, `EXPECTED_SERVERS`, `plugin.json`, and `skills/skills.json` omit it ([Agent Plugins](agent-plugins.md#host-hook-plugins)).

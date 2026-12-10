@@ -619,6 +619,17 @@ def alias_migrations(root, target, harnesses, scope, aliases_by_source, skill_di
     return migrations
 
 
+def economizer():
+    module = getattr(economizer, 'module', None)
+    if module is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('tkstack_tokeneconomizer', Path(__file__).with_name('tokeneconomizer.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        economizer.module = module
+    return module
+
+
 def receipt_migrations(root, target, saved):
     result = {}
     for relative, old in saved.get('links', {}).items():
@@ -656,8 +667,12 @@ def installation(root, target, scope, saved, args, verify_vendor, safe_path):
                 state.runtime_generation = prepare_runtime(root)
                 state.runtime_created = state.runtime_generation != old_runtime
                 state.runtime = state.runtime_generation
+                economizer().sync(root, target, args)
             elif scope == 'home' and args.dry_run:
                 print('Would check for current upstream sources and provision bundled tools.')
+                economizer().sync(root, target, args)
+            elif scope == 'home' and (args.status or args.check or args.uninstall or os.environ.get('TKSTACK_OFFLINE') == '1'):
+                economizer().sync(root, target, args)
             yield state
         finally:
             if not state.committed and not state.applied:

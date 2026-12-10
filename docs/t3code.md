@@ -21,3 +21,7 @@ in [Harness preferences](harnesses.md).
 The default install already links Claude, Codex, and Cursor. `--harness t3code`
 also links Copilot and Grok. Repo-quality counts t3code as covered when every
 host in `delegates.t3code` is itself a harness the installer links.
+
+T3 Code launches Claude Code, Codex, Grok, or opencode. A session carries the
+[TokenEconomizer](harnesses.md#tokeneconomizer) plugin registered for that
+harness. T3 Code has no plugin install of its own.
