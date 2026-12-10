@@ -43,7 +43,7 @@ Capture visible user corrections and frustrations as evidence, then improve the 
 
 Keep semantic work in this conversation, model, and harness. Do not select another model or provider or start a different agent harness. Use deterministic local tools for measurement and execution.
 
-When creating or changing Learn workflows or any mounted subskill, give supported tests, evals, linters, subprocesses, and MCP calls a finite default deadline. Record elapsed time, timeout outcomes, and recovery when that recovery is a distinct behavior. A deadline is a safety bound, not a performance SLO. Record unsupported cancellation and uncertain remote effects. The shared [operation timing](scripts/operation_timing.py) helper records compiled runner outcomes. Direct helpers and host MCP calls need their own instrumentation.
+When creating or changing Learn workflows or any mounted subskill, give supported tests, evals, linters, subprocesses, and MCP calls a finite default deadline. Retain elapsed time and timeout outcomes, and verify recovery where that is a distinct behavior. A deadline is a safety bound, not a performance SLO. Record unsupported cancellation and uncertain remote effects. The shared [operation timing](scripts/operation_timing.py) helper records compiled runner outcomes. Direct helpers and host MCP calls need their own instrumentation.
 
 Invoke `/learn <command> [request]` or `$learn <command> [request]`. Use `help [command]` for read-only discovery. `<command> help` also requests guidance. The native helper is `python3 <learn-directory>/scripts/learn.py help [topic]`. Running it without a command shows help and does not initialize state.
 

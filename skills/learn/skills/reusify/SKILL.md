@@ -59,4 +59,4 @@ mechanism routing. Installation alone does not run initialization.
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
 
-Give supported operations a finite default deadline and an outer bound. Record elapsed time, timeout outcomes, and recovery when that recovery is a distinct behavior. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time and timeout outcomes. Test timeout recovery where meaningful. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.

@@ -43,4 +43,4 @@ A recorded review is not an independently authenticated assessment or proof
 that a test is sensitive to faults. Use Constrain for the repository policy;
 use Lintify for a static artifact rule and Hookify for a precise tool-event gate.
 
-Give supported operations a finite default deadline and an outer bound. Record elapsed time, timeout outcomes, and recovery when that recovery is a distinct behavior. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time and timeout outcomes. Test timeout recovery where meaningful. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.

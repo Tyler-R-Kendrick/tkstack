@@ -26,7 +26,7 @@
         },
         "skills/learn/skills/codify/SKILL.md": {
           "mode": "100644",
-          "oid": "26ef0965cc287f749ce82c9f7f6433082474e1d7"
+          "oid": "d8f0f0c3ba5d7e26407ce7e5ba722bfa993ae054"
         },
         "skills/learn/skills/codify/commands/help.md": {
           "mode": "100644",
@@ -226,7 +226,7 @@
         },
         "skills/learn/skills/skillify/SKILL.md": {
           "mode": "100644",
-          "oid": "bca9f9363f8faf170c301f0b83ce876df0179bd4"
+          "oid": "0de76998dcda917f0a72263867947a7b2aa18106"
         },
         "skills/learn/skills/skillify/commands/help.md": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened Learn and its subskill indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped authoring, catalog, and skills pages already name the packages and do not quote the shortened descriptions."
+      "reason": "Restored the requirement to verify timeout recovery in Learn and to test timeout recovery where meaningful in codify, flowify, hookify, instructify, lintify, reusify, skillify, and testify. Mapped authoring and skills pages do not quote those sentences."
     },
     "catalog": {
       "docs": {
@@ -1663,7 +1663,7 @@
         },
         "skills/learn/SKILL.md": {
           "mode": "100644",
-          "oid": "94fb63a928dc7680ac984f30b1cee1136652790d"
+          "oid": "67bd7b19d7fc78c0baf4e961cd350ac81dc104ab"
         },
         "skills/learn/commands/codify.md": {
           "mode": "100644",
@@ -1923,7 +1923,7 @@
         },
         "skills/learn/skills/flowify/SKILL.md": {
           "mode": "100644",
-          "oid": "c10bf62f27c3c86df42897e4aea7ef97e5f88683"
+          "oid": "8a180364f2c62887c80d268f77468fd02c861d43"
         },
         "skills/learn/skills/flowify/commands/help.md": {
           "mode": "100644",
@@ -2071,7 +2071,7 @@
         },
         "skills/learn/skills/hookify/SKILL.md": {
           "mode": "100644",
-          "oid": "8c0d96762aecdec7a0b76de91d26c0f6d3588bcd"
+          "oid": "ed22435733ac2cb054e1ff65f97088189d27e7c9"
         },
         "skills/learn/skills/hookify/commands/help.md": {
           "mode": "100644",
@@ -2183,7 +2183,7 @@
         },
         "skills/learn/skills/instructify/SKILL.md": {
           "mode": "100644",
-          "oid": "4df7a3caeb49310cf5bb49eb1107a1a6c48144bd"
+          "oid": "53e8a9f291d7b76df751a56aeb54ae993c8b5480"
         },
         "skills/learn/skills/instructify/commands/help.md": {
           "mode": "100644",
@@ -2287,7 +2287,7 @@
         },
         "skills/learn/skills/lintify/SKILL.md": {
           "mode": "100644",
-          "oid": "25124f8d46d289dcc3ebe51f7341f76e016b934d"
+          "oid": "7177a50872346a49dc8ad5aae51188d852b98384"
         },
         "skills/learn/skills/lintify/commands/help.md": {
           "mode": "100644",
@@ -2435,7 +2435,7 @@
         },
         "skills/learn/skills/reusify/SKILL.md": {
           "mode": "100644",
-          "oid": "2e39e2009c9b20eaf99dbd8b4b922dc111b5d1e6"
+          "oid": "45c0dc3f8c83263d834c8205c5c28d9203567a41"
         },
         "skills/learn/skills/reusify/commands/help.md": {
           "mode": "100644",
@@ -2579,7 +2579,7 @@
         },
         "skills/learn/skills/testify/SKILL.md": {
           "mode": "100644",
-          "oid": "6402e6ba0022581487a484dfd646b077b7fab299"
+          "oid": "31a2c538cb8aeae56f8d796932ab94844b0a3166"
         },
         "skills/learn/skills/testify/commands/help.md": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened Learn and its subskill indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped authoring, catalog, and skills pages already name the packages and do not quote the shortened descriptions."
+      "reason": "Restored the requirement to verify timeout recovery in Learn and to test timeout recovery where meaningful in codify, flowify, hookify, instructify, lintify, reusify, skillify, and testify. Mapped authoring and skills pages do not quote those sentences."
     }
   },
   "object_format": "sha1",
