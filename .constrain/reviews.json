@@ -313,9 +313,9 @@
     "overlap": "Decision algebra uses controlled receipts; live benchmark/provider execution is intentionally outside this offline gate."
   },
   "tests/test_install.py": {
-    "sha256": "a54f1015629ccbea8ddb09c23963e2f06c02b95fabc07487ea6c1c2104069619",
+    "sha256": "c0bcf6b2c5d171b70c344548366758fe27183c42c2b8fc595a59d00fe3858282",
     "risk": "Stale sources, incompatible Python, failed updates, missing generations, wrong workspaces or destructive reapply can misconfigure consumers or overwrite files.",
-    "oracle": "Exercise source and alias selection, interpreter constraints, update rollback and concurrency, missing-generation uninstall, Landmines rules, owned links, Codex discovery, Git gates and Serena argv/cwd. Verify scratch installation, ignore policy, check failure and preservation across reapply. Mutants cover rollback, interpreters and storage policy. Landmines 0.4.0: fixed sleeps and conditional assertions; disabling the latter fails. TE sync isolates host failures, keeps user-owned state, and repairs a bad clone.",
+    "oracle": "Exercise source and alias selection, interpreter constraints, update rollback and concurrency, missing-generation uninstall, Landmines rules, owned links, Codex discovery, Git gates and Serena argv/cwd. Verify scratch installation, ignore policy, check failure and preservation across reapply. Mutants cover rollback, interpreters and storage policy. Landmines 0.4.0: fixed sleeps and conditional assertions; disabling the latter fails. TE sync skips a foreign origin, restores Cursor bytes, and keeps any later edit.",
     "kinds": [
       "contract",
       "simulation",

@@ -6,6 +6,7 @@ No version is pinned and nothing is copied into vendor/. Registration is
 user-scope only. Defaults stay as upstream ships them. No API key is read
 or written. The build script and host commands see a scrubbed environment.
 """
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -186,10 +187,23 @@ def revision_of(text):
 def load_json(path):
     if not path.is_file():
         return {}
-    data = json.loads(path.read_text())
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        if path not in load_json.seen:
+            load_json.seen.add(path)
+            say(f'ignoring malformed JSON in {path.name}.')
+        return {}
     if not isinstance(data, dict):
         raise ValueError(f'Invalid TokenEconomizer receipt: {path}')
     return data
+
+
+load_json.seen = set()
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def write_json(path, data):
@@ -265,8 +279,19 @@ def obtain(destination, home, cwd):
         return None
 
 
-def keep_local(root, destination, local, changed, error):
-    """A usable clone stays in place when the network update cannot finish."""
+def trusted_origin(destination, home, cwd):
+    try:
+        url = git(['git', '-C', str(destination), 'remote', 'get-url', 'origin'], home, cwd).strip().rstrip('/')
+    except _EXPECTED:
+        return False
+    return url in (REPOSITORY, REPOSITORY + '.git')
+
+
+def keep_local(root, destination, local, changed, error, home, cwd):
+    """Keep a Microsoft clone when the network update cannot finish."""
+    if not trusted_origin(destination, home, cwd):
+        skip_clone('the existing clone origin is not microsoft/TokenEconomizer')
+        return None
     say(f'using the existing TokenEconomizer clone; network update failed: {flat(error)}.')
     write_receipt(root, local)
     return destination, local, changed
@@ -275,12 +300,17 @@ def keep_local(root, destination, local, changed, error):
 def prepare(root, home, cwd):
     """Clone or fast-forward the default branch and record the revision.
 
-    Returns None when the clone cannot be obtained, so home setup continues.
-    A usable clone already on disk is kept when the update fails.
+    Returns None when the clone cannot be obtained or its origin is not the
+    hardcoded Microsoft URL, so home setup continues. A Microsoft clone already
+    on disk is kept when the network update fails. The receipt is written only
+    when local HEAD matches that URL's HEAD.
     """
     validate_repository()
     destination = clone_path(root)
     destination.parent.mkdir(parents=True, exist_ok=True)
+    if (destination / '.git').is_dir() and not trusted_origin(destination, home, cwd):
+        skip_clone('the existing clone origin is not microsoft/TokenEconomizer')
+        return None
     got = obtain(destination, home, cwd)
     if got is None:
         return None
@@ -288,17 +318,24 @@ def prepare(root, home, cwd):
     try:
         remote = revision_of(git(['git', 'ls-remote', REPOSITORY + '.git', 'HEAD'], home, cwd, network=True))
     except _EXPECTED as error:
-        return keep_local(root, destination, local, changed, error)
+        return keep_local(root, destination, local, changed, error, home, cwd)
     receipt = read_receipt(root)
     if not changed and receipt and receipt.get('repository') == REPOSITORY and receipt.get('revision') == local == remote:
         return destination, local, False
     if local != remote:
         try:
-            git(['git', '-C', str(destination), 'pull', '--ff-only', '--quiet'], home, cwd, network=True)
+            git(['git', '-C', str(destination), 'fetch', '--quiet', REPOSITORY + '.git', 'HEAD'], home, cwd, network=True)
+            git(['git', '-C', str(destination), 'merge', '--ff-only', '--quiet', 'FETCH_HEAD'], home, cwd)
             local = local_revision(destination, home, cwd)
             changed = True
         except _EXPECTED as error:
-            return keep_local(root, destination, local, changed, error)
+            if 'fast-forward' in flat(error).lower():
+                say('skipping TokenEconomizer; cannot fast-forward to microsoft/TokenEconomizer HEAD.')
+                return None
+            return keep_local(root, destination, local, changed, error, home, cwd)
+    if local != remote:
+        say('skipping TokenEconomizer; local HEAD does not match microsoft/TokenEconomizer.')
+        return None
     write_receipt(root, local)
     return destination, local, changed
 
@@ -333,16 +370,6 @@ def announce(argv):
     say(shlex.join(argv))
 
 
-def only_ours(path):
-    try:
-        data = json.loads(path.read_text())
-    except (OSError, json.JSONDecodeError):
-        return False
-    plugins = data.get('plugins') if isinstance(data, dict) else None
-    return (isinstance(data, dict) and data.get('name') == 'tokeneconomizer' and isinstance(plugins, list)
-            and bool(plugins) and all(isinstance(item, dict) and item.get('name') == 'tokeneconomizer' for item in plugins))
-
-
 def inside(home, path):
     resolved = path.resolve()
     if not resolved.is_relative_to(home.resolve()):
@@ -350,26 +377,44 @@ def inside(home, path):
     return resolved
 
 
-def backup_cursor_market(home):
+def produced_sha(record):
+    value = record.get('cursor_market_sha256') if isinstance(record, dict) else None
+    return value if isinstance(value, str) else ''
+
+
+def backup_cursor_market(home, produced):
+    """Back up any pre-existing marketplace unless this installer wrote it."""
     market, backup = cursor_market(home), cursor_backup(home)
-    if market.is_file() and not backup.is_file() and not only_ours(market):
+    if market.is_file() and digest(market) != produced:
         backup.parent.mkdir(parents=True, exist_ok=True)
         backup.write_bytes(market.read_bytes())
 
 
-def build_cursor(home, clone, cwd, owned_before):
+def build_cursor(home, clone, cwd, owned_before, produced):
     plugin = cursor_plugin(home)
     if (plugin.exists() or plugin.is_symlink()) and 'cursor' not in owned_before:
         say('preserving the existing Cursor plugin; not replacing it.')
-        return False
+        return ''
     script = clone / 'scripts/build_plugin.py'
     if not script.is_file():
         raise ValueError(f'TokenEconomizer clone is missing {script}')
-    backup_cursor_market(home)
+    market = cursor_market(home)
+    prior = market.read_bytes() if market.is_file() else None
+    backup_cursor_market(home, produced)
     argv = (sys.executable, str(script), '--out', str(cursor_out(home)))
     announce(argv)
-    run(argv, home, cwd, scrub=True)
-    return True
+    try:
+        run(argv, home, cwd, scrub=True)
+    except _EXPECTED:
+        if prior is None:
+            market.unlink(missing_ok=True)
+        else:
+            market.parent.mkdir(parents=True, exist_ok=True)
+            market.write_bytes(prior)
+        raise
+    if not market.is_file():
+        raise ValueError(f'TokenEconomizer Cursor build did not write {market}')
+    return digest(market)
 
 
 def same_target(link, source):
@@ -427,10 +472,12 @@ def bind_cli(home, clone, cwd, name, spec, changed, owned):
         owned.pop(name, None)
 
 
-def register_host(home, clone, cwd, name, spec, changed, owned, owned_before):
+def register_host(home, clone, cwd, name, spec, changed, owned, owned_before, produced):
+    found = ''
     if name == 'cursor':
         if changed or 'cursor' not in owned_before:
-            if build_cursor(home, clone, cwd, owned_before):
+            found = build_cursor(home, clone, cwd, owned_before, produced)
+            if found:
                 owned['cursor'] = {'directory': str(cursor_plugin(home))}
             else:
                 owned.pop('cursor', None)
@@ -442,11 +489,14 @@ def register_host(home, clone, cwd, name, spec, changed, owned, owned_before):
     else:
         bind_cli(home, clone, cwd, name, spec, changed, owned)
     verify(home, clone, cwd, name)
+    return found
 
 
-def write_registration(home, clone, revision, owned):
-    write_json(registration_path(home), {
-        'clone': str(clone), 'hosts': owned, 'repository': REPOSITORY, 'revision': revision})
+def write_registration(home, clone, revision, owned, produced):
+    data = {'clone': str(clone), 'hosts': owned, 'repository': REPOSITORY, 'revision': revision}
+    if produced:
+        data['cursor_market_sha256'] = produced
+    write_json(registration_path(home), data)
 
 
 def install(root, home):
@@ -459,6 +509,7 @@ def install(root, home):
         previous = load_json(registration_path(home))
         owned = dict(previous.get('hosts') or {})
         owned_before = dict(owned)
+        produced = produced_sha(previous)
         if previous.get('revision') != revision:
             changed = True
         explain()
@@ -470,10 +521,16 @@ def install(root, home):
                 if skipped(name, command, config_exists):
                     continue
                 try:
-                    register_host(home, clone, cwd, name, spec, changed or name not in owned_before, owned, owned_before)
+                    found = register_host(
+                        home, clone, cwd, name, spec, changed or name not in owned_before, owned, owned_before, produced)
                 except _EXPECTED as error:
                     host_failed(name, error)
-        write_registration(home, clone, revision, owned)
+                    continue
+                if found:
+                    produced = found
+        if produced and not cursor_market(home).is_file():
+            produced = ''
+        write_registration(home, clone, revision, owned, produced)
 
 
 def preview(root, home):
@@ -503,14 +560,22 @@ def report(root):
         else 'not installed; an online home setup clones the current default branch.')
 
 
-def restore_cursor_market(home):
+def restore_market(home, produced):
+    """Restore our marketplace, or keep a file the user changed after install."""
     market, backup = cursor_market(home), cursor_backup(home)
+    current = digest(market) if market.is_file() else ''
+    if produced and current and current != produced:
+        say('preserving the Cursor marketplace; it changed after install.')
+        return 'preserved'
     if backup.is_file():
         market.parent.mkdir(parents=True, exist_ok=True)
         market.write_bytes(backup.read_bytes())
         backup.unlink()
-    elif market.is_file() and only_ours(market):
+        return 'restored'
+    if produced and current == produced:
         market.unlink()
+        return 'removed'
+    return 'noop'
 
 
 def remove_cursor(home):
@@ -520,7 +585,6 @@ def remove_cursor(home):
     elif plugin.exists():
         inside(home, plugin)
         shutil.rmtree(plugin)
-    restore_cursor_market(home)
 
 
 def remove_opencode(home, clone):
@@ -545,12 +609,13 @@ def unbind_cli(home, cwd, name, spec, info):
 def remove(root, home):
     record = load_json(registration_path(home))
     hosts = record.get('hosts') if isinstance(record.get('hosts'), dict) else {}
+    produced = produced_sha(record)
     clone = Path(record['clone']) if isinstance(record.get('clone'), str) else clone_path(root)
     explain()
-    if not hosts:
+    if not hosts and not cursor_backup(home).is_file() and not produced:
         say('nothing registered.')
         return
-    kept = {}
+    kept, state = {}, 'noop'
     with tempfile.TemporaryDirectory(prefix='tokeneconomizer-') as raw:
         cwd = Path(raw)
         for name, spec in HOSTS.items():
@@ -568,13 +633,32 @@ def remove(root, home):
             except _EXPECTED as error:
                 host_failed(name, error)
                 kept[name] = info
+        if 'cursor' not in kept and (cursor_backup(home).is_file() or produced or 'cursor' in hosts):
+            try:
+                state = restore_market(home, produced)
+            except _EXPECTED as error:
+                host_failed('cursor', error)
     path = registration_path(home)
-    if kept:
+    if hosts and kept:
         record['hosts'] = kept
+        if 'cursor' not in kept and state != 'preserved':
+            record.pop('cursor_market_sha256', None)
         write_json(path, record)
+    elif state == 'preserved' and produced:
+        write_json(path, {'cursor_market_sha256': produced})
     elif path.is_file():
         path.unlink()
-    say('removed registered host plugins. The clone and learned ~/.tokeneconomizer state were left in place.')
+    if not hosts:
+        say('nothing registered.')
+        return
+    tail = 'The clone and learned ~/.tokeneconomizer state were left in place.'
+    names = ', '.join(sorted(kept))
+    if not kept:
+        say('removed registered host plugins.', tail)
+    elif len(kept) == len(hosts):
+        say(f'kept {names}.', tail)
+    else:
+        say(f'kept {names}; removed the other registered host plugins.', tail)
 
 
 def sync(root, home, args):

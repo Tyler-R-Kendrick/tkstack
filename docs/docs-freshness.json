@@ -464,7 +464,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "0b4a9a62f51f7a2036bb8e7376026899db1a0c93"
+          "oid": "cc44de5bd10c8813bf75c4af0f0a52dc5df545ca"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -510,7 +510,7 @@
         },
         "integrations/tokeneconomizer.py": {
           "mode": "100644",
-          "oid": "9d6d8a4124e158c23d90eefeba407add9f0ede7d"
+          "oid": "da2fa2c8af6856694c44427e5ed7b0b2c0993638"
         },
         "mcp.json": {
           "mode": "100644",
@@ -530,7 +530,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented per-host failures and skipping an unfetched TokenEconomizer clone."
+      "reason": "Documented TokenEconomizer origin checks plus its marketplace sha256 restore."
     },
     "documentation": {
       "docs": {
@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "bd1fcd5621f09fa08ae929d618663f32d6fd22ac"
+          "oid": "0943615add645efc4addc7b6dbe7c1f600c9335b"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -699,7 +699,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "2e4d83791b4d5606edb2b6f2de19be5e7760938b"
+          "oid": "b32c44ff332602032c8689442ebcf6957a184e72"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -775,7 +775,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "TokenEconomizer failures stay isolated; no documentation.md change."
+      "reason": "TokenEconomizer tests changed and documentation.md stays unchanged."
     },
     "execution": {
       "docs": {
@@ -822,7 +822,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "0b4a9a62f51f7a2036bb8e7376026899db1a0c93"
+          "oid": "cc44de5bd10c8813bf75c4af0f0a52dc5df545ca"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -880,7 +880,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented per-host failures and skipping an unfetched TokenEconomizer clone."
+      "reason": "Documented TokenEconomizer origin checks plus its marketplace sha256 restore."
     },
     "skills": {
       "docs": {
@@ -910,7 +910,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "0b4a9a62f51f7a2036bb8e7376026899db1a0c93"
+          "oid": "cc44de5bd10c8813bf75c4af0f0a52dc5df545ca"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -3176,7 +3176,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented per-host failures and skipping an unfetched TokenEconomizer clone."
+      "reason": "Documented TokenEconomizer origin checks plus its marketplace sha256 restore."
     }
   },
   "object_format": "sha1",
