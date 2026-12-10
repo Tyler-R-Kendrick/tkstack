@@ -554,7 +554,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "12d3f779f881c307dedfce40affc5e7924a924e6"
+          "oid": "95b97e6c91b50beeacee0418252333a407e96291"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -783,7 +783,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "TokenEconomizer install tests and review digest."
+      "reason": "Install review digest matches the suite."
     },
     "execution": {
       "docs": {

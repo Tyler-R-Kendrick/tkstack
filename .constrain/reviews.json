@@ -315,7 +315,7 @@
   "tests/test_install.py": {
     "sha256": "4aec3b3e11bbd9ef876b37908f015c39116cc69ede92c33825b2dceb4562ece6",
     "risk": "Stale sources, incompatible Python, failed updates, missing generations, wrong workspaces or destructive reapply can misconfigure consumers or overwrite files.",
-    "oracle": "Exercise source and alias selection, interpreter constraints, update rollback and concurrency, missing-generation uninstall, Landmines rules, owned links, Codex discovery, Git gates and Serena argv/cwd. Verify scratch installation, ignore policy, check failure and preservation across reapply. Mutants cover rollback, interpreters and storage policy. Landmines 0.4.0: fixed sleeps and conditional assertions; disabling the latter fails. TE: foreign origin, Cursor restore.",
+    "oracle": "Exercise source and alias selection, interpreter constraints, update rollback and concurrency, missing-generation uninstall, Landmines rules, owned links, Codex discovery, Git gates and Serena argv/cwd. Verify scratch installation, ignore policy, check failure and preservation across reapply. Mutants cover rollback, interpreters and storage policy. Landmines 0.4.0: fixed sleeps and conditional assertions; disabling the latter fails.",
     "kinds": [
       "contract",
       "simulation",
