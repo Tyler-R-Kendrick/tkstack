@@ -822,7 +822,7 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "5cb81524e2dabbab2159d979730c897688605473"
+          "oid": "a0c562577ba170f973e8067a05072d6ee9c9a035"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -883,8 +883,8 @@
           "oid": "7cf7a807db4722209d13d6707a6126584c123cb1"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Pinned actions/checkout v7.0.1 and actions/setup-python v7.1.0, kept Python 3.12, and refreshed the devcontainer 3.12-bookworm image digest. Mapped setup docs do not cite those SHAs."
+      "no_doc_impact": false,
+      "reason": "Statechart Lean extraction elaborates project Lean code and therefore executes project-controlled code; point it only at a trusted tree."
     },
     "skills": {
       "docs": {

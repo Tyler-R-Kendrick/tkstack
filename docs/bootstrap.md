@@ -56,8 +56,10 @@ active session offers when delegation is authorized. `setup-pstack`, Cursor
 Custom Modes and `/loop` do not configure equivalent Codex features. Skill
 links do not register Cursor agents or rules as native Codex plugins. Statechart
 requires Node, Bun or Deno and Java 11 or later, plus pinned TLC installed via
-mise or an explicit `TLA2TOOLS` jar. Network, credentials and Benny automation
-integrations remain separate requirements; installation starts no automations.
+mise or an explicit `TLA2TOOLS` jar. Its Lean extraction elaborates project
+Lean code, so it executes project-controlled code; point it only at a trusted
+tree. Network, credentials and Benny automation integrations remain separate
+requirements; installation starts no automations.
 
 External Git project roots receive exact link paths and the entire local `.tkstack/` directory in their `info/exclude`. Its own `.gitignore` explicitly ignores `.scratch/` as well. Team instructions remain visible to Git. Avoid committing machine-specific symlinks, scratch or local runtime state. TKStack refuses to take over existing instruction blocks, link destinations or hook managers.
 
