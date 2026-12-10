@@ -109,7 +109,7 @@
     {
       "name": "scratch",
       "source": "./skills/scratch",
-      "description": "Use an ignored, task-owned workspace for drafts, whiteboarding, notes, and exploratory evaluation artifacts. Select when temporary working material needs a place during a task, then preserve requested results and clean up the finished task's own files.",
+      "description": "Use an ignored, task-owned workspace for drafts, notes, and exploratory artifacts. Select when temporary material needs a place during a task, then keep requested results and remove only that task's files.",
       "version": "0.1.1",
       "license": "MIT",
       "strict": false,
@@ -153,7 +153,7 @@
     {
       "name": "web-performance",
       "source": "./skills/web-performance",
-      "description": "Improve web performance with Chrome Modern Web Guidance and agent-browser vitals in a bounded, measured loop. Use for web performance optimization or as part of SDLC web implementation when rendering or loading can change. Compare actual browser measurements and preserve behavior and accessibility.",
+      "description": "Improve a real page with Chrome Modern Web Guidance and agent-browser vitals in a bounded measured loop. Use for web performance work, or an SDLC web change that can affect loading or rendering.",
       "version": "0.1.0",
       "license": "MIT",
       "strict": false,

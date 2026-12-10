@@ -482,7 +482,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "edb9035e5b6984e78879ae0689bd45e681946d98"
+          "oid": "14b11acafb18bed6c36df806f7e1b61ceb19f965"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -537,8 +537,8 @@
           "oid": "ea6013d44ea5dccc8dae8af4acd51334f92b2a19"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Corrected the owned skill and Learn subskill inventory, listed scratch on the Claude plugin manifest, and shortened the installed Cursor steering rule."
+      "no_doc_impact": true,
+      "reason": "Tightened the scratch and web-performance skill indexes. Mapped catalog and skills pages already name those packages and do not quote the shortened descriptions."
     },
     "documentation": {
       "docs": {
@@ -2675,7 +2675,7 @@
         },
         "skills/scratch/SKILL.md": {
           "mode": "100644",
-          "oid": "83be203dbb79a19518e90805547b023836beed8c"
+          "oid": "2a64c1579b9792f24d652f91523b9974689221d1"
         },
         "skills/sdlc/LICENSE": {
           "mode": "100644",
@@ -2803,7 +2803,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "54bce8669c3ca6f50043339fdf304cdb2e915867"
+          "oid": "48281dc115b87b57dbcf827fc83a30c16b8b75ee"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -3111,7 +3111,7 @@
         },
         "skills/web-performance/SKILL.md": {
           "mode": "100644",
-          "oid": "1fe87d81315349fe5e510c8d28b37ee5ac24020b"
+          "oid": "d52f726fc6723e947d3bcd2f301473879e813c89"
         },
         "skills/write/LICENSE": {
           "mode": "100644",
@@ -3190,8 +3190,8 @@
           "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Pointed agent standards at the skill routing guide, corrected the Learn package version and subskill count, and factored repeated distillation-inventory fields."
+      "no_doc_impact": true,
+      "reason": "Tightened the scratch and web-performance skill indexes. Mapped catalog and skills pages already name those packages and do not quote the shortened descriptions."
     }
   },
   "object_format": "sha1",
