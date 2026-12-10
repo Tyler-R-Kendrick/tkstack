@@ -167,9 +167,10 @@ agent-facing guides or maintenance-only tools that the runtime does not use.
 An older package needs a reviewed manifest before its next rebuild. Install links `.agents/steering` to destination-local state and adds
 hashed owned startup sections to external target instruction files.
 
-Self-project installation retains portable repository-owned instruction pointers
-in `AGENTS.md` and `CLAUDE.md`; external installations preserve checkout-specific
-ownership. Fresh self-install, relocation and foreign-ownership regressions cover
-this boundary in addition to the compiled-package clone check.
+Self-project installation preserves the committed `AGENTS.md` block and the
+`CLAUDE.md` import. External installations keep checkout-specific ownership in
+their generated instruction sections. Fresh self-install, relocation, and
+foreign-ownership regressions cover this boundary in addition to the
+compiled-package clone check.
 
 Native compiler bindings retain explicit provider/model/harness configuration, selected project and deadline. Nested executions share owned process groups and terminate remaining group processes when their invocation finishes or fails. Native scratch uses the shared scoped `.tkstack/sessions/` primitive.

@@ -18,7 +18,7 @@ beta buckets. Keep Pstack's engineering entry point as the preferred default.
 Export Pstack's TDD skill as `tdd` and Matt's as `matt-tdd`. Generate Matt's skill
 tree under `.tkstack/`, renaming the declaration and invocation references while
 preserving relative file links and invocation-policy metadata. Keep the rule
-in `harnesses/skills.json`. Link agents into Claude Code and Cursor and native
+in `skills/skills.json`. Link agents into Claude Code and Cursor and native
 Cursor rules into Cursor.
 
 ## Consequences

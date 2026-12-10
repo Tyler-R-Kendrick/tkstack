@@ -13,6 +13,7 @@
     "./skills/hill-climb",
     "./skills/investigate",
     "./skills/learn",
+    "./skills/scratch",
     "./skills/sdlc",
     "./skills/tkstack-principles",
     "./skills/unslop",

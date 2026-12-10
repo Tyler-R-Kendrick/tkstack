@@ -67,10 +67,12 @@ instructions; they do not claim a remote revision contains local uncommitted
 changes.
 
 Use a single installation route for a package to avoid duplicate names.
-The catalog profile installs the full placement. Omit the profile option for the small personal selection:
+Omit `--profile`, or pass `--profile catalog`, for the full placement. Pass
+`--profile personal` for the smaller personal set. `--profile development` and
+`--profile design` select those named sets. A saved explicit profile is retained.
 
 ```sh
-python3 scripts/install.py --target /path/to/project --profile catalog
+python3 scripts/install.py --target /path/to/project --profile personal
 ```
 
 Standalone packages cannot assume sibling skills or vendor trees exist. Guidance is portable; actual helpers, models, native adapters,

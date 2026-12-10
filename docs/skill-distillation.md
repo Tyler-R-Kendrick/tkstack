@@ -10,7 +10,9 @@ System/cloud plugin catalogs and private session histories are outside scope.
 
 The [complete decision inventory](skill-distillation.json) accounts for every
 original skill, its entrypoint hash, canonical source, pinned revision/license,
-disposition, and destination. Of those, 128 upstream skills contribute general
+disposition, and destination. A row omits `reason` or `review_depth` when it
+matches `defaults`, and omits `canonical_source_path` or `canonical_sha256`
+when that value equals `path` or `sha256`. Of those, 128 upstream skills contribute general
 methods, 13 remain specialist integrations without another portable copy, and
 13 existing owned packages receive the overlapping material.
 

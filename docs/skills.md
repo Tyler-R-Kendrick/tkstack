@@ -13,21 +13,10 @@ artifacts. `scratch` and `web-performance` are guidance-only skills.
 and what still requires actual semantic/provider work.
 
 
-In the catalog profile, skills install by origin. Personal skills in `skills/` join every selected
-harness; Learn's packaged subskills install inside Learn. `placement.default` in
-`skills/skills.json` sends other upstream skills to Codex
-(`.agents/skills/`), Grok (`.grok/skills`), Kimi (`.kimi/skills`), OpenCode
-(`.config/opencode/skills` at home, `.opencode/skills` in a project), GitHub
-Copilot (`~/.copilot/skills` at home, `.github/skills` in a project), and Muse
-(`~/.config/muse/skills` at home, `.agents/skills` in a project) when those
-harnesses are selected. Muse does not follow `XDG_CONFIG_HOME`. The default `./install.sh` profile selects Codex, Claude Code,
-and Cursor, so that default set lands in the shared Codex directory unless you
-pass `--harness`. Pstack and Cursor Team Kit install only to `.cursor/skills/`.
-Graphify and Impeccable keep Codex, Claude Code, and Cursor, including the
-generic view at `.tkstack/skill-views/graphify/default/`. t3code has no skills
-directory. `./install.sh --harness t3code` installs the placements of the hosts
-in `delegates.t3code` (Claude, Codex, Cursor, Copilot, and Grok). See
-[t3code](t3code.md). Links point to source instructions.
+Personal skills in `skills/` join every selected harness. Learn's packaged
+subskills install inside Learn. Placement for every other skill is
+[the routing guide](../skills/sdlc/references/skill-routing.md) and
+[harness paths](harnesses.md). Links below point at source instructions.
 Use `/name` in slash-command harnesses or `$name` in Codex. User-only entries
 preserve upstream `disable-model-invocation: true` policy. Owned `hill-climb`
 and `sdlc` store that flag under `metadata` so their `SKILL.md` files stay
@@ -45,10 +34,11 @@ Kowalski's UI prototype is `emil-prototype`; Matt's engineering prototype keeps
 calls. Upstream bytes stay unchanged. Phase routing for every installed skill
 is in [the SDLC routing guide](../skills/sdlc/references/skill-routing.md).
 
-## Skills under development (10)
+## Skills under development (11)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
+| [`constrain`](../skills/constrain/SKILL.md) | personal | User or model |
 | [`document`](../skills/document/SKILL.md) | personal | User or model |
 | [`hill-climb`](../skills/hill-climb/SKILL.md) | personal | User or SDLC subworkflow |
 | [`investigate`](../skills/investigate/SKILL.md) | personal | User or model |
@@ -60,7 +50,7 @@ is in [the SDLC routing guide](../skills/sdlc/references/skill-routing.md).
 | [`web-performance`](../skills/web-performance/SKILL.md) | development | User or SDLC subworkflow |
 | [`write`](../skills/write/SKILL.md) | personal | User or model |
 
-## Learn subskills (7)
+## Learn subskills (9)
 
 These complete packages live in `skills/learn/skills/` and install with Learn.
 Invoke them as Learn subcommands: `/learn <name> [request]`, or
@@ -69,12 +59,14 @@ Invoke them as Learn subcommands: `/learn <name> [request]`, or
 | Subskill | Bucket | Invocation |
 | --- | --- | --- |
 | [`codify`](../skills/learn/skills/codify/SKILL.md) | personal | `/learn codify` |
+| [`evalify`](../skills/learn/skills/evalify/SKILL.md) | personal | `/learn evalify` |
 | [`flowify`](../skills/learn/skills/flowify/SKILL.md) | personal | `/learn flowify` |
 | [`hookify`](../skills/learn/skills/hookify/SKILL.md) | personal | `/learn hookify` |
 | [`instructify`](../skills/learn/skills/instructify/SKILL.md) | personal | `/learn instructify` |
 | [`lintify`](../skills/learn/skills/lintify/SKILL.md) | personal | `/learn lintify` |
 | [`reusify`](../skills/learn/skills/reusify/SKILL.md) | personal | `/learn reusify` |
 | [`skillify`](../skills/learn/skills/skillify/SKILL.md) | personal | `/learn skillify` |
+| [`testify`](../skills/learn/skills/testify/SKILL.md) | personal | `/learn testify` |
 
 ## Third-party-derived packages (4)
 
@@ -415,19 +407,7 @@ replace Pstack's `tdd` name.
 | --- | --- | --- |
 | [`ub-mode`](../vendor/ub-mode/SKILL.md) | main | User or model |
 
-`constrain` owns test-value selection, verification-category review, repository
-sparsity and deployment artifact budgets. See [its index](../skills/constrain/SKILL.md)
-for the CLI and category references. The [verification selection policy](../skills/constrain/references/selection.md)
-covers evals, bounded state models, proofs, and the runtime boundaries each
-method leaves open. Each adopted workspace owns its policy in
-`.constrain/`. Its duplicate-body gate compares tests within the same fixture
-context and decorators; matching assertions across different contexts still
-need semantic review. See the [project adoption instructions](bootstrap.md#adopt-team-constraints).
-For Python/unittest projects, Constrain can also run a selected, bounded
-Cosmic Ray mutation matrix; [test-value review](../skills/constrain/references/tests.md)
-explains installation, isolation, outcome classification and review limits.
-
-`testify` ships inside Learn and creates distinct, fault-sensitive behavioral
-tests. Use `/learn testify`; it is not separately installed. `evalify` ships
-inside Learn for judgments made by the invoking agent and offline Promptfoo
-assertion scoring; use `/learn evalify`.
+`constrain` owns test-value selection, sparsity, and deployment budgets. See
+[its index](../skills/constrain/SKILL.md) and
+[project adoption](bootstrap.md#adopt-team-constraints). `testify` and `evalify`
+ship inside Learn (`/learn testify`, `/learn evalify`) and are not separate installs.
