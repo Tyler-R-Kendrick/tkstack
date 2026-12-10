@@ -506,11 +506,11 @@
         },
         "integrations/latest.py": {
           "mode": "100644",
-          "oid": "c0637edbbbd55e6fbe2e271f637b5fa90d3b7500"
+          "oid": "1c83a8693e0c3caa40e7f1d7f07bac9dfc381153"
         },
         "integrations/vendor_sync.py": {
           "mode": "100644",
-          "oid": "446ad9691040ef67c92478f3185044883d4bd570"
+          "oid": "517daa3e2ddd6c78f7179c50d4fbcc74e630d0b6"
         },
         "mcp.json": {
           "mode": "100644",
@@ -529,8 +529,8 @@
           "oid": "382514622098a598732507674a37d4833c51f2f9"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Reviewed re-synced rtk, headroom 0.46.0, open-design, skillopt, lever, openwiki 0.9.0, and graphify 0.9.129. Counts, placement, and graphify-mcp are unchanged. Live pins moved; the distillation record and SkillOpt trial did not."
+      "no_doc_impact": true,
+      "reason": "Vendor re-sync restores atomically, compares full license-file hashes, and does not reuse the installer source cache. The documented check, dry-run, and accept-license contract is unchanged."
     },
     "documentation": {
       "docs": {
@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "15de063d77fbf9c66b294059b34e61b7be08a946"
+          "oid": "807cde2aee613b85fc00941d8004c38e1150c3e2"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -775,11 +775,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "67607a781bf1fa1f900a744052deea9f22fd5a7a"
+          "oid": "1fea37cb70c5487784a4a2f893fac070eafc85aa"
         }
       },
       "no_doc_impact": true,
-      "reason": "Evalify and lintify tests now expect Promptfoo 0.127.0 and ESLint 9.39.5. Mapped documentation pages are unchanged."
+      "reason": "Vendor re-sync tests cover restore faults, the writer lock, license hashes, and cache poisoning. The documentation procedure is unchanged."
     },
     "execution": {
       "docs": {

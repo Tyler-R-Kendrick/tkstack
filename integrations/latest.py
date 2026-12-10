@@ -131,7 +131,7 @@ def source_group(url, entries, clone_dir, output):
     return result
 
 
-def prepare_sources(root):
+def prepare_sources(root, *, trust_cache=True):
     sources = json.loads((root / 'sources.lock.json').read_text())['sources']
     view_hash = hashlib.sha256()
     for path in ('skills/skills.json', 'scripts/install.py', 'integrations/latest.py'):
@@ -145,7 +145,7 @@ def prepare_sources(root):
         raise ValueError(f'Refusing to replace upstream cache path: {current}')
     for source in sources.values():
         validate_repository(source['repository'])
-    if current.is_dir():
+    if trust_cache and current.is_dir():
         existing = current.resolve()
         if not existing.is_relative_to(parent.resolve()):
             raise ValueError(f'Upstream cache escapes its directory: {current}')

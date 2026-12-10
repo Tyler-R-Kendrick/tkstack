@@ -1,211 +1,241 @@
-"""Re-sync vendored snapshots against temporary git repositories."""
 
-import hashlib
-import io
-import json
-import os
-from contextlib import redirect_stderr, redirect_stdout
+import hashlib,io,json,os,shutil,subprocess,sys,tempfile,threading,unittest
+from contextlib import nullcontext,redirect_stderr,redirect_stdout
 from pathlib import Path
-import shutil
-import subprocess
-import sys
-import tempfile
-import unittest
 from unittest.mock import patch
-
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "src"))
+ROOT=Path(__file__).resolve().parent.parent
+sys.path.insert(0,str(ROOT / "src"))
 from skill_roots import load  # noqa: E402
-
-sync = load("vendor_sync_test", ROOT / "integrations/vendor_sync.py")
-URL = "https://github.com/example/repo"
-MIT = "Permission is hereby granted, free of charge.\n"
-APACHE = "Apache License\nVersion 2.0, January 2004\n"
-
-
-def blob(content):
-    return hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest()
-
-
+sync=load("vendor_sync_test",ROOT / "integrations/vendor_sync.py")
+URL="https://github.com/example/repo"
+MIT="Permission is hereby granted, free of charge.\n"
+APACHE="Apache License\nVersion 2.0, January 2004\n"
+SRC=("--source","example")
+ACCEPT=(*SRC,"--accept-license-change","example")
+BUSY="Another dotfiles update"
+NOTHING=nullcontext()
+def hold(root,ready,done):
+  with sync.latest_module().update_lock(root):
+    ready.set()
+    done.wait(5)
+def blob(data):
+  return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 def tracked(root):
-    found = {}
-    for path in root.rglob("*"):
-        if ".tkstack" in path.parts or ".git" in path.parts or path.name.startswith("vendor-sync-"):
-            continue
-        if path.is_symlink():
-            found[path.relative_to(root).as_posix()] = ("link", os.readlink(path))
-        elif path.is_file():
-            found[path.relative_to(root).as_posix()] = ("file", path.read_bytes(), path.stat().st_mode & 0o777)
-    return found
-
-
+  found={}
+  for path in root.rglob("*"):
+    rel=path.relative_to(root).as_posix()
+    if rel.startswith((".git",".tkstack"))or "vendor-sync-" in rel:
+      continue
+    if path.is_symlink():
+      found[rel]=("link",os.readlink(path))
+    elif path.is_file():
+      found[rel]=("file",path.read_bytes(),path.stat().st_mode&0o777)
+  return found
 class VendorSyncTests(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.work = Path(self.tmp.name)
-        self.upstream = self.work / "upstream"
-        self.checkout = self.work / "checkout"
-        self.upstream.mkdir()
-        self.checkout.mkdir()
-        subprocess.run(["git", "init", "-q", "--initial-branch=main", str(self.upstream)], check=True)
-        self.env = patch.dict(os.environ, {"GIT_CONFIG_COUNT": "1",
-            "GIT_CONFIG_KEY_0": "url." + self.upstream.as_uri() + ".insteadOf", "GIT_CONFIG_VALUE_0": URL + ".git"})
-        self.env.start()
-        self.addCleanup(self.env.stop)
-
-    def commit(self, message):
-        subprocess.run(["git", "-C", str(self.upstream), "add", "-A"], check=True)
-        subprocess.run(["git", "-C", str(self.upstream), "-c", "user.name=Fixture", "-c",
-                        "user.email=fixture@example.invalid", "commit", "-qm", message], check=True)
-        return subprocess.check_output(["git", "-C", str(self.upstream), "rev-parse", "HEAD"], text=True).strip()
-
-    def write_upstream(self, rel, text, mode=0o644):
-        path = self.upstream / rel
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text)
-        path.chmod(mode)
-
-    def seed(self, revision):
-        vendor = self.checkout / "vendor" / "example"
-        shutil.copytree(self.upstream, vendor, symlinks=True, ignore=shutil.ignore_patterns(".git"))
-        entry = {"repository": URL, "revision": revision, "path": ".", "version": "1.0.0", "license": "MIT",
-                 "evaluation": "fixture", "files": sync.file_records(vendor)}
-        text = json.dumps({"version": 1, "sources": {"example": entry}}, indent=2) + "\n"
-        (self.checkout / "sources.lock.json").write_text(text)
-        return vendor
-
-    def run_sync(self, *args):
-        stdout, stderr = io.StringIO(), io.StringIO()
-        with patch.object(sync, "tool_root", lambda: self.checkout), redirect_stdout(stdout), redirect_stderr(stderr):
-            code = sync.main(list(args))
-        return code, stdout.getvalue(), stderr.getvalue()
-
-    def pin(self, extra=False):
-        self.write_upstream("README.md", "first\n")
-        self.write_upstream("package.json", '{"name": "example", "version": "1.0.0"}\n')
-        self.write_upstream("LICENSE", MIT)
-        if extra:
-            self.write_upstream("extra.txt", "remove me\n")
-            self.write_upstream("bin/run", "#!/bin/sh\necho ok\n", 0o755)
-            (self.upstream / "docs").mkdir()
-            (self.upstream / "docs" / "link").symlink_to("../README.md")
-        revision = self.commit("first")
-        self.seed(revision)
-        return revision
-
-    def test_sync_updates_revision_blobs_and_removes_deleted_files(self):
-        self.pin(extra=True)
-        self.write_upstream("README.md", "second\n")
-        (self.upstream / "extra.txt").unlink()
-        self.write_upstream("package.json", '{"name": "example", "version": "1.1.0"}\n')
-        self.write_upstream("unselected.txt", "skip\n")
-        second = self.commit("second")
-        code, _out, err = self.run_sync("--source", "example")
-        self.assertEqual(code, 0, err)
-        self.assertNotIn("WARNING", err)
-        entry = json.loads((self.checkout / "sources.lock.json").read_text())["sources"]["example"]
-        vendor = self.checkout / "vendor" / "example"
-        self.assertEqual(entry["revision"], second)
-        self.assertEqual([entry["version"], entry["license"], entry["evaluation"]], ["1.1.0", "MIT", "fixture"])
-        self.assertEqual(list(entry)[-2:], ["evaluation", "files"])
-        self.assertNotIn("extra.txt", entry["files"])
-        self.assertNotIn("unselected.txt", entry["files"])
-        self.assertFalse((vendor / "extra.txt").exists() or (vendor / "unselected.txt").exists())
-        self.assertEqual((vendor / "README.md").read_text(), "second\n")
-        self.assertEqual(entry["files"]["README.md"], {"git_blob": blob(b"second\n"), "mode": "100644"})
-        self.assertEqual(entry["files"]["bin/run"]["mode"], "100755")
-        self.assertTrue((vendor / "bin/run").stat().st_mode & 0o111)
-        self.assertEqual(entry["files"]["docs/link"], {"git_blob": blob(b"../README.md"), "mode": "120000"})
-        self.assertEqual(os.readlink(vendor / "docs" / "link"), "../README.md")
-
-    def test_license_change_blocks_until_accepted(self):
-        self.pin()
-        before = tracked(self.checkout)
-        self.write_upstream("LICENSE", APACHE)
-        self.commit("license")
-        code, _out, err = self.run_sync("--source", "example")
-        self.assertEqual(code, 1)
-        self.assertIn("WARNING", err)
-        self.assertIn("--accept-license-change example", err)
-        self.assertIn("Apache-2.0", err)
-        self.assertEqual(tracked(self.checkout), before)
-        self.assertEqual((self.checkout / "vendor/example/LICENSE").read_text(), MIT)
-        code, _out, err = self.run_sync("--source", "example", "--accept-license-change", "example")
-        self.assertEqual(code, 0, err)
-        entry = json.loads((self.checkout / "sources.lock.json").read_text())["sources"]["example"]
-        self.assertEqual(entry["license"], "Apache-2.0")
-        self.assertIn("Apache License", (self.checkout / "vendor/example/LICENSE").read_text())
-        self.assertEqual(entry["files"]["LICENSE"]["git_blob"], blob(APACHE.encode()))
-
-    def test_check_reports_drift_without_writing(self):
-        first = self.pin()
-        self.write_upstream("README.md", "two\n")
-        second = self.commit("second")
-        before = tracked(self.checkout)
-        self.assertFalse((self.checkout / ".tkstack").exists())
-        code, out, err = self.run_sync("--check")
-        self.assertEqual(code, 1, err)
-        self.assertIn(f"DRIFT example lock={first} upstream={second}", out)
-        self.assertEqual(tracked(self.checkout), before)
-        self.assertFalse((self.checkout / ".tkstack").exists())
-        path = self.checkout / "sources.lock.json"
-        lock = json.loads(path.read_text())
-        lock["sources"]["example"]["revision"] = second
-        path.write_text(json.dumps(lock, indent=2) + "\n")
-        code, out, err = self.run_sync("--check")
-        self.assertEqual(code, 0, err)
-        self.assertEqual(out.strip(), "ok")
-        self.assertFalse((self.checkout / ".tkstack").exists())
-
-    def test_dry_run_does_not_write_vendor_or_lock(self):
-        first = self.pin()
-        self.write_upstream("README.md", "two\n")
-        second = self.commit("second")
-        before = tracked(self.checkout)
-        code, out, err = self.run_sync("--dry-run", "--source", "example")
-        self.assertEqual(code, 0, err)
-        self.assertIn(f"dry-run example {first} {second}", out)
-        self.assertEqual(tracked(self.checkout), before)
-        self.assertEqual((self.checkout / "vendor/example/README.md").read_text(), "first\n")
-        entry = json.loads((self.checkout / "sources.lock.json").read_text())["sources"]["example"]
-        self.assertEqual(entry["revision"], first)
-
-
-    def test_failed_verification_restores_vendor_and_lock(self):
-        first = self.pin(extra=True)
-        self.write_upstream("README.md", "changed\n")
-        (self.upstream / "extra.txt").unlink()
-        self.commit("second")
-        before = tracked(self.checkout)
-        with patch.object(sync.install_module(), "verify_vendor", side_effect=ValueError("simulated verify failure")):
-            code, _out, err = self.run_sync("--source", "example")
-        self.assertEqual(code, 1)
-        self.assertIn("simulated verify failure", err)
-        self.assertEqual(tracked(self.checkout), before)
-        self.assertEqual((self.checkout / "vendor/example/README.md").read_text(), "first\n")
-        self.assertEqual((self.checkout / "vendor/example/extra.txt").read_text(), "remove me\n")
-        self.assertEqual(json.loads((self.checkout / "sources.lock.json").read_text())["sources"]["example"]["revision"], first)
-
-    def test_version_tracks_the_manifest_that_explains_the_lock(self):
-        specs = (
-            ("VERSION", "0.14.0\n", "0.15.0\n", "0.14.0", "0.15.0"),
-            ("pyproject.toml", '[project]\nversion="0.2.0"\n', '[project]\nversion="0.3.0"\n', "post-0.2.0-source", "post-0.3.0-source"),
-            ("Cargo.toml", '[package]\nversion="0.49.0"\n[dependencies]\nserde="1"\n',
-             '[package]\nversion="0.50.0"\n[dependencies]\nserde="1"\n', "0.49.0-source", "0.50.0-source"),
-            ("plugins/demo/.claude-plugin/plugin.json", '{"version":"1.0.0"}', '{"version":"1.1.0"}', "1.0.0-plugin", "1.1.0-plugin"),
-            ("packages/landmines/package.json", '{"version":"0.1.0"}', '{"version":"0.2.0"}', "0.1.0", "0.2.0"),
-        )
-        for index, (rel, old, new, recorded, expected) in enumerate(specs):
-            old_tree, new_tree = self.work / f"o{index}", self.work / f"n{index}"
-            for tree, text in ((old_tree, old), (new_tree, new)):
-                path = tree / rel
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(text)
-            entry = {"version": recorded}
-            self.assertIsNone(sync.refresh_version("demo", entry, old_tree, new_tree))
-            self.assertEqual(entry["version"], expected)
-        entry = {"version": "9.9.9"}
-        warning = sync.refresh_version("demo", entry, self.work / "o0", self.work / "n0")
-        self.assertEqual(entry["version"], "9.9.9")
-        self.assertIn("9.9.9", warning)
+  def setUp(self):
+    self.tmp=tempfile.TemporaryDirectory()
+    self.addCleanup(self.tmp.cleanup)
+    self.work=Path(self.tmp.name)
+    self.u,self.c=self.work / "u",self.work / "c"
+    self.u.mkdir()
+    self.c.mkdir()
+    subprocess.run(["git","init","-q","--initial-branch=main",str(self.u)],check=True)
+    key="url." + self.u.as_uri() + ".insteadOf"
+    env=patch.dict(os.environ,{"GIT_CONFIG_COUNT":"1","GIT_CONFIG_KEY_0":key,"GIT_CONFIG_VALUE_0":URL + ".git"})
+    env.start()
+    self.addCleanup(env.stop)
+    sync.FAULT=None
+    self.addCleanup(lambda:setattr(sync,"FAULT",None))
+  def commit(self,message):
+    git=["git","-C",str(self.u)]
+    subprocess.run([*git,"add","-A"],check=True)
+    subprocess.run([*git,"-c","user.name=A","-c","user.email=a@b.c","commit","-qm",message],check=True)
+    return subprocess.check_output([*git,"rev-parse","HEAD"],text=True).strip()
+  def put(self,rel,text,mode=0o644):
+    path=self.u / rel
+    path.parent.mkdir(parents=True,exist_ok=True)
+    (path.write_text if isinstance(text,str) else path.write_bytes)(text)
+    path.chmod(mode)
+  def seed(self,revision,name="MIT"):
+    vendor=self.c / "vendor/example"
+    shutil.copytree(self.u,vendor,symlinks=True,ignore=shutil.ignore_patterns(".git"))
+    entry={"repository":URL,"revision":revision,"path":".","version":"1.0.0","license":name,
+    "evaluation":"fixture","files":sync.file_records(vendor)}
+    (self.c / "sources.lock.json").write_text(json.dumps({"version":1,"sources":{"example":entry}},indent=2) + "\n")
+  def go(self,*args):
+    stdout,stderr=io.StringIO(),io.StringIO()
+    with patch.object(sync,"tool_root",lambda:self.c),redirect_stdout(stdout),redirect_stderr(stderr):
+      code=sync.main(list(args))
+    return code,stdout.getvalue(),stderr.getvalue()
+  def entry(self):
+    return json.loads((self.c / "sources.lock.json").read_text())["sources"]["example"]
+  def pin(self,extra=False,text=MIT,name="MIT"):
+    self.put("README.md","first\n")
+    self.put("package.json",'{"version":"1.0.0"}\n')
+    self.put("LICENSE",text)
+    if extra:
+      self.put("extra.txt","remove me\n")
+      self.put("bin/run","#!/bin/sh\necho ok\n",0o755)
+      (self.u / "docs").mkdir()
+      (self.u / "docs/link").symlink_to("../README.md")
+    revision=self.commit("first")
+    self.seed(revision,name)
+    return revision
+  def v(self,rel):
+    return self.c / "vendor/example" / rel
+  def same(self,before):
+    self.assertEqual(tracked(self.c),before)
+  def manifest(self,name,rel,text):
+    path=self.work / name / rel
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(text)
+    return path.parents[rel.count("/")]
+  def assertEq(self,left,right,msg=None):
+    self.assertEqual(left,right,msg)
+  def test_sync_updates_files(self):
+    self.pin(True)
+    self.put("README.md","second\n")
+    (self.u / "extra.txt").unlink()
+    self.put("package.json",'{"version":"1.1.0"}\n')
+    self.put("skip.txt","no\n")
+    rev=self.commit("second")
+    code,_o,err=self.go(*SRC)
+    e=self.entry()
+    f=e["files"]
+    self.assertEq((code,"WARNING" in err,e["revision"],e["version"],e["license"],e["evaluation"],list(e)[-2:]),
+    (0,False,rev,"1.1.0","MIT","fixture",["evaluation","files"]),err)
+    self.assertFalse(any(n in f or self.v(n).exists() for n in ("extra.txt","skip.txt")))
+    self.assertEq(self.v("README.md").read_text(),"second\n")
+    self.assertEq(f["README.md"],{"git_blob":blob(b"second\n"),"mode":"100644"})
+    self.assertEq((f["bin/run"]["mode"],self.v("bin/run").stat().st_mode&0o111),("100755",0o111))
+    self.assertEq((f["docs/link"]["mode"],f["docs/link"]["git_blob"],os.readlink(self.v("docs/link"))),
+    ("120000",blob(b"../README.md"),"../README.md"))
+  def test_check_dry_run(self):
+    first=self.pin()
+    self.put("README.md","two\n")
+    second=self.commit("second")
+    before=tracked(self.c)
+    path=self.c / "sources.lock.json"
+    code,out,err=self.go("--check")
+    self.assertEq((code,f"DRIFT example lock={first} upstream={second}" in out,(self.c / ".tkstack").exists()),(1,True,False),err)
+    self.same(before)
+    saved=path.read_text()
+    path.write_text(saved.replace(first,second))
+    code,out,_e=self.go("--check")
+    self.assertEq((code,out.strip(),(self.c / ".tkstack").exists()),(0,"ok",False))
+    path.write_text(saved)
+    code,out,err=self.go("--dry-run",*SRC)
+    self.assertEq((code,f"dry-run example {first} {second}" in out,(self.c / ".tkstack/locks").exists()),(0,True,False),err)
+    self.same(before)
+  def test_faults(self):
+    self.pin(True)
+    self.put("README.md","changed\n")
+    (self.u / "extra.txt").unlink()
+    self.commit("second")
+    before=tracked(self.c)
+    original=(self.c / "sources.lock.json").read_bytes()
+    def run(fault=None,verify=False):
+      sync.FAULT=fault
+      ctx=patch.object(sync.install_module(),"verify_vendor",side_effect=ValueError("boom")) if verify else NOTHING
+      with ctx:
+        code,_o,err=self.go(*SRC)
+      sync.FAULT=None
+      return code,err
+    def quiet(needle,fault=None,verify=False):
+      code,err=run(fault,verify)
+      self.assertEq((code,needle in err,"restore incomplete" in err,any(self.c.glob("vendor-sync-*"))),(1,True,False,False),err)
+      self.same(before)
+    quiet("boom",verify=True)
+    quiet("rename-vendor","rename-vendor")
+    quiet("rename-staged","rename-staged")
+    code,err=run("lock-restore",True)
+    raw=(self.c / "sources.lock.json").read_bytes()
+    backup=next(self.c.glob("vendor-sync-backup-*")) / "previous/example"
+    kept=(backup / "README.md").read_text() + (backup / "extra.txt").read_text()
+    got=json.loads(raw)["sources"]["example"]["files"]["README.md"]["git_blob"]
+    self.assertEq((code,"backups remain" in err,raw.endswith(b"\n"),raw != original,kept),(1,True,True,True,"first\nremove me\n"))
+    self.assertEq((got,self.v("README.md").read_text(),self.v("extra.txt").exists()),(blob(b"changed\n"),"changed\n",False))
+  def test_one_writer(self):
+    self.pin()
+    self.put("README.md","two\n")
+    second=self.commit("second")
+    before=tracked(self.c)
+    held,release=threading.Event(),threading.Event()
+    thread=threading.Thread(target=lambda:hold(self.c,held,release))
+    thread.start()
+    self.assertTrue(held.wait(5))
+    try:
+      code,_o,err=self.go(*SRC)
+      _c,out,err_c=self.go("--check")
+      code2,out2,err2=self.go("--dry-run",*SRC)
+      self.assertEq((code,BUSY in err,"DRIFT example" in out,BUSY in err_c,code2,second in out2,BUSY in err2),
+      (1,True,True,False,0,True,False),err2)
+      self.same(before)
+      self.assertTrue((self.c / ".tkstack/locks/dotfiles-update.lock").is_dir())
+    finally:
+      release.set()
+      thread.join(5)
+  def test_cache_poison(self):
+    self.pin(True)
+    latest=sync.latest_module()
+    generation=latest.prepare_sources(self.c)
+    root=generation / "sources/example"
+    readme,link=root / "README.md",root / "docs/link"
+    readme.write_text("CORRUPT\n")
+    link.unlink()
+    link.write_text("not-a-link\n")
+    current=self.c / ".tkstack/cache/upstreams/current"
+    current.symlink_to(os.path.relpath(generation,current.parent))
+    reused=latest.prepare_sources(self.c)
+    code,_o,err=self.go(*SRC)
+    self.assertEq((reused.resolve(),readme.read_text(),link.is_symlink()),(generation.resolve(),"CORRUPT\n",False))
+    self.assertEq((code,self.v("README.md").read_text(),os.readlink(self.v("docs/link"))),(0,"first\n","../README.md"),err)
+  def test_license_bytes(self):
+    self.pin(text="A\n",name="custom")
+    def edit(text=None,take=False):
+      before=tracked(self.c)
+      if text is not None:
+        self.put("LICENSE",text)
+        self.commit("e")
+      code,_o,err=self.go(*(ACCEPT if take else SRC))
+      if take:
+        self.assertEq(code,0,err)
+        return self.entry()["license"]
+      self.assertEq(code,1,err)
+      self.same(before)
+      return err
+    self.assertIn("unrecognized:",edit("B\n"))
+    self.assertTrue(edit(take=True).startswith("unrecognized:"))
+    self.assertIn("MIT",edit(MIT))
+    self.assertEq(edit(take=True),"MIT")
+    self.assertIn("unrecognized:",edit("Z\n"))
+    self.assertEqual(self.entry()["license"],"MIT")
+    self.assertTrue(edit(take=True).startswith("unrecognized:"))
+    body=(MIT + "a" *70000).encode()
+    self.assertEq(edit(body,True),"MIT")
+    old=self.v("LICENSE").read_bytes()
+    nxt=body[: - 1] + b"b"
+    edit(nxt)
+    self.assertEq(self.v("LICENSE").read_bytes(),old)
+    self.assertEq(old[:65536],nxt[:65536])
+    err=edit(APACHE)
+    self.assertIn("--accept-license-change example",err)
+    self.assertIn("Apache-2.0",err)
+    self.assertEq(edit(take=True),"Apache-2.0")
+    self.assertEq(self.entry()["files"]["LICENSE"]["git_blob"],blob(APACHE.encode()))
+  def test_versions(self):
+    rows=(
+    ("VERSION","{v}\n","{v}"),
+    ("pyproject.toml",'[project]\nversion="{v}"\n',"post-{v}-source"),
+    ("Cargo.toml",'[package]\nversion="{v}"\n[d]\nversion="9"\n',"{v}-source"),
+    ("p/plugin.json",'{{"version":"{v}"}}',"{v}-plugin"),
+    ("packages/a/package.json",'{{"version":"{v}"}}',"{v}"),
+    )
+    for i,(rel,fmt,recorded) in enumerate(rows):
+      trees=[self.manifest(f"{label}{i}",rel,fmt.format(v=value))for label,value in (("o","1"),("n","2"))]
+      entry={"version":recorded.format(v="1")}
+      self.assertIsNone(sync.refresh_version("demo",entry,*trees))
+      self.assertEq(entry["version"],recorded.format(v="2"))
+    entry={"version":"9.9.9"}
+    warning=sync.refresh_version("demo",entry,self.work / "o0",self.work / "n0")
+    self.assertEq((entry["version"],"9.9.9" in warning),("9.9.9",True))

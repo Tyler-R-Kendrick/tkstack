@@ -3,8 +3,11 @@
 
 Selection comes from the lock through prepare_sources. --check compares each
 recorded revision with upstream HEAD using git ls-remote and writes nothing.
---dry-run leaves vendor/ and the lock unchanged. A changed LICENSE or COPYING
-identity is refused unless --accept-license-change NAME is given.
+--dry-run leaves vendor/ and the lock unchanged and does not take the writer
+lock. A changed LICENSE or COPYING file, including an unrecognized or
+past-64KiB edit, is refused unless --accept-license-change NAME is given.
+Accepted unrecognized files record a content hash instead of a stale SPDX id.
+Sync builds a fresh checkout and does not reuse the installer source cache.
 """
 from concurrent.futures import ThreadPoolExecutor
 import argparse
@@ -25,6 +28,7 @@ sys.dont_write_bytecode = True
 TOOL_ROOT = Path(__file__).resolve().parent.parent
 _LATEST = None
 _INSTALL = None
+FAULT = None
 _VERSION_TEMPLATES = ('{version}', '{version}-source', '{version}-plugin', 'post-{version}-source')
 _RECORDED_LICENSE = re.compile(
     r'(?<![A-Za-z0-9])(?:Apache-2\.0|BUSL-1\.1|GPL-3\.0|GPL-2\.0|BSD-3-Clause|BSD-2-Clause|0BSD|MIT|ISC|Unlicense)(?![A-Za-z0-9])')
@@ -199,14 +203,20 @@ def license_files(tree):
             if (path.is_file() or path.is_symlink()) and _LICENSE_NAME.match(path.name)]
 
 
-def license_text(path, root):
-    target = path
+def license_bytes(path, root):
+    """Full license bytes. A symlink contributes its target text, or the link text if it escapes."""
     if path.is_symlink():
+        link = os.readlink(path).encode()
         resolved = path.resolve()
         if not resolved.is_file() or not resolved.is_relative_to(root.resolve()):
-            return ''
-        target = resolved
-    return target.read_bytes()[:65536].decode('utf-8', errors='replace')
+            return b'symlink:' + link
+        return resolved.read_bytes()
+    return path.read_bytes()
+
+
+def license_token(data):
+    kind = classify_license(data.decode('utf-8', errors='replace'))
+    return kind or 'unrecognized:' + hashlib.sha256(data).hexdigest()
 
 
 def classify_license(text):
@@ -232,14 +242,12 @@ def classify_license(text):
     return None
 
 
-def identity_set(tree):
-    # The recorded string may name a subset, such as Apache plus retained MIT
-    # text. Compare recognized identities, not copyright years or wording.
-    found = set()
+def license_identities(tree):
+    """Path, full-content hash, and SPDX id or an explicit unrecognized hash."""
+    found = {}
     for path in license_files(tree):
-        kind = classify_license(license_text(path, tree))
-        if kind:
-            found.add(kind)
+        data = license_bytes(path, tree)
+        found[path.relative_to(tree).as_posix()] = (hashlib.sha256(data).hexdigest(), license_token(data))
     return found
 
 
@@ -250,21 +258,22 @@ def recorded_license_ids(value):
 
 
 def license_changed(old_tree, new_tree, recorded):
-    old_ids = identity_set(old_tree)
-    new_ids = identity_set(new_tree)
+    old_ids, new_ids = license_identities(old_tree), license_identities(new_tree)
+    if old_ids != new_ids:
+        return True
     recorded_ids = recorded_license_ids(recorded)
-    return old_ids != new_ids or (bool(recorded_ids) and not recorded_ids.issubset(new_ids))
+    recognized = {token for _digest, token in new_ids.values() if not str(token).startswith('unrecognized:')}
+    return bool(recorded_ids) and not recorded_ids.issubset(recognized)
 
 
 def canonical_license(tree):
-    ids = identity_set(tree)
-    ranked = [path for path in license_files(tree) if path.name.upper() in ('LICENSE', 'COPYING')]
-    ranked.sort(key=lambda path: (len(path.relative_to(tree).parts), path.relative_to(tree).as_posix()))
-    primary = classify_license(license_text(ranked[0], tree)) if ranked else None
-    ordered = [primary] if primary else []
-    ordered.extend(sorted(ids - {primary}))
-    if not ordered:
+    identities = license_identities(tree)
+    if not identities:
         return None
+    ranked = [rel for rel in identities if Path(rel).name.upper() in ('LICENSE', 'COPYING')]
+    ranked.sort(key=lambda rel: (len(Path(rel).parts), rel))
+    ordered = [identities[ranked[0]][1]] if ranked else []
+    ordered.extend(sorted({token for _digest, token in identities.values()} - set(ordered)))
     return ordered[0] if len(ordered) == 1 else ' and '.join(ordered)
 
 
@@ -293,13 +302,29 @@ def stage_source(source, destination):
         (destination / path.relative_to(source)).chmod(path.stat().st_mode & 0o777)
 
 
-def write_lock(path, lock):
-    temporary = path.with_name('.' + path.name + '.tmp')
+def fail_at(label):
+    if FAULT == label:
+        raise OSError('injected fault: ' + label)
+
+
+def write_bytes(path, data, fault=None):
+    """Replace path atomically. A fault before replace leaves the previous bytes intact."""
+    mode = path.stat().st_mode & 0o777 if path.is_file() and not path.is_symlink() else 0o644
+    descriptor, name = tempfile.mkstemp(prefix='.' + path.name + '.', dir=path.parent)
+    os.close(descriptor)
+    temporary = Path(name)
     try:
-        temporary.write_text(json.dumps(lock, indent=2) + '\n')
+        temporary.write_bytes(data)
+        temporary.chmod(mode)
+        if fault:
+            fail_at(fault)
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def write_lock(path, lock):
+    write_bytes(path, (json.dumps(lock, indent=2) + '\n').encode())
 
 
 def assemble_vendor(vendor, staged_vendor, replacements):
@@ -320,19 +345,26 @@ def assemble_vendor(vendor, staged_vendor, replacements):
 
 
 def restore_vendor(vendor, backup, lock_path, original):
+    """Put the previous lock and vendor back. No backup means vendor was not moved."""
     problems = []
     try:
+        if lock_path.read_bytes() != original:
+            write_bytes(lock_path, original, 'lock-restore')
+    except OSError as error:
+        problems.append(str(error))
+    if problems:
+        return problems
+    try:
+        if not backup.exists():
+            return problems
         if vendor.is_symlink() or vendor.is_file():
             vendor.unlink()
         elif vendor.exists():
             shutil.rmtree(vendor)
-        if not vendor.exists() and backup.exists():
+        if vendor.exists():
+            problems.append('vendor path still exists')
+        else:
             os.rename(backup, vendor)
-    except OSError as error:
-        problems.append(str(error))
-    try:
-        if lock_path.read_bytes() != original:
-            lock_path.write_bytes(original)
     except OSError as error:
         problems.append(str(error))
     return problems
@@ -345,45 +377,59 @@ def publish(root, lock, replacements):
     original = lock_path.read_bytes()
     vendor = root / 'vendor'
     work = Path(tempfile.mkdtemp(prefix='vendor-sync-backup-', dir=root))
-    keep_backup = False
+    backup = work / 'previous'
+    discard = False
     try:
         staged_vendor = work / 'vendor'
         staged_vendor.mkdir()
         assemble_vendor(vendor, staged_vendor, replacements)
-        backup = work / 'previous'
-        os.rename(vendor, backup)
         try:
+            os.rename(vendor, backup)
+            fail_at('rename-vendor')
             os.rename(staged_vendor, vendor)
+            fail_at('rename-staged')
             write_lock(lock_path, lock)
             install.verify_vendor(root)
         except BaseException as error:
             problems = restore_vendor(vendor, backup, lock_path, original)
-            if problems:
-                keep_backup = True
+            if problems or backup.exists():
                 raise ValueError(
                     f'vendor sync failed ({error}); restore incomplete: {"; ".join(problems)}; backups remain in {work}') from error
             raise
+        discard = True
     finally:
-        if not keep_backup:
+        if discard or not backup.exists():
             shutil.rmtree(work, ignore_errors=True)
+
+
+def load_lock(root):
+    lock = json.loads((root / 'sources.lock.json').read_text())
+    if lock.get('version') != 1 or not isinstance(lock.get('sources'), dict):
+        raise ValueError('Unsupported sources.lock.json version')
+    return lock
 
 
 def execute(root, args):
     if args.check and (args.dry_run or args.accept_license_change):
         raise ValueError('--check does not take --dry-run or --accept-license-change')
-    lock_path = root / 'sources.lock.json'
-    lock = json.loads(lock_path.read_text())
-    if lock.get('version') != 1 or not isinstance(lock.get('sources'), dict):
-        raise ValueError('Unsupported sources.lock.json version')
+    if args.check:
+        lock = load_lock(root)
+        return check(lock, selected_names(lock, args.source or []))
+    if args.dry_run:
+        return sync_sources(root, args)
+    with latest_module().update_lock(root):
+        return sync_sources(root, args)
+
+
+def sync_sources(root, args):
+    lock = load_lock(root)
     requested = args.source or []
     accepted = set(args.accept_license_change or [])
     unknown = sorted(accepted - set(lock['sources']))
     if unknown:
         raise ValueError('Unknown source for --accept-license-change: ' + ', '.join(unknown))
     names = selected_names(lock, requested)
-    if args.check:
-        return check(lock, names)
-    generation = latest_module().prepare_sources(root)
+    generation = latest_module().prepare_sources(root, trust_cache=False)
     receipts = json.loads((generation / 'sources.json').read_text())
     updated = copy.deepcopy(lock)
     warnings = []
@@ -407,13 +453,9 @@ def execute(root, args):
             if version_warning:
                 warnings.append(version_warning)
             if license_changed(old_tree, new_tree, entry.get('license')):
-                proposed = canonical_license(new_tree)
+                proposed = canonical_license(new_tree) or 'none'
                 if name in accepted:
-                    if proposed:
-                        entry['license'] = proposed
-                    else:
-                        warnings.append(
-                            f"WARNING: {name}: license text changed but the new identity was not recognized; keeping {entry.get('license')!r}.")
+                    entry['license'] = proposed
                 else:
                     blocked.append((name, entry.get('license'), proposed))
             entry['revision'] = revision
