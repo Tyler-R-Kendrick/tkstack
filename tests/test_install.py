@@ -1244,7 +1244,17 @@ _te = load("tkstack_tokeneconomizer_install", ROOT / "integrations/tokeneconomiz
 _te_latest = load("tkstack_latest_te_install", ROOT / "integrations/latest.py")
 _TE_REV, _TE_NEXT = "a" * 40, "b" * 40
 _TE_SECRET = "super-secret-token-value"
+
+
+def _te_exec(directory, name, text):
+    """Install one stub and nothing else, so the real machine stays off PATH."""
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / name
+    path.write_text(text)
+    path.chmod(0o755)
+    return path
 _TE_GIT = r"""#!/bin/sh
+PATH=/usr/bin:/bin
 printf '%s\n' "$*" >> "$GIT_LOG"
 d=
 [ "$1" = -C ] && d=$2 && shift 2
@@ -1255,7 +1265,7 @@ clone)
   printf '%s\n' "$TE_REV" > "$d/.git/HEAD"
   cat > "$d/plugin/scripts/te" << 'END'
 #!/bin/sh
-printf '%s\n' "$*" >> "$TE_LOG"
+printf '%s\n' "$PWD" "$*" >> "$TE_LOG"
 exit 0
 END
   chmod +x "$d/plugin/scripts/te"
@@ -1278,7 +1288,6 @@ esac
 exit 0
 """
 _TE_HARNESS = "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$HARNESS_LOG\"\nexit 0\n"
-_TE_HIDDEN = ("git", "claude", "codex", "copilot", "grok", "opencode", "cursor")
 
 
 def _te_flags(**extra):
@@ -1299,22 +1308,26 @@ class TokenEconomizerInstallTests(unittest.TestCase):
         self.git_log = self.base / "git.log"
         self.harness_log = self.base / "harness.log"
         self.te_log = self.base / "te.log"
-        stubs = {"git": _TE_GIT}
+        bindir = self.base / "bin"
+        _te_exec(bindir, "git", _TE_GIT)
         for name in ("claude", "codex", "copilot", "grok", "opencode"):
-            stubs[name] = _TE_HARNESS
-        self.path = _stub_path(self.base / "bin", _TE_HIDDEN, stubs)
+            _te_exec(bindir, name, _TE_HARNESS)
+        self.path = str(bindir)
         self.env = {
             "PATH": self.path, "HOME": str(self.home), "GIT_LOG": str(self.git_log),
             "HARNESS_LOG": str(self.harness_log), "TE_LOG": str(self.te_log),
             "TE_REV": _TE_REV, "OPENAI_API_KEY": _TE_SECRET,
+            "LANG": "C.UTF-8", "TMPDIR": str(self.base / "tmp"),
         }
+        Path(self.env["TMPDIR"]).mkdir()
 
     def run_sync(self, home=None, root=None, extra=None, **flag):
         env = dict(self.env)
         if extra:
             env.update(extra)
+        env = {key: value for key, value in env.items() if value is not None}
         buf = StringIO()
-        with patch.dict(os.environ, env, clear=False), redirect_stdout(buf):
+        with patch.dict(os.environ, env, clear=True), redirect_stdout(buf):
             _te.sync(root or self.root, home or self.home, _te_flags(**flag))
         return buf.getvalue()
 
@@ -1374,8 +1387,9 @@ class TokenEconomizerInstallTests(unittest.TestCase):
 
     def test_absent_harness_is_skipped(self):
         (self.home / ".claude").mkdir()
-        bare = _stub_path(self.base / "bare", _TE_HIDDEN, {"git": _TE_GIT})
-        output = self.run_sync(extra={"PATH": bare})
+        bare = self.base / "bare"
+        _te_exec(bare, "git", _TE_GIT)
+        output = self.run_sync(extra={"PATH": str(bare)})
         self.assertIn("skipping claude; .claude exists but claude is not on PATH.", output)
         for name in ("codex", "copilot", "cursor", "grok", "opencode"):
             self.assertIn(f"skipping {name}; not installed.", output)
@@ -1423,13 +1437,14 @@ class TokenEconomizerInstallTests(unittest.TestCase):
         home = self.base / "wire"
         home.mkdir()
         buf = StringIO()
-        with redirect_stdout(buf), patch.dict(os.environ, {"HOME": str(home), "TKSTACK_OFFLINE": "0"}), \
+        env = {"HOME": str(home), "PATH": self.path, "LANG": "C.UTF-8", "TMPDIR": str(self.base / "tmp")}
+        with redirect_stdout(buf), patch.dict(os.environ, env, clear=True), \
              patch("subprocess.run", side_effect=AssertionError("installer dry-run ran a command")):
-            with _te_latest.installation(ROOT, home, "home", {}, _te_flags(dry_run=True), install.verify_vendor, lambda *_a: None):
+            with _te_latest.installation(self.root, home, "home", {}, _te_flags(dry_run=True), lambda *_a: None, lambda *_a: None):
                 pass
         output = buf.getvalue()
         self.assertIn("Would check for current upstream sources", output)
         self.assertIn("would clone", output)
         self.assertIn(_te.KIMI, output)
-        self.assertFalse((ROOT / ".tkstack/runtime/integrations/tokeneconomizer").exists())
+        self.assertFalse(_te.clone_path(self.root).exists())
         self.assertFalse((home / ".tokeneconomizer").exists())

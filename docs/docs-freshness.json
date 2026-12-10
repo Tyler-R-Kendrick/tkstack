@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "390b954aefbe331cc50621efb315b07127e8887c"
+          "oid": "ae42203c8a3d9f3b54b45003a2b46aeb2b58eeb0"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -699,7 +699,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "7e5e866a3d273435d6d970ff6b66db9a9b8800dc"
+          "oid": "7e580751ffc45f392c9defe68e9dee8681472d43"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -775,7 +775,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "TokenEconomizer registration tests live in tests/test_install.py. README and documentation.md are unchanged."
+      "reason": "TokenEconomizer install tests clear the environment and use a stub-only PATH; no user-facing doc change."
     },
     "execution": {
       "docs": {
