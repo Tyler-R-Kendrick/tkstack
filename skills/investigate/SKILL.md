@@ -35,7 +35,7 @@ Read the matching reference before investigating:
 | Why this decision; what changed? | [Rationale and research](references/rationale-and-research.md) |
 | Broken, slow, flaky, or captured runtime evidence | [Diagnosis](references/diagnosis.md) |
 
-Follow that reference. Pin the target version, the relevant inputs, and a falsifiable question. Separate observed facts, supported interpretations, contradictions, and unknowns. An empty search is scoped evidence, not proof of absence. Return the answer, the mechanism, the resolving citations, and the remaining gaps. For a diagnosis, include the reproducing command or artifact and its observed result.
+Follow that reference. On the system-tracing path, try an alternative explanation and attempt to disprove the leading account before settling. Pin the target version, the relevant inputs, and a falsifiable question. Separate observed facts, supported interpretations, contradictions, and unknowns. An empty search is scoped evidence, not proof of absence. Return the answer, the mechanism, the resolving citations, and the remaining gaps. For a diagnosis, include the reproducing command or artifact and its observed result.
 
 Stop when the important uncertainty is resolved or a concrete missing source blocks it. Do not edit product code, publish research, inspect private histories, or launch agents merely because this skill is installed. Use authorized native delegation only when it is useful, and identify actual review independence accurately.
 

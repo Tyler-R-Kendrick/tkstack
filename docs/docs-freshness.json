@@ -1583,7 +1583,7 @@
         },
         "skills/investigate/SKILL.md": {
           "mode": "100644",
-          "oid": "40769be8425a20671b09a88bd261b41c1faf2267"
+          "oid": "82f5ada6f6dd50955a54ac04913db9671c93ce55"
         },
         "skills/investigate/commands/help.md": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Recorded 24 owned packages, 22 eval task sets, and guidance-only scratch and web-performance. Mapped skills pages do not repeat the eval inventory counts."
+      "reason": "Restored the system-tracing requirement to try an alternative explanation and attempt to disprove the leading account. Mapped skills pages do not quote that sentence."
     }
   },
   "object_format": "sha1",
