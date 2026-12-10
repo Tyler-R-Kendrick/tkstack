@@ -2468,7 +2468,7 @@
         },
         "skills/learn/skills/reusify/examples/copier/template/README.md.jinja": {
           "mode": "100644",
-          "oid": "7e3a411bfdf2cffd3099faf81231ab9ceba041e4"
+          "oid": "63219112884b5f653a92b6f12022284f41700346"
         },
         "skills/learn/skills/reusify/examples/copier/template/project_info.py.jinja": {
           "mode": "100644",
@@ -2560,7 +2560,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "61ebcdccc9d1a806165908bf8c6ed8256ab69fb6"
+          "oid": "c465ee8ebac96aae1904422a3a05c3685d627a72"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -3180,7 +3180,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Pinned Lean 4.36.0 in the hill-climb formal guide and dropped an unused simp argument that this compiler warns on. docs/hill-climb.md points at that guide and does not cite the compiler version."
+      "reason": "The Copier example README now says 9.19.1, matching the pin already recorded in docs/reusify.md. The reusify workflow lock snapshot was refreshed to that text."
     }
   },
   "object_format": "sha1",
