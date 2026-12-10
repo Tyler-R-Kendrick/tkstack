@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -201,11 +202,13 @@ class InstallTests(unittest.TestCase):
         args = updater.SimpleNamespace(dry_run=False, check=False, status=False, uninstall=False)
         with patch.dict(os.environ, {"TKSTACK_OFFLINE": "0"}), \
              patch.object(updater, "prepare_sources", return_value=updated), \
-             patch.object(updater, "prepare_runtime", return_value=previous):
+             patch.object(updater, "prepare_runtime", return_value=previous), \
+             patch.object(updater.economizer(), "sync") as sync_economizer:
             with updater.installation(checkout, self.target, "home", missing, args, lambda root: None,
                                       lambda path, root: None) as recovered:
                 self.assertEqual(recovered.upstreams, updated / "sources")
                 self.assertEqual(recovered.runtime, previous)
+        self.assertEqual(sync_economizer.call_count, 1)
 
     def test_latest_python_packages_choose_compatible_interpreters(self):
         updater = load("latest_python_test", ROOT / "integrations/latest.py")
@@ -1235,3 +1238,198 @@ class SerenaInstallTests(unittest.TestCase):
                 subprocess.run(cmd + ["--index-serena"], cwd=base, env=env, check=True)
                 self.assertEqual((project / "invocation").read_text().splitlines(),
                                  [str(project), "project", "index", str(project)])
+
+
+_te = load("tkstack_tokeneconomizer_install", ROOT / "integrations/tokeneconomizer.py")
+_te_latest = load("tkstack_latest_te_install", ROOT / "integrations/latest.py")
+_TE_REV, _TE_NEXT = "a" * 40, "b" * 40
+_TE_SECRET = "super-secret-token-value"
+_TE_GIT = r"""#!/bin/sh
+printf '%s\n' "$*" >> "$GIT_LOG"
+d=
+[ "$1" = -C ] && d=$2 && shift 2
+case $1 in
+clone)
+  for d in "$@"; do :; done
+  mkdir -p "$d/plugin/opencode" "$d/plugin/scripts" "$d/scripts" "$d/.git"
+  printf '%s\n' "$TE_REV" > "$d/.git/HEAD"
+  cat > "$d/plugin/scripts/te" << 'END'
+#!/bin/sh
+printf '%s\n' "$*" >> "$TE_LOG"
+exit 0
+END
+  chmod +x "$d/plugin/scripts/te"
+  echo 'export const id = "tokeneconomizer";' > "$d/plugin/opencode/tokeneconomizer.ts"
+  cat > "$d/scripts/build_plugin.py" << 'END'
+import pathlib, sys
+out = pathlib.Path(sys.argv[sys.argv.index("--out") + 1])
+plug = out / "tokeneconomizer"
+plug.mkdir(parents=True, exist_ok=True)
+(plug / "built").write_text("ok\n")
+mkt = out / ".claude-plugin"
+mkt.mkdir(parents=True, exist_ok=True)
+(mkt / "marketplace.json").write_text('{"name":"tokeneconomizer","plugins":[{"name":"tokeneconomizer"}]}\n')
+END
+  ;;
+pull) printf '%s\n' "${TE_REMOTE_REV:-$TE_REV}" > "$d/.git/HEAD" ;;
+rev-parse) cat "$d/.git/HEAD" ;;
+ls-remote) printf '%s\tHEAD\n' "${TE_REMOTE_REV:-$TE_REV}" ;;
+esac
+exit 0
+"""
+_TE_HARNESS = "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$HARNESS_LOG\"\nexit 0\n"
+_TE_HIDDEN = ("git", "claude", "codex", "copilot", "grok", "opencode", "cursor")
+
+
+def _te_flags(**extra):
+    values = {"dry_run": False, "check": False, "status": False, "uninstall": False}
+    values.update(extra)
+    return SimpleNamespace(**values)
+
+
+class TokenEconomizerInstallTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.base = Path(self.temporary.name)
+        self.home = self.base / "home dir"
+        self.root = self.base / "checkout"
+        self.home.mkdir()
+        self.root.mkdir()
+        self.git_log = self.base / "git.log"
+        self.harness_log = self.base / "harness.log"
+        self.te_log = self.base / "te.log"
+        stubs = {"git": _TE_GIT}
+        for name in ("claude", "codex", "copilot", "grok", "opencode"):
+            stubs[name] = _TE_HARNESS
+        self.path = _stub_path(self.base / "bin", _TE_HIDDEN, stubs)
+        self.env = {
+            "PATH": self.path, "HOME": str(self.home), "GIT_LOG": str(self.git_log),
+            "HARNESS_LOG": str(self.harness_log), "TE_LOG": str(self.te_log),
+            "TE_REV": _TE_REV, "OPENAI_API_KEY": _TE_SECRET,
+        }
+
+    def run_sync(self, home=None, root=None, extra=None, **flag):
+        env = dict(self.env)
+        if extra:
+            env.update(extra)
+        buf = StringIO()
+        with patch.dict(os.environ, env, clear=False), redirect_stdout(buf):
+            _te.sync(root or self.root, home or self.home, _te_flags(**flag))
+        return buf.getvalue()
+
+    def test_clone_registers_present_harnesses_and_stays_idempotent(self):
+        (self.home / ".cursor").mkdir()
+        output = self.run_sync()
+        receipt = json.loads(_te.receipt_path(self.root).read_text())["tokeneconomizer"]
+        self.assertEqual(receipt, {"repository": "https://github.com/microsoft/TokenEconomizer", "revision": _TE_REV})
+        git = self.git_log.read_text()
+        clone = next(line for line in git.splitlines() if line.startswith("clone "))
+        self.assertIn("https://github.com/microsoft/TokenEconomizer.git", clone)
+        self.assertNotIn("--branch", clone)
+        self.assertNotIn(_TE_REV, clone)
+        self.assertNotIn("tokeneconomizer", (ROOT / "sources.lock.json").read_text().lower())
+        self.assertFalse((ROOT / "vendor/tokeneconomizer").exists())
+        self.assertNotIn("tokeneconomizer", (ROOT / "mcp.json").read_text().lower())
+        commands = self.harness_log.read_text()
+        for expected in (
+            "plugin marketplace add", "plugin install tokeneconomizer@tokeneconomizer",
+            "plugin add tokeneconomizer@tokeneconomizer", "plugin install tokeneconomizer --trust",
+        ):
+            self.assertIn(expected, commands)
+        self.assertIn("build_plugin.py", output)
+        self.assertTrue((_te.cursor_plugin(self.home) / "built").is_file())
+        link = _te.opencode_link(self.home)
+        self.assertTrue(link.is_symlink() and link.resolve() == _te.opencode_source(_te.clone_path(self.root)).resolve())
+        status = self.te_log.read_text()
+        for host in ("claude", "codex", "copilot", "cursor", "grok", "opencode"):
+            self.assertIn(f"--host {host} status", status)
+        for line in (_te.KIMI, _te.MUSE, _te.T3):
+            self.assertIn(line, output)
+        blob = output + git + commands + _te.receipt_path(self.root).read_text()
+        blob += _te.registration_path(self.home).read_text() + (self.home / ".tokeneconomizer/bin/te").read_text()
+        self.assertNotIn(_TE_SECRET, blob)
+        self.assertNotIn("microskills=on", output)
+        digest, before = _te.receipt_digest(self.root), commands
+        again = self.run_sync()
+        self.assertEqual(_te.receipt_digest(self.root), digest)
+        self.assertEqual(sum(line.startswith("clone ") for line in self.git_log.read_text().splitlines()), 1)
+        self.assertNotIn("pull ", self.git_log.read_text())
+        self.assertEqual(self.harness_log.read_text(), before)
+        self.assertNotIn("build_plugin.py", again)
+        self.assertEqual(len(list(self.home.rglob("tokeneconomizer.ts"))), 1)
+        updated = self.run_sync(extra={"TE_REMOTE_REV": _TE_NEXT})
+        self.assertEqual(json.loads(_te.receipt_path(self.root).read_text())["tokeneconomizer"]["revision"], _TE_NEXT)
+        log = self.harness_log.read_text()
+        self.assertIn("pull --ff-only", self.git_log.read_text())
+        self.assertEqual(log.count("plugin add tokeneconomizer@tokeneconomizer"), 2)
+        self.assertEqual(log.count("plugin marketplace add"), 4)
+        self.assertIn("build_plugin.py", updated)
+        windows = self.base / "win"
+        (windows / ".cursor").mkdir(parents=True)
+        with patch.object(_te.platform, "system", return_value="Windows"):
+            skipped = self.run_sync(home=windows, root=self.base / "winroot")
+        self.assertIn("macOS and Linux only", skipped)
+        self.assertNotIn(str(windows / ".cursor"), skipped)
+
+    def test_absent_harness_is_skipped(self):
+        (self.home / ".claude").mkdir()
+        bare = _stub_path(self.base / "bare", _TE_HIDDEN, {"git": _TE_GIT})
+        output = self.run_sync(extra={"PATH": bare})
+        self.assertIn("skipping claude; .claude exists but claude is not on PATH.", output)
+        for name in ("codex", "copilot", "cursor", "grok", "opencode"):
+            self.assertIn(f"skipping {name}; not installed.", output)
+        self.assertIn(_te.KIMI, output)
+        self.assertIn(_te.MUSE, output)
+        self.assertIn(_te.T3, output)
+        self.assertFalse(self.harness_log.exists() or (self.home / ".tokeneconomizer").exists())
+        self.assertEqual(json.loads(_te.receipt_path(self.root).read_text())["tokeneconomizer"]["revision"], _TE_REV)
+
+    def test_dry_run_and_offline_change_nothing(self):
+        with patch.object(_te.subprocess, "run", side_effect=AssertionError("dry-run ran a command")):
+            output = self.run_sync(dry_run=True)
+        self.assertIn(f"would clone {_te.REPOSITORY}", output)
+        self.assertIn("plugin marketplace add", output)
+        self.assertIn("--host claude status", output)
+        self.assertFalse(self.git_log.exists() or (self.home / ".tokeneconomizer").exists() or _te.clone_path(self.root).exists())
+        offline = self.run_sync(extra={"TKSTACK_OFFLINE": "1"})
+        self.assertIn("offline; skipped until an online home setup.", offline)
+        self.assertIn(_te.T3, offline)
+        self.assertFalse(_te.clone_path(self.root).exists() or self.git_log.exists())
+
+    def test_uninstall_keeps_the_clone(self):
+        market = _te.cursor_market(self.home)
+        market.parent.mkdir(parents=True)
+        market.write_text('{"name": "other"}\n')
+        foreign = self.home / ".config/opencode/plugins/other.ts"
+        foreign.parent.mkdir(parents=True)
+        foreign.write_text("keep\n")
+        self.run_sync()
+        self.assertTrue((_te.cursor_plugin(self.home) / "built").is_file())
+        removed = self.run_sync(uninstall=True)
+        self.assertIn("plugin uninstall tokeneconomizer@tokeneconomizer", removed)
+        self.assertIn("plugin marketplace remove tokeneconomizer", removed)
+        self.assertIn("plugin remove tokeneconomizer@tokeneconomizer", self.harness_log.read_text())
+        self.assertFalse(_te.cursor_plugin(self.home).exists() or _te.opencode_link(self.home).exists())
+        self.assertEqual(market.read_text(), '{"name": "other"}\n')
+        self.assertEqual(foreign.read_text(), "keep\n")
+        self.assertFalse(_te.registration_path(self.home).exists())
+        self.assertTrue((_te.clone_path(self.root) / ".git").is_dir())
+        self.assertTrue((self.home / ".tokeneconomizer/bin/te").is_file())
+        self.assertIn("nothing registered.", self.run_sync(uninstall=True))
+        self.assertTrue((_te.clone_path(self.root) / "plugin/scripts/te").is_file())
+
+    def test_installer_dry_run_runs_no_commands(self):
+        home = self.base / "wire"
+        home.mkdir()
+        buf = StringIO()
+        with redirect_stdout(buf), patch.dict(os.environ, {"HOME": str(home), "TKSTACK_OFFLINE": "0"}), \
+             patch("subprocess.run", side_effect=AssertionError("installer dry-run ran a command")):
+            with _te_latest.installation(ROOT, home, "home", {}, _te_flags(dry_run=True), install.verify_vendor, lambda *_a: None):
+                pass
+        output = buf.getvalue()
+        self.assertIn("Would check for current upstream sources", output)
+        self.assertIn("would clone", output)
+        self.assertIn(_te.KIMI, output)
+        self.assertFalse((ROOT / ".tkstack/runtime/integrations/tokeneconomizer").exists())
+        self.assertFalse((home / ".tokeneconomizer").exists())

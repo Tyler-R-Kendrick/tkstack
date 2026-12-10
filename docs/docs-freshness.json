@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "ad991fb857e54804c64eeb726307e12d384333ac"
+          "oid": "390b954aefbe331cc50621efb315b07127e8887c"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -699,7 +699,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "a5939448ae3688661b67ea4992933a662442a2b8"
+          "oid": "7e5e866a3d273435d6d970ff6b66db9a9b8800dc"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -775,7 +775,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "This snapshot keeps the existing installer tests. README and documentation.md are unchanged."
+      "reason": "TokenEconomizer registration tests live in tests/test_install.py. README and documentation.md are unchanged."
     },
     "execution": {
       "docs": {
