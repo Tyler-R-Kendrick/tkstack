@@ -20,13 +20,13 @@ The installer checks link destinations and owned startup sections. Native Codex 
 
 ## TokenEconomizer
 
-Home setup registers the current [TokenEconomizer](integrations.md#tokeneconomizer) clone when the harness CLI is on `PATH`. Cursor (`cursor-agent` or `cursor`, or `~/.cursor`) and opencode (`opencode`, or `~/.config/opencode`) can also register from the config directory. Claude Code, Codex, Copilot, and Grok still need the CLI. An absent harness prints one skip line. The check is `~/.tokeneconomizer/bin/te --host <host> status`.
+Home setup registers the current [TokenEconomizer](integrations.md#tokeneconomizer) clone when the harness CLI is on `PATH`. Cursor (`cursor-agent` or `cursor`, or `~/.cursor`) and opencode (`opencode`, or `~/.config/opencode`) can also register from the config directory. Claude Code, Codex, Copilot, and Grok still need the CLI. An absent harness prints one skip line. The check is `<clone>/plugin/scripts/te --host <host> status`.
 
 | Harness | Registration | Limits |
 | --- | --- | --- |
 | Claude Code | `claude plugin marketplace add <clone>` then `claude plugin install tokeneconomizer@tokeneconomizer` | Needs `claude` on `PATH`. |
 | Codex | `codex plugin marketplace add <clone>` then `codex plugin add tokeneconomizer@tokeneconomizer`. A new revision repeats the add. | Needs `codex` on `PATH`. |
-| Cursor | `python <clone>/scripts/build_plugin.py --out ~/.cursor/plugins/local` | macOS and Linux only. No tool pruning. |
+| Cursor | `python <clone>/scripts/build_plugin.py --out ~/.cursor/plugins/local` | macOS and Linux only. An existing plugin directory stays. No tool pruning. |
 | Copilot | `copilot plugin marketplace add <clone>` then `copilot plugin install tokeneconomizer@tokeneconomizer` | Needs `copilot` on `PATH`. |
 | Grok | `grok plugin marketplace add <clone>` then `grok plugin install tokeneconomizer --trust` | Micro-skills and the loop guard only. No tool pruning. Facts arrive at the first tool call. |
 | Kimi | None | No install route for Kimi Code. |

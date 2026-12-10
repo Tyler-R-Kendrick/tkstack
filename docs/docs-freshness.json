@@ -460,11 +460,11 @@
         },
         "docs/harnesses.md": {
           "mode": "100644",
-          "oid": "06006d0306480d010dcb0844c5e152159920a1ba"
+          "oid": "f630b9f256a0a733f5e6d3bd9d5e2d35d690476a"
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "4a20e798e7ad2bb4a8aed4ec5feb183054164c7d"
+          "oid": "1004e159be253eac77b6bb4309d17ee6b1c48048"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -529,8 +529,8 @@
           "oid": "c388ab78669494b9e1a5f96b72131d33b450de6d"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Record TokenEconomizer ownership and scrubbing; the user docs are unchanged."
+      "no_doc_impact": false,
+      "reason": "Documented TokenEconomizer trust, scrubbed commands, and uninstall ownership."
     },
     "documentation": {
       "docs": {
@@ -822,7 +822,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "4a20e798e7ad2bb4a8aed4ec5feb183054164c7d"
+          "oid": "1004e159be253eac77b6bb4309d17ee6b1c48048"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -880,7 +880,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented TokenEconomizer home registration, harness limits, and the mcp.json omission."
+      "reason": "Documented TokenEconomizer trust, scrubbed commands, and uninstall ownership."
     },
     "skills": {
       "docs": {
@@ -910,7 +910,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "4a20e798e7ad2bb4a8aed4ec5feb183054164c7d"
+          "oid": "1004e159be253eac77b6bb4309d17ee6b1c48048"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -3176,7 +3176,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Documented TokenEconomizer home registration, harness limits, and the mcp.json omission."
+      "reason": "Documented TokenEconomizer trust, scrubbed commands, and uninstall ownership."
     }
   },
   "object_format": "sha1",
