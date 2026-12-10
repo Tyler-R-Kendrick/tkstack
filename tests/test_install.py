@@ -383,12 +383,14 @@ elif action == 'find':
 		self.assertEqual(removed,self.expected_links-1)
 		self.assertTrue(destination.is_symlink())
 		self.assertEqual(os.readlink(destination),str(foreign))
+	def _uninstall(self,**extra):
+		return subprocess.run([sys.executable,str(ROOT/"scripts/install.py"),"--uninstall","--target",str(self.target)],capture_output=True,text=True,check=False,**extra)
 	def test_default_uninstall_removes_links_from_every_harness(self):
 		install.apply(self.plan)
 		foreign=self.target/".grok"/"skills"/"foreign-skill"
 		foreign.parent.mkdir(parents=True,exist_ok=True)
 		foreign.symlink_to(self.target,target_is_directory=True)
-		completed=subprocess.run([sys.executable,str(ROOT/"scripts/install.py"),"--uninstall","--target",str(self.target)],capture_output=True,text=True,check=False,)
+		completed=self._uninstall()
 		self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
 		for _,destination in self.plan:
 			self.assertFalse(destination.exists()or destination.is_symlink())
@@ -431,7 +433,7 @@ elif action == 'find':
 		owned.symlink_to(ROOT/"skills"/"learn",target_is_directory=True)
 		foreign=legacy/"other"
 		foreign.symlink_to(self.target,target_is_directory=True)
-		completed=subprocess.run([sys.executable,str(ROOT/"scripts/install.py"),"--uninstall","--target",str(self.target)],capture_output=True,text=True,check=False,)
+		completed=self._uninstall()
 		self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
 		self.assertFalse(owned.exists()or owned.is_symlink())
 		self.assertTrue(foreign.is_symlink())
@@ -510,7 +512,7 @@ elif action == 'find':
 			destination=self.target/".cursor"/"rules"/name
 			destination.parent.mkdir(parents=True,exist_ok=True)
 			destination.symlink_to(ROOT/"harnesses"/"cursor"/name)
-		completed=subprocess.run([sys.executable,str(ROOT/"scripts/install.py"),"--uninstall","--target",str(self.target)],capture_output=True,text=True,check=False,env=_env_without_uv(),)
+		completed=self._uninstall(env=_env_without_uv())
 		self.assertEqual(completed.returncode,0,completed.stdout+completed.stderr)
 		for name in("graphify.mdc","tkstack-steering.mdc"):
 			link=self.target/".cursor"/"rules"/name
@@ -795,9 +797,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		self.assertFalse(self.uv_log.exists())
 	def test_missing_git_downloads_the_repository_tarball(self):
 		path=_stub_path(self.base/"bins",("git",),{"curl":_CURL_TARBALL})
-		script=self.base/"downloaded-install.sh"
-		script.write_text((ROOT/"install.sh").read_text())
-		script.chmod(0o755)
+		script=self._downloaded()
 		result=self._run(script,path,"--dry-run")
 		self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 		self.assertIn("https://codeload.github.com/Tyler-R-Kendrick/tkstack/tar.gz/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",self.curl_log.read_text())
@@ -823,6 +823,18 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		self.assertEqual(self.curl_log.read_text().count("codeload.github.com"),3)
 		self.assertIn("local-install --check",self.install_log.read_text())
 		self.assertEqual((checkout/".tkstack"/"keep").read_text(),"state\n")
+	def _downloaded(self):
+		script=self.base/"downloaded-install.sh"
+		script.write_text((ROOT/"install.sh").read_text())
+		script.chmod(0o755)
+		return script
+	def _payload(self,tar,mode=0):
+		for name,data in(("tkstack-main/install.sh",b"#!/bin/sh\n"),("tkstack-main/scripts/install.py",b"print(1)\n")):
+			info=tarfile.TarInfo(name)
+			info.size=len(data)
+			if mode:
+				info.mode=mode
+			tar.addfile(info,io.BytesIO(data))
 	def _bad_archive(self,name,build):
 		archive=self.base/name
 		with tarfile.open(archive,"w:gz")as tar:
@@ -830,10 +842,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		return archive
 	def _reject_archive(self,archive):
 		path=_stub_path(self.base/"bins-bad",("git","realpath"),{"curl":_CURL_TARBALL})
-		script=self.base/"downloaded-install.sh"
-		if not script.exists():
-			script.write_text((ROOT/"install.sh").read_text())
-			script.chmod(0o755)
+		script=self._downloaded()
 		result=self._run(script,path,extra={"BAD_TAR":str(archive)})
 		self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
 		self.assertFalse((self.home/".local"/"share"/"tkstack"/"install.sh").exists())
@@ -857,10 +866,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		self.assertIn("escapes",result.stderr)
 	def test_tarball_rejects_a_symlink_that_leaves_the_extract_directory(self):
 		def build(tar):
-			for name,data in(("tkstack-main/install.sh",b"#!/bin/sh\n"),("tkstack-main/scripts/install.py",b"print(1)\n")):
-				info=tarfile.TarInfo(name)
-				info.size=len(data)
-				tar.addfile(info,io.BytesIO(data))
+			self._payload(tar)
 			link=tarfile.TarInfo("tkstack-main/outside")
 			link.type=tarfile.SYMTYPE
 			link.linkname="/tmp"
@@ -869,10 +875,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		self.assertIn("symlink escapes",result.stderr)
 	def test_tarball_rejects_a_relative_symlink_that_leaves_the_extract_directory(self):
 		def build(tar):
-			for name,data in(("tkstack-main/install.sh",b"#!/bin/sh\n"),("tkstack-main/scripts/install.py",b"print(1)\n")):
-				info=tarfile.TarInfo(name)
-				info.size=len(data)
-				tar.addfile(info,io.BytesIO(data))
+			self._payload(tar)
 			link=tarfile.TarInfo("tkstack-main/outside")
 			link.type=tarfile.SYMTYPE
 			link.linkname="../../../outside"
@@ -881,28 +884,20 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		self.assertIn("symlink escapes",result.stderr)
 	def test_tarball_accepts_a_symlink_inside_the_extract_directory(self):
 		def build(tar):
-			for name,data in(("tkstack-main/install.sh",b"#!/bin/sh\n"),("tkstack-main/scripts/install.py",b"print(1)\n")):
-				info=tarfile.TarInfo(name)
-				info.size=len(data)
-				info.mode=0o755
-				tar.addfile(info,io.BytesIO(data))
+			self._payload(tar,0o755)
 			link=tarfile.TarInfo("tkstack-main/inside")
 			link.type=tarfile.SYMTYPE
 			link.linkname="scripts/install.py"
 			tar.addfile(link)
 		archive=self._bad_archive("inside-link.tar.gz",build)
 		path=_stub_path(self.base/"bins-inside",("git","realpath"),{"curl":_CURL_TARBALL})
-		script=self.base/"downloaded-install.sh"
-		script.write_text((ROOT/"install.sh").read_text())
-		script.chmod(0o755)
+		script=self._downloaded()
 		result=self._run(script,path,extra={"BAD_TAR":str(archive)})
 		self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 		self.assertTrue((self.home/".local"/"share"/"tkstack"/"install.sh").is_file())
 	def test_tarball_url_must_be_https(self):
 		path=_stub_path(self.base/"bins-scheme",("git",),{"curl":_CURL_TARBALL})
-		script=self.base/"downloaded-install.sh"
-		script.write_text((ROOT/"install.sh").read_text())
-		script.chmod(0o755)
+		script=self._downloaded()
 		for url in("http://example.com/tk.tar.gz","file:///tmp/tk.tar.gz","/tmp/tk.tar.gz"):
 			result=self._run(script,path,extra={"TKSTACK_TARBALL":url})
 			self.assertNotEqual(result.returncode,0,url+result.stdout+result.stderr)
@@ -922,9 +917,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		(dest/".tkstack"/"source-receipt.txt").write_text("kind=tarball\n""repo=https://github.com/Tyler-R-Kendrick/tkstack\n""url=https://codeload.github.com/Tyler-R-Kendrick/tkstack/tar.gz/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n")
 		(dest/".tkstack"/"keep").write_text("state\n")
 		path=_stub_path(self.base/"bins-plant",("git",),{"curl":_CURL_TARBALL})
-		script=self.base/"downloaded-install.sh"
-		script.write_text((ROOT/"install.sh").read_text())
-		script.chmod(0o755)
+		script=self._downloaded()
 		refused=self._run(script,path)
 		self.assertNotEqual(refused.returncode,0,refused.stdout+refused.stderr)
 		self.assertIn("Refusing to run it",refused.stderr)
@@ -944,9 +937,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		(dest/"install.sh").chmod(0o755)
 		(dest/".git").mkdir()
 		path=_stub_path(self.base/"bins-origin",("git",),{"git":GIT_ORIGIN_STUB})
-		script=self.base/"downloaded-install.sh"
-		script.write_text((ROOT/"install.sh").read_text())
-		script.chmod(0o755)
+		script=self._downloaded()
 		mismatch=self._run(script,path,"--dry-run",extra={"GIT_ORIGIN":"https://example.com/other.git"})
 		self.assertNotEqual(mismatch.returncode,0,mismatch.stdout+mismatch.stderr)
 		self.assertIn("Refusing to run it",mismatch.stderr)
@@ -963,9 +954,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 		self.assertIn("pull",(self.base/"git.log").read_text())
 	def test_failed_replacement_restores_the_previous_checkout(self):
 		path=_stub_path(self.base/"bins-restore",("git","realpath"),{"curl":_CURL_TARBALL})
-		script=self.base/"downloaded-install.sh"
-		script.write_text((ROOT/"install.sh").read_text())
-		script.chmod(0o755)
+		script=self._downloaded()
 		first=self._run(script,path,"--dry-run")
 		self.assertEqual(first.returncode,0,first.stdout+first.stderr)
 		checkout=self.home/".local"/"share"/"tkstack"

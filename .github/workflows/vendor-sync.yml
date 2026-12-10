@@ -1,0 +1,151 @@
+name: Vendor and hash-lock sync
+
+# Weekly and manual. Opens a draft on automation/vendor-sync. A maintainer marks
+# it ready after CI passes. A GITHUB_TOKEN push does not start other workflows;
+# the publish step dispatches skills.yml on that ref. One-time setting: Actions,
+# General, Allow GitHub Actions to create pull requests. The concurrency group
+# keeps runs from overlapping. The 15 minute job cap is the constrain execution
+# budget. A license-identity failure exits before any commit. uv, vendor sync,
+# and lock refresh do not receive a token.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: vendor-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: "${{ github.event.repository.default_branch }}"
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install hash-pinned uv 0.13.9
+        env:
+          GH_TOKEN: ""
+          GITHUB_TOKEN: ""
+        run: "python3 -m pip install --disable-pip-version-check --require-hashes --only-binary=:all: -r integrations/uv-requirements.txt"
+      - name: Sync vendors and refresh hash locks
+        id: prepare
+        env:
+          GH_TOKEN: ""
+          GITHUB_TOKEN: ""
+          PYTHONDONTWRITEBYTECODE: "1"
+          UV_CACHE_DIR: "${{ runner.temp }}/uv-cache"
+        run: |
+          set -euo pipefail
+          notes="$RUNNER_TEMP/lock-notes.txt"
+          : > "$notes"
+          set +e
+          check_out="$(python3 integrations/vendor_sync.py --check 2>&1)"
+          check_code=$?
+          set -e
+          printf '%s\n' "$check_out"
+          if [ "$check_code" -ne 0 ]; then
+            if printf '%s\n' "$check_out" | grep -q '^DRIFT '; then
+              python3 integrations/vendor_sync.py
+            else
+              printf 'vendor sync --check failed without drift\n' >&2
+              exit "$check_code"
+            fi
+          fi
+          python3 integrations/refresh_locks.py >> "$notes"
+          if ! python3 skills/sdlc/scripts/routing_inventory.py check >"$RUNNER_TEMP/routing-check.txt" 2>"$RUNNER_TEMP/routing-check.err"; then
+            if python3 skills/sdlc/scripts/routing_inventory.py render >"$RUNNER_TEMP/routing-render.txt" 2>"$RUNNER_TEMP/routing-render.err" \
+              && python3 skills/sdlc/scripts/routing_inventory.py check >"$RUNNER_TEMP/routing-recheck.txt" 2>"$RUNNER_TEMP/routing-recheck.err"; then
+              echo "regenerated skills/sdlc/references/skill-routing.md" >> "$notes"
+            else
+              echo "REVIEW Routing inventory needs review." >> "$notes"
+              cat "$RUNNER_TEMP/routing-render.err" "$RUNNER_TEMP/routing-recheck.err" >> "$notes" || true
+            fi
+          fi
+          if ! python3 -B src/check_docs.py check >"$RUNNER_TEMP/docs-check.txt" 2>"$RUNNER_TEMP/docs-check.err"; then
+            echo "REVIEW Documentation freshness needs a human reason." >> "$notes"
+            cat "$RUNNER_TEMP/docs-check.txt" "$RUNNER_TEMP/docs-check.err" >> "$notes"
+          fi
+          git checkout -B automation/vendor-sync
+          git add -- sources.lock.json vendor \
+            skills/sdlc/references/skill-routing.md \
+            skills/constrain/requirements/requirements.in \
+            skills/constrain/requirements/requirements.lock \
+            skills/learn/skills/codify/requirements/requirements.in \
+            skills/learn/skills/codify/requirements/requirements.lock \
+            skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.in \
+            skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.lock \
+            skills/learn/skills/flowify/templates/maf/requirements.txt \
+            skills/learn/skills/flowify/templates/maf/requirements.lock \
+            skills/learn/skills/reusify/examples/copier/requirements.txt \
+            skills/learn/skills/reusify/examples/copier/requirements.lock
+          if git diff --cached --quiet; then
+            echo "opened=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "chore: sync vendor snapshots and hash locks"
+          echo "opened=true" >> "$GITHUB_OUTPUT"
+      - name: Publish the draft pull request
+        if: steps.prepare.outputs.opened == 'true'
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          DEFAULT_BRANCH: "${{ github.event.repository.default_branch }}"
+          RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: |
+          set -euo pipefail
+          hdr="AUTHORIZATION: bearer ${GH_TOKEN}"
+          remote="$(git -c "http.extraheader=$hdr" ls-remote --heads origin automation/vendor-sync | cut -f1)"
+          if [ -n "$remote" ]; then
+            case "$remote" in
+              *[!0-9a-f]*) printf 'unexpected remote head\n' >&2; exit 1 ;;
+            esac
+            if [ "${#remote}" -ne 40 ]; then printf 'unexpected remote head\n' >&2; exit 1; fi
+            git -c "http.extraheader=$hdr" push --force-with-lease="refs/heads/automation/vendor-sync:${remote}" origin "HEAD:automation/vendor-sync"
+          else
+            git -c "http.extraheader=$hdr" push origin "HEAD:automation/vendor-sync"
+          fi
+          body="$RUNNER_TEMP/pr-body.md"
+          {
+            printf '%s\n' \
+              "Weekly vendor and hash-lock sync." \
+              "" \
+              "- Resync vendor/ when \`python3 integrations/vendor_sync.py --check\` prints drift. A license change exits non-zero and this job opens nothing." \
+              "- \`integrations/refresh_locks.py\` relaxes direct == pins, compiles that input with \`uv pip compile --upgrade\` (hash-pinned uv 0.13.9), rewrites those pins, and recompiles with the header command and \`--generate-hashes\`. A shared skillify and codify header is compiled once and copied." \
+              "- Regenerate the routing inventory when its check fails and render succeeds." \
+              "- Alias and Graphify views stay under ignored .tkstack/ and are not committed." \
+              "" \
+              "This pull request stays a draft. A maintainer marks it ready after the skills workflow passes." \
+              "The publish step runs \`gh workflow run skills.yml --ref automation/vendor-sync\`. Those checks attach to this head." \
+              "Actions run: $RUN_URL" \
+              "" \
+              "Lock notes:" \
+              ""
+            cat "$RUNNER_TEMP/lock-notes.txt"
+          } > "$body"
+          title="chore: sync vendor snapshots and hash locks"
+          if state="$(gh pr view automation/vendor-sync --json isDraft --jq .isDraft 2>/dev/null)"; then
+            gh pr edit automation/vendor-sync --title "$title" --body-file "$body"
+            if [ "$state" = "false" ]; then
+              gh pr ready automation/vendor-sync --undo
+            fi
+          else
+            gh pr create --base "$DEFAULT_BRANCH" --head automation/vendor-sync --title "$title" --body-file "$body" --draft
+          fi
+          expected="$(git rev-parse HEAD)"
+          gh workflow run skills.yml --ref automation/vendor-sync
+          remote="$(git -c "http.extraheader=$hdr" ls-remote --heads origin automation/vendor-sync | cut -f1)"
+          if [ "$remote" != "$expected" ]; then
+            printf 'remote automation/vendor-sync head %s differs from %s\n' "$remote" "$expected" >&2
+            exit 1
+          fi

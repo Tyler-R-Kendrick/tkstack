@@ -116,16 +116,12 @@ def print(*args, **kwargs):
 
 
     def confirmation_setup(self, max_trials=4):
-        self.call("init", source=str(self.source), experiment="confirm", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader), "{{case}}"], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"cases": ["selection"], "repetitions": 1,
-                              "required_gates": ["submit"], "metric": "recovery",
-                              "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                              "deterministic": True},
-                  confirmation={"cases": ["holdout"], "repetitions": 1},
-                  max_trials=max_trials, max_tokens=0)
+        self._init("confirm", max_trials, registry=self._check_registry("{{case}}"),
+                   evaluation={"cases": ["selection"], "repetitions": 1,
+                               "required_gates": ["submit"], "metric": "recovery",
+                               "direction": "higher", "min_gain": 1, "noise_floor": 0,
+                               "deterministic": True},
+                   confirmation={"cases": ["holdout"], "repetitions": 1})
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
         frozen = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
@@ -142,6 +138,22 @@ def print(*args, **kwargs):
                                 text=True, capture_output=True)
         self.assertNotEqual(result.returncode, 0, result.stdout)
         return result.stderr
+
+    def _check_registry(self, *suffix):
+        return {"check": {"argv": [sys.executable, str(self.grader), *suffix], "cwd": "."}}
+
+    def _gate(self):
+        return {"case": "one", "repetitions": 1, "required_gates": ["submit"],
+                "metric": "recovery", "direction": "higher", "min_gain": 1,
+                "noise_floor": 0, "deterministic": True}
+
+    def _init(self, experiment, trials=2, **extra):
+        fields = dict(source=str(self.source), experiment=experiment, base=self.base,
+                      paths=["product.txt"], target="check", registry=self._check_registry(),
+                      contract_file=str(self.contract), evaluator_file=str(self.grader),
+                      evaluation=self._gate(), max_trials=trials, max_tokens=0)
+        fields.update(extra)
+        self.call("init", **fields)
 
     def _calibration(self, grader, registry):
         with sqlite3.connect(self.root / "ledger.sqlite3") as db:
@@ -194,7 +206,7 @@ def print(*args, **kwargs):
     def test_confirmation_cases_must_be_disjoint(self):
         error = self.assert_call_fails("init", source=str(self.source), experiment="overlap", base=self.base,
                   paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader), "{{case}}"], "cwd": "."}},
+                  registry=self._check_registry("{{case}}"),
                   contract_file=str(self.contract), evaluator_file=str(self.grader),
                   evaluation={"case": "same", "repetitions": 1,
                               "required_gates": ["submit"], "metric": "recovery",
@@ -302,13 +314,7 @@ def print(*args, **kwargs):
         self.assertEqual(self.call("status")["ledger"]["settled_trials"], 10)
 
     def test_same_contract_evaluator_revision_rebaselines_old_runs(self):
-        self.call("init", source=str(self.source), experiment="same", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=6, max_tokens=0)
+        self._init("same", 6)
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
         self.call("freeze", arm="fix", message="fix", writers_stopped=True)
@@ -358,15 +364,10 @@ def print(*args, **kwargs):
         self.assertFalse((self.root / "ledger.sqlite3").exists())
 
     def test_feature_experiment_and_evidence_revalidation(self):
-        self.call("init", source=str(self.source), experiment="recovery", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "invalid-field", "repetitions": 1,
-                              "required_gates": ["submit"], "metric": "recovery",
-                              "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                              "deterministic": True},
-                  max_trials=2, max_tokens=0)
+        self._init("recovery", evaluation={"case": "invalid-field", "repetitions": 1,
+                                           "required_gates": ["submit"], "metric": "recovery",
+                                           "direction": "higher", "min_gain": 1, "noise_floor": 0,
+                                           "deterministic": True})
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
         frozen = self.call("freeze", arm="fix", message="Preserve fields", writers_stopped=True)
@@ -387,14 +388,10 @@ def print(*args, **kwargs):
         self.grader.write_text(
             "import json\nprint(json.dumps({'gates': {'submit': True}, "
             "'metrics': {'recovery': 1}, 'work_count': 1}))\n")
-        self.call("init", source=str(self.source), experiment="feedback", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "invalid-field", "repetitions": 1,
-                              "required_gates": ["submit"], "metric": "recovery",
-                              "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                              "deterministic": True}, max_trials=6, max_tokens=0)
+        self._init("feedback", 6, evaluation={"case": "invalid-field", "repetitions": 1,
+                                              "required_gates": ["submit"], "metric": "recovery",
+                                              "direction": "higher", "min_gain": 1, "noise_floor": 0,
+                                              "deterministic": True})
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
         source_identity = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
@@ -477,13 +474,7 @@ def print(*args, **kwargs):
         self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
                  "commit", "-qm", "numeric")
         self.base = self.git("rev-parse", "HEAD")
-        self.call("init", source=str(self.source), experiment="rounds", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=4, max_tokens=0)
+        self._init("rounds", 4)
         champion = self.base
         for i in (1, 2):
             arm = self.call("allocate", arm=f"round{i}")
@@ -499,20 +490,18 @@ def print(*args, **kwargs):
             self.assertEqual(champion, candidate["commit"])
         self.assertEqual(self.call("status")["ledger"]["settled_trials"], 4)
 
-    def test_recover_pretransaction_intent_revalidates_and_retries(self):
-        self.call("init", source=str(self.source), experiment="recover", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+    def _recover_compared(self):
+        self._init("recover")
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        candidate = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
+        frozen = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
         self.call("run", side="baseline", rep=0, run_key="old")
         self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
         self.call("compare", arm="fix", baseline=["old"], candidate=["new"], decision="choose")
+        return frozen
+
+    def test_recover_pretransaction_intent_revalidates_and_retries(self):
+        candidate = self._recover_compared()
         repo = self.root / "repo.git"
         generation = subprocess.check_output(["git", "--git-dir", str(repo), "rev-parse",
                          "refs/tkstack/generation/recover"], text=True).strip()
@@ -559,13 +548,7 @@ def print(*args, **kwargs):
         self.assertEqual(self.call("status")["integration"], candidate["commit"])
 
     def test_recovery_rejects_intent_not_bound_to_saved_decision(self):
-        self.call("init", source=str(self.source), experiment="recover", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("recover")
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
         good = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
@@ -597,19 +580,7 @@ def print(*args, **kwargs):
         self.assertNotEqual(good["commit"], bad["commit"])
 
     def test_completed_recovery_rejects_changed_decision_and_config(self):
-        self.call("init", source=str(self.source), experiment="recover", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        self.call("freeze", arm="fix", message="fix", writers_stopped=True)
-        self.call("run", side="baseline", rep=0, run_key="old")
-        self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
-        self.call("compare", arm="fix", baseline=["old"], candidate=["new"], decision="choose")
+        self._recover_compared()
         self.call("promote", arm="fix", decision="choose")
         (self.root / "promotions/choose.completed.json").unlink()
         decision = self.root / "decisions/choose.json"
@@ -635,13 +606,7 @@ def print(*args, **kwargs):
         self.assert_call_fails("recover", decision="choose")
 
     def test_same_tree_reuse_keeps_the_measured_commit_in_decision(self):
-        self.call("init", source=str(self.source), experiment="same-tree", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("same-tree")
         identities = []
         for name in ("first", "second"):
             arm = self.call("allocate", arm=name)
@@ -686,14 +651,11 @@ def print(*args, **kwargs):
             "print(json.dumps({'gates': {'submit': True}, 'metrics': "
             "{'recovery': (3 if good else 1) + (1 if sys.argv[1] == 'second' else 0)}, "
             "'work_count': 1}))\n")
-        self.call("init", source=str(self.source), experiment="cases", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader), "{{case}}"], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"cases": ["first", "second"], "repetitions": 1,
-                              "required_gates": ["submit"], "metric": "recovery",
-                              "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                              "deterministic": True}, max_trials=4, max_tokens=0)
+        self._init("cases", 4, registry=self._check_registry("{{case}}"),
+                   evaluation={"cases": ["first", "second"], "repetitions": 1,
+                               "required_gates": ["submit"], "metric": "recovery",
+                               "direction": "higher", "min_gain": 1, "noise_floor": 0,
+                               "deterministic": True})
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
         self.call("freeze", arm="fix", message="fix", writers_stopped=True)
@@ -706,13 +668,7 @@ def print(*args, **kwargs):
         self.assertEqual(result["target"]["independent_cases"], 2)
 
     def test_modified_receipt_cannot_inflate_result(self):
-        self.call("init", source=str(self.source), experiment="receipts", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("receipts")
         arm = self.call("allocate", arm="fix")
         (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
         self.call("freeze", arm="fix", message="fix", writers_stopped=True)
@@ -734,13 +690,7 @@ def print(*args, **kwargs):
         self.assertIn("settled ledger", result.stderr)
 
     def test_manual_commit_outside_scope_cannot_be_trialed(self):
-        self.call("init", source=str(self.source), experiment="scope", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("scope")
         arm = self.call("allocate", arm="fix")
         worktree = Path(arm["worktree"])
         (worktree / "product.txt").write_text("preserves fields")
@@ -760,14 +710,7 @@ def print(*args, **kwargs):
     def test_declared_evaluator_dependency_drift_stops_execution(self):
         dependency = self.directory / "fixture.txt"
         dependency.write_text("original")
-        self.call("init", source=str(self.source), experiment="dependency", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluator_dependencies=[str(dependency)],
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("dependency", evaluator_dependencies=[str(dependency)])
         dependency.write_text("changed")
         request = self.directory / "dependency.json"
         request.write_text(json.dumps({"action":"run", "root":str(self.root), "side":"baseline",
@@ -779,13 +722,7 @@ def print(*args, **kwargs):
         self.assertEqual(self.call("status")["ledger"]["reserved_trials"], 0)
 
     def test_completed_receipt_can_recover_interrupted_settlement(self):
-        self.call("init", source=str(self.source), experiment="run-recovery", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("run-recovery")
         self.call("run", side="baseline", rep=0, run_key="old")
         # Model the durable receipt having landed just before the settlement transaction.
         with sqlite3.connect(self.root / "ledger.sqlite3") as db:
@@ -798,13 +735,9 @@ def print(*args, **kwargs):
         self.assertEqual(self.call("status")["ledger"]["settled_trials"], 1)
 
     def test_tampered_frozen_configuration_is_rejected(self):
-        self.call("init", source=str(self.source), experiment="config", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 5,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("config", evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
+                                         "metric": "recovery", "direction": "higher", "min_gain": 5,
+                                         "noise_floor": 0, "deterministic": True})
         path = self.root / "experiment.json"
         config = json.loads(path.read_text())
         config["evaluation"]["min_gain"] = 1
@@ -852,13 +785,7 @@ def print(*args, **kwargs):
         self.assertEqual(result["decision"], "eligible")
 
     def test_evaluator_drift_stops_execution(self):
-        self.call("init", source=str(self.source), experiment="drift", base=self.base,
-                  paths=["product.txt"], target="check",
-                  registry={"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
-                  contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                              "metric": "recovery", "direction": "higher", "min_gain": 1,
-                              "noise_floor": 0, "deterministic": True}, max_trials=2, max_tokens=0)
+        self._init("drift")
         self.grader.write_text("print('changed')")
         request = self.directory / "bad.json"
         request.write_text(json.dumps({"action":"run", "root":str(self.root), "side":"baseline",

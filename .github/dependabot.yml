@@ -1,0 +1,60 @@
+# Weekly grouped updates. Dependabot's pip ecosystem updates requirements.txt.
+# It does not read requirements.in and cannot rewrite hash-locked requirements.lock
+# files. CI installs those locks with --require-hashes. integrations/refresh_locks.py
+# advances the direct pins and recompiles the locks. Pip entries exist only for
+# directories that contain requirements.txt. The uv ecosystem is omitted: these
+# files are requirements.lock, not uv.lock.
+# .devcontainer has no Dockerfile, so the docker ecosystem is not configured.
+# The devcontainers ecosystem rewrites feature pins to floating major tags and
+# would drop the @sha256 digest required by dependencies.container-digest, so
+# it is omitted too. Bump the image and feature digests by hand and keep the
+# name@sha256: form. Lean is not a package manifest. In
+# .github/workflows/skills.yml, change the release URL, the archive name, and
+# the sha256sum pin together.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
+  - package-ecosystem: npm
+    directory: /skills/learn/skills/evalify/requirements
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns:
+          - "*"
+  - package-ecosystem: npm
+    directory: /skills/learn/skills/lintify/templates/eslint
+    schedule:
+      interval: weekly
+    # ESLint 10 rejects the template RuleTester errors' type property.
+    ignore:
+      - dependency-name: eslint
+        update-types:
+          - version-update:semver-major
+    groups:
+      npm:
+        patterns:
+          - "*"
+  - package-ecosystem: pip
+    directory: /skills/learn/skills/flowify/templates/maf
+    schedule:
+      interval: weekly
+    groups:
+      pip:
+        patterns:
+          - "*"
+  - package-ecosystem: pip
+    directory: /skills/learn/skills/reusify/examples/copier
+    schedule:
+      interval: weekly
+    groups:
+      pip:
+        patterns:
+          - "*"

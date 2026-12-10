@@ -508,6 +508,10 @@
           "mode": "100644",
           "oid": "056db62df9c0f12877878cea080dc31f4a6cdcf3"
         },
+        "integrations/refresh_locks.py": {
+          "mode": "100644",
+          "oid": "bbe715184f55ca859bd5450c83382778b299c3fa"
+        },
         "integrations/tokeneconomizer.py": {
           "mode": "100644",
           "oid": "d920b0cef18c6e96930d0309d5a03e1b7e7bfe23"
@@ -533,8 +537,8 @@
           "oid": "ea6013d44ea5dccc8dae8af4acd51334f92b2a19"
         }
       },
-      "no_doc_impact": false,
-      "reason": "TokenEconomizer registration table and trust model."
+      "no_doc_impact": true,
+      "reason": "--emit-index-url is boolean. Catalog pages unchanged."
     },
     "documentation": {
       "docs": {
@@ -554,7 +558,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "95b97e6c91b50beeacee0418252333a407e96291"
+          "oid": "1a0ae9b1565e3dafa3793ff6435b4d11da5443f3"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -635,7 +639,7 @@
         },
         "tests/test_experiment_integration.py": {
           "mode": "100644",
-          "oid": "40379ae31aa2f34bd5d79300a5e86dc2555bfe1b"
+          "oid": "783e904f9403d4e1505c78a50cefbfe7f573e1b2"
         },
         "tests/test_experiment_integrity.py": {
           "mode": "100644",
@@ -703,7 +707,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "9025c93f67834b7bef65756ee70dccf38e2d4c94"
+          "oid": "b97f1c6c7a6aeb1c1d9d0951fdd0763d5dfe1c22"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -731,7 +735,7 @@
         },
         "tests/test_repo_quality.py": {
           "mode": "100644",
-          "oid": "3bd2db74fff78a7e7df891b2c085e132802b52ee"
+          "oid": "84dd29183b3742bd928d97bac62afbe098b16261"
         },
         "tests/test_reusify.py": {
           "mode": "100644",
@@ -779,11 +783,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "7a7a85f49c0ab3b73331aa77c269a8770fd837c0"
+          "oid": "52879ff59f67680358530538fe2fc78ac2395201"
         }
       },
       "no_doc_impact": true,
-      "reason": "Install review digest matches the suite."
+      "reason": "Parser assertion only. Documentation pages unchanged."
     },
     "execution": {
       "docs": {
@@ -825,7 +829,7 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "a0c562577ba170f973e8067a05072d6ee9c9a035"
+          "oid": "1421b3aaa96fd253d45fef9901f8b00946a44db6"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -847,7 +851,11 @@
         },
         ".github/workflows/skills.yml": {
           "mode": "100644",
-          "oid": "4ae9fc4af49448e784b5d338d3fe17c0070c044f"
+          "oid": "1d888fdda8be10875c25516c18b48292ec81033a"
+        },
+        ".github/workflows/vendor-sync.yml": {
+          "mode": "100644",
+          "oid": "bfa43706d0c3c49bf887de3ddae043e70e6eef3f"
         },
         "install.sh": {
           "mode": "100755",
@@ -886,8 +894,8 @@
           "oid": "7cf7a807db4722209d13d6707a6126584c123cb1"
         }
       },
-      "no_doc_impact": false,
-      "reason": "TokenEconomizer registration table and trust model."
+      "no_doc_impact": true,
+      "reason": "Fail publish when the remote head has moved."
     },
     "skills": {
       "docs": {
@@ -3182,8 +3190,8 @@
           "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
         }
       },
-      "no_doc_impact": false,
-      "reason": "TokenEconomizer registration table and trust model."
+      "no_doc_impact": true,
+      "reason": "One job per workflow. Skill docs unchanged."
     }
   },
   "object_format": "sha1",
