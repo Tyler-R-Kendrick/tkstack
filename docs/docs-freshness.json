@@ -510,7 +510,7 @@
         },
         "integrations/tokeneconomizer.py": {
           "mode": "100644",
-          "oid": "735bf70eab691fbd7ee8f2987728612f9866d783"
+          "oid": "616cdc77aa1d728f00491cf97d70a9b9d7f8baaf"
         },
         "mcp.json": {
           "mode": "100644",
@@ -529,8 +529,8 @@
           "oid": "c388ab78669494b9e1a5f96b72131d33b450de6d"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Documented TokenEconomizer home registration, harness limits, and the mcp.json omission."
+      "no_doc_impact": true,
+      "reason": "Record TokenEconomizer ownership and scrubbing; the user docs are unchanged."
     },
     "documentation": {
       "docs": {
@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "ae42203c8a3d9f3b54b45003a2b46aeb2b58eeb0"
+          "oid": "1753462b68ba359e79a09935d26d406fe9850161"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -699,7 +699,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "7e580751ffc45f392c9defe68e9dee8681472d43"
+          "oid": "ae996cf60e5c66f4690eccd933f9edf26050e21c"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -775,7 +775,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "TokenEconomizer install tests clear the environment and use a stub-only PATH; no user-facing doc change."
+      "reason": "TokenEconomizer tests keep user-owned state under a stub PATH; no documentation.md change."
     },
     "execution": {
       "docs": {

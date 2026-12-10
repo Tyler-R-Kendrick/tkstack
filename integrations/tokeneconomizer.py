@@ -1,15 +1,11 @@
 """Install the current TokenEconomizer clone and register it with local harnesses.
 
-The clone is the plugin marketplace. It stays at a stable path under the
-checkout runtime and is updated with a fast-forward of the default branch.
+The clone stays under the checkout runtime and fast-forwards the default branch.
 The observed revision is recorded next to the other current-upstream receipts.
-No version is pinned and nothing is copied into vendor/.
-
-Registration is user-scope only. Defaults stay as upstream ships them
-(tool pruning and the loop guard on, micro-skills off). No API key is read
-or written.
+No version is pinned and nothing is copied into vendor/. Registration is
+user-scope only. Defaults stay as upstream ships them. No API key is read
+or written. The build script and host commands see a scrubbed environment.
 """
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -19,16 +15,21 @@ import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 
 
 REPOSITORY = 'https://github.com/microsoft/TokenEconomizer'
 RECEIPT_NAME = 'tokeneconomizer'
 PLUGIN = 'tokeneconomizer@tokeneconomizer'
 REVISION = re.compile(r'[0-9a-f]{40}')
+NETWORK_TIMEOUT = 120
 ALREADY = ('already installed', 'already exists', 'already added', 'already registered', 'already enabled')
 MISSING = ('not found', 'not installed', 'no such', 'does not exist', "isn't installed", 'is not installed')
+_KEEP = ('PATH', 'LANG', 'TMPDIR')
+_SECRET = ('SECRET', 'TOKEN', 'PASSWORD', 'PASSWD', 'CREDENTIAL', 'API_KEY', 'APIKEY', 'PRIVATE', 'SESSION', 'COOKIE', 'AUTH')
+WINDOWS = ('skipping host registration on Windows; Cursor support is macOS and Linux only, '
+           'and the te launcher and plugin symlinks are POSIX-only.')
 
-# Hosts TokenEconomizer can register. `commands` are presence probes.
 # `install` / `update` / `remove` are argv templates; `{clone}` is the absolute clone.
 HOSTS = {
     'claude': {
@@ -55,10 +56,7 @@ HOSTS = {
         'remove': (('copilot', 'plugin', 'uninstall', PLUGIN),
                    ('copilot', 'plugin', 'marketplace', 'remove', 'tokeneconomizer')),
     },
-    'cursor': {
-        'commands': ('cursor-agent', 'cursor'), 'config': '.cursor',
-        'install': (), 'update': (), 'remove': (),
-    },
+    'cursor': {'commands': ('cursor-agent', 'cursor'), 'config': '.cursor', 'install': (), 'update': (), 'remove': ()},
     'grok': {
         'commands': ('grok',), 'config': '.grok',
         'install': (('grok', 'plugin', 'marketplace', 'add', '{clone}'),
@@ -67,10 +65,7 @@ HOSTS = {
         'remove': (('grok', 'plugin', 'uninstall', 'tokeneconomizer'),
                    ('grok', 'plugin', 'marketplace', 'remove', 'tokeneconomizer')),
     },
-    'opencode': {
-        'commands': ('opencode',), 'config': '.config/opencode',
-        'install': (), 'update': (), 'remove': (),
-    },
+    'opencode': {'commands': ('opencode',), 'config': '.config/opencode', 'install': (), 'update': (), 'remove': ()},
 }
 CLI_REQUIRED = {'claude', 'codex', 'copilot', 'grok'}
 KIMI = 'TokenEconomizer: Kimi Code is not supported; TokenEconomizer has no install route for it.'
@@ -129,22 +124,41 @@ def explain():
     print(T3)
 
 
-def run(argv, home, tolerate=()):
-    env = os.environ.copy()
+def windows():
+    return platform.system().lower() == 'windows'
+
+
+def child_env(home):
+    """PATH, HOME, LANG, and TMPDIR only, and nothing whose name looks secret."""
+    env = {'HOME': str(home)}
+    for key in _KEEP:
+        value = os.environ.get(key)
+        if value and not any(part in key.upper() for part in _SECRET):
+            env[key] = value
+    return env
+
+
+def run(argv, home, cwd, tolerate=(), scrub=False, timeout=60):
+    env = child_env(home) if scrub else os.environ.copy()
     env['HOME'] = str(home)
-    result = subprocess.run(argv, env=env, text=True, capture_output=True)
-    if result.returncode == 0:
-        return result
-    detail = (result.stderr or result.stdout or '').strip()
-    lowered = detail.lower()
-    if tolerate and any(token in lowered for token in tolerate):
-        return result
-    raise ValueError(f'{shlex.join(argv)} failed: {detail[-800:]}')
+    try:
+        result = subprocess.run(list(argv), cwd=cwd, env=env, text=True, capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        raise TimeoutError(f'{shlex.join(argv)} timed out after {timeout}s') from error
+    text = ((result.stderr or '') + '\n' + (result.stdout or '')).lower()
+    if result.returncode and not (tolerate and any(token in text for token in tolerate)):
+        detail = (result.stderr or result.stdout or '').strip()
+        raise ValueError(f'{shlex.join(argv)} failed: {detail[-800:]}')
+    return result
 
 
-def git(argv, home):
-    result = run(argv, home)
-    return result.stdout
+def added(result):
+    text = ((result.stdout or '') + '\n' + (result.stderr or '')).lower()
+    return result.returncode == 0 and not any(token in text for token in ALREADY)
+
+
+def git(argv, home, cwd, network=False):
+    return run(argv, home, cwd, timeout=NETWORK_TIMEOUT if network else 60).stdout
 
 
 def revision_of(text):
@@ -181,36 +195,69 @@ def write_receipt(root, revision):
 
 
 def validate_repository():
-    if not REPOSITORY.startswith('https://github.com/microsoft/TokenEconomizer'):
+    if re.fullmatch(r'https://github.com/microsoft/TokenEconomizer', REPOSITORY) is None:
         raise ValueError(f'Unexpected TokenEconomizer repository: {REPOSITORY}')
-    if '@' in REPOSITORY or REVISION.search(REPOSITORY):
-        raise ValueError('TokenEconomizer must track the default branch, not a pinned revision')
 
 
-def prepare(root, home):
+def local_revision(destination, home, cwd):
+    return revision_of(git(['git', '-C', str(destination), 'rev-parse', 'HEAD'], home, cwd))
+
+
+def reclone(destination, home, cwd):
+    """Replace a partial clone by cloning into a temp directory, then moving it."""
+    staging = Path(tempfile.mkdtemp(prefix='te-', dir=destination.parent))
+    try:
+        cloned = staging / 'clone'
+        git(['git', 'clone', '--quiet', '--depth', '1', REPOSITORY + '.git', str(cloned)], home, cwd, network=True)
+        aside = destination.with_name(destination.name + '.old')
+        if aside.exists():
+            shutil.rmtree(aside)
+        destination.rename(aside)
+        try:
+            cloned.rename(destination)
+        except Exception:
+            if not destination.exists():
+                aside.rename(destination)
+            raise
+        shutil.rmtree(aside, ignore_errors=True)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+
+
+def prepare(root, home, cwd):
     """Clone or fast-forward the default branch and record the revision."""
     validate_repository()
     destination = clone_path(root)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    receipt = read_receipt(root)
+    changed = False
     if (destination / '.git').is_dir():
-        local = revision_of(git(['git', '-C', str(destination), 'rev-parse', 'HEAD'], home))
-        remote = revision_of(git(['git', 'ls-remote', REPOSITORY + '.git', 'HEAD'], home))
-        if (receipt and receipt.get('repository') == REPOSITORY and receipt.get('revision') == local == remote):
-            return destination, local, False
-        git(['git', '-C', str(destination), 'pull', '--ff-only', '--quiet'], home)
-        local = revision_of(git(['git', '-C', str(destination), 'rev-parse', 'HEAD'], home))
-        changed = True
+        try:
+            local = local_revision(destination, home, cwd)
+        except TimeoutError:
+            raise
+        except (OSError, ValueError):
+            say('replacing an incomplete TokenEconomizer clone.')
+            reclone(destination, home, cwd)
+            local = local_revision(destination, home, cwd)
+            changed = True
     else:
         if destination.exists():
             raise ValueError(f'Refusing to replace TokenEconomizer path: {destination}')
         try:
-            git(['git', 'clone', '--quiet', '--depth', '1', REPOSITORY + '.git', str(destination)], home)
+            git(['git', 'clone', '--quiet', '--depth', '1', REPOSITORY + '.git', str(destination)], home, cwd, network=True)
         except Exception:
             if destination.exists() and not (destination / '.git').is_dir():
                 shutil.rmtree(destination, ignore_errors=True)
             raise
-        local = revision_of(git(['git', '-C', str(destination), 'rev-parse', 'HEAD'], home))
+        local = local_revision(destination, home, cwd)
+        changed = True
+    remote = revision_of(git(['git', 'ls-remote', REPOSITORY + '.git', 'HEAD'], home, cwd, network=True))
+    receipt = read_receipt(root)
+    if not changed and receipt and receipt.get('repository') == REPOSITORY and receipt.get('revision') == local == remote:
+        return destination, local, False
+    if local != remote:
+        git(['git', '-C', str(destination), 'pull', '--ff-only', '--quiet'], home, cwd, network=True)
+        local = local_revision(destination, home, cwd)
         changed = True
     write_receipt(root, local)
     return destination, local, changed
@@ -224,16 +271,11 @@ def on_path(names):
 
 
 def considered(home):
-    """Yield (name, spec, available command or None, config exists)."""
     for name, spec in HOSTS.items():
         yield name, spec, on_path(spec['commands']), home.joinpath(spec['config']).exists()
 
 
 def skipped(name, command, config_exists):
-    present = bool(command or config_exists)
-    if name == 'cursor' and present and platform.system().lower() == 'windows':
-        say('skipping cursor; Cursor support is macOS and Linux only.')
-        return True
     if command or (config_exists and name not in CLI_REQUIRED):
         return False
     if config_exists:
@@ -269,32 +311,45 @@ def inside(home, path):
 
 
 def backup_cursor_market(home):
-    market = cursor_market(home)
-    backup = cursor_backup(home)
+    market, backup = cursor_market(home), cursor_backup(home)
     if market.is_file() and not backup.is_file() and not only_ours(market):
         backup.parent.mkdir(parents=True, exist_ok=True)
         backup.write_bytes(market.read_bytes())
 
 
-def build_cursor(home, clone):
+def build_cursor(home, clone, cwd, owned_before):
+    plugin = cursor_plugin(home)
+    if (plugin.exists() or plugin.is_symlink()) and 'cursor' not in owned_before:
+        say('preserving the existing Cursor plugin; not replacing it.')
+        return False
     script = clone / 'scripts/build_plugin.py'
     if not script.is_file():
         raise ValueError(f'TokenEconomizer clone is missing {script}')
     backup_cursor_market(home)
     argv = (sys.executable, str(script), '--out', str(cursor_out(home)))
     announce(argv)
-    run(argv, home)
+    run(argv, home, cwd, scrub=True)
+    return True
 
 
-def link_opencode(home, clone):
+def same_target(link, source):
+    try:
+        return link.is_symlink() and link.resolve() == source.resolve()
+    except OSError:
+        return False
+
+
+def link_opencode(home, clone, owned_before):
     source = opencode_source(clone)
     if not source.is_file():
         raise ValueError(f'TokenEconomizer clone is missing {source}')
     link = opencode_link(home)
-    if link.is_symlink() and link.resolve() == source.resolve():
+    if same_target(link, source) and 'opencode' in owned_before:
         return True
     if link.exists() or link.is_symlink():
         say('preserving the existing opencode plugin path; not replacing it.')
+        return False
+    if windows():
         return False
     link.parent.mkdir(parents=True, exist_ok=True)
     say(f'link {source} -> {link}')
@@ -302,47 +357,52 @@ def link_opencode(home, clone):
     return True
 
 
-def launcher(home, clone):
+def verify(home, clone, cwd, name):
     script = clone / 'plugin/scripts/te'
     if not script.is_file():
         raise ValueError(f'TokenEconomizer clone is missing {script}')
-    state = home / '.tokeneconomizer'
-    state.mkdir(parents=True, exist_ok=True)
-    os.chmod(state, 0o700)
-    path = state / 'bin/te'
-    path.parent.mkdir(parents=True, exist_ok=True)
-    body = '#!/bin/sh\nexec ' + shlex.quote(str(script)) + ' "$@"\n'
-    if not path.is_file() or path.read_text() != body:
-        path.write_text(body)
-        path.chmod(0o700)
-    return path
-
-
-def verify(home, clone, name):
-    path = launcher(home, clone)
-    argv = (str(path), '--host', name, 'status')
+    argv = (str(script), '--host', name, 'status')
     announce(argv)
-    run(argv, home)
+    run(argv, home, cwd, scrub=True)
 
 
-def register_host(home, clone, name, spec, changed, owned):
-    if name == 'cursor':
-        if changed or 'cursor' not in owned:
-            build_cursor(home, clone)
-        owned['cursor'] = {'directory': str(cursor_plugin(home))}
-    elif name == 'opencode':
-        if not link_opencode(home, clone):
-            return
-        owned['opencode'] = {'symlink': str(opencode_link(home))}
+def bind_cli(home, clone, cwd, name, spec, changed, owned):
+    previous = owned.get(name) if isinstance(owned.get(name), dict) else {}
+    record = {key: True for key in ('marketplace', 'plugin') if previous.get(key) is True}
+    steps = []
+    if not record.get('marketplace'):
+        steps.append(('marketplace', spec['install'][0]))
+    if not record.get('plugin'):
+        steps.append(('plugin', spec['install'][1]))
+    elif changed and spec['update']:
+        steps.append(('plugin', spec['update'][0]))
+    for key, argv in steps:
+        rendered = render(argv, clone)
+        announce(rendered)
+        result = run(rendered, home, cwd, ALREADY, scrub=True)
+        if record.get(key) or added(result):
+            record[key] = True
+    if record:
+        owned[name] = record
     else:
-        action = 'update' if name in owned and changed else 'install'
-        if name not in owned or (changed and spec[action]):
-            for argv in spec['install' if name not in owned else action]:
-                rendered = render(argv, clone)
-                announce(rendered)
-                run(rendered, home, ALREADY)
-        owned[name] = {'plugin': 'tokeneconomizer' if name == 'grok' else PLUGIN}
-    verify(home, clone, name)
+        owned.pop(name, None)
+
+
+def register_host(home, clone, cwd, name, spec, changed, owned, owned_before):
+    if name == 'cursor':
+        if changed or 'cursor' not in owned_before:
+            if build_cursor(home, clone, cwd, owned_before):
+                owned['cursor'] = {'directory': str(cursor_plugin(home))}
+            else:
+                owned.pop('cursor', None)
+    elif name == 'opencode':
+        if link_opencode(home, clone, owned_before):
+            owned['opencode'] = {'symlink': str(opencode_link(home))}
+        else:
+            owned.pop('opencode', None)
+    else:
+        bind_cli(home, clone, cwd, name, spec, changed, owned)
+    verify(home, clone, cwd, name)
 
 
 def write_registration(home, clone, revision, owned):
@@ -351,53 +411,55 @@ def write_registration(home, clone, revision, owned):
 
 
 def install(root, home):
-    clone, revision, changed = prepare(root, home)
-    previous = load_json(registration_path(home))
-    owned = dict(previous.get('hosts') or {})
-    if previous.get('revision') != revision:
-        changed = True
-    explain()
-    say(f'revision {revision}')
-    for name, spec, command, config_exists in considered(home):
-        if skipped(name, command, config_exists):
-            continue
-        register_host(home, clone, name, spec, changed or name not in owned, owned)
-    write_registration(home, clone, revision, owned)
+    with tempfile.TemporaryDirectory(prefix='tokeneconomizer-') as raw:
+        cwd = Path(raw)
+        clone, revision, changed = prepare(root, home, cwd)
+        previous = load_json(registration_path(home))
+        owned = dict(previous.get('hosts') or {})
+        owned_before = dict(owned)
+        if previous.get('revision') != revision:
+            changed = True
+        explain()
+        say(f'revision {revision}')
+        if windows():
+            say(WINDOWS)
+        else:
+            for name, spec, command, config_exists in considered(home):
+                if skipped(name, command, config_exists):
+                    continue
+                register_host(home, clone, cwd, name, spec, changed or name not in owned_before, owned, owned_before)
+        write_registration(home, clone, revision, owned)
 
 
 def preview(root, home):
     destination = clone_path(root)
     explain()
-    if (destination / '.git').is_dir():
-        say(f'would fast-forward {destination}')
-    else:
-        say(f'would clone {REPOSITORY} into {destination}')
+    say(f'would fast-forward {destination}' if (destination / '.git').is_dir() else f'would clone {REPOSITORY} into {destination}')
+    if windows():
+        say(WINDOWS)
+        return
     for name, spec, command, config_exists in considered(home):
         if skipped(name, command, config_exists):
             continue
-        clone = destination
         if name == 'cursor':
-            announce((sys.executable, str(clone / 'scripts/build_plugin.py'), '--out', str(cursor_out(home))))
+            announce((sys.executable, str(destination / 'scripts/build_plugin.py'), '--out', str(cursor_out(home))))
         elif name == 'opencode':
-            say(f'would link {opencode_source(clone)} -> {opencode_link(home)}')
+            say(f'would link {opencode_source(destination)} -> {opencode_link(home)}')
         else:
             for argv in spec['install']:
-                announce(render(argv, clone))
-        say(f'would run {home / ".tokeneconomizer/bin/te"} --host {name} status')
+                announce(render(argv, destination))
+        say(f'would run {destination / "plugin/scripts/te"} --host {name} status')
 
 
 def report(root):
     receipt = read_receipt(root)
     explain()
-    if receipt and receipt.get('revision'):
-        say(f'revision {receipt["revision"]}')
-    else:
-        say('not installed; an online home setup clones the current default branch.')
+    say(f'revision {receipt["revision"]}' if receipt and receipt.get('revision')
+        else 'not installed; an online home setup clones the current default branch.')
 
 
 def restore_cursor_market(home):
-    market = cursor_market(home)
-    backup = cursor_backup(home)
+    market, backup = cursor_market(home), cursor_backup(home)
     if backup.is_file():
         market.parent.mkdir(parents=True, exist_ok=True)
         market.write_bytes(backup.read_bytes())
@@ -418,11 +480,21 @@ def remove_cursor(home):
 
 def remove_opencode(home, clone):
     link = opencode_link(home)
-    source = opencode_source(clone) if clone else None
-    if not link.is_symlink():
-        return
-    if source is not None and link.resolve() == source.resolve():
+    if link.is_symlink() and same_target(link, opencode_source(clone)):
         link.unlink()
+
+
+def unbind_cli(home, cwd, name, spec, info):
+    if not on_path(spec['commands']):
+        say(f'keeping {name} registered; {spec["commands"][0]} is not on PATH.')
+        return False
+    for key, argv in (('plugin', spec['remove'][0]), ('marketplace', spec['remove'][1])):
+        if info.get(key) is not True:
+            continue
+        rendered = render(argv, '')
+        announce(rendered)
+        run(rendered, home, cwd, (*ALREADY, *MISSING), scrub=True)
+    return True
 
 
 def remove(root, home):
@@ -433,24 +505,26 @@ def remove(root, home):
     if not hosts:
         say('nothing registered.')
         return
-    for name, spec in HOSTS.items():
-        if name not in hosts:
-            continue
-        if spec['remove']:
-            if on_path(spec['commands']):
-                for argv in spec['remove']:
-                    rendered = render(argv, clone)
-                    announce(rendered)
-                    run(rendered, home, (*ALREADY, *MISSING))
-            else:
-                say(f'skipping {name} removal; {spec["commands"][0]} is not on PATH.')
-        if name == 'cursor':
-            remove_cursor(home)
-        elif name == 'opencode':
-            remove_opencode(home, clone)
-    registration = registration_path(home)
-    if registration.is_file():
-        registration.unlink()
+    kept = {}
+    with tempfile.TemporaryDirectory(prefix='tokeneconomizer-') as raw:
+        cwd = Path(raw)
+        for name, spec in HOSTS.items():
+            if name not in hosts:
+                continue
+            info = hosts[name] if isinstance(hosts[name], dict) else {}
+            if spec['remove'] and not unbind_cli(home, cwd, name, spec, info):
+                kept[name] = info
+                continue
+            if name == 'cursor':
+                remove_cursor(home)
+            elif name == 'opencode':
+                remove_opencode(home, clone)
+    path = registration_path(home)
+    if kept:
+        record['hosts'] = kept
+        write_json(path, record)
+    elif path.is_file():
+        path.unlink()
     say('removed registered host plugins. The clone and learned ~/.tokeneconomizer state were left in place.')
 
 
@@ -467,10 +541,3 @@ def sync(root, home, args):
         say('offline; skipped until an online home setup.')
     else:
         install(root, home)
-
-
-def receipt_digest(root):
-    """Stable identity of the recorded revision, for tests and diagnostics."""
-    receipt = read_receipt(root) or {}
-    raw = json.dumps(receipt, sort_keys=True).encode()
-    return hashlib.sha256(raw).hexdigest()

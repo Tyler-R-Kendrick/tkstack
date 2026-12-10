@@ -70,16 +70,8 @@ class InstallTests(unittest.TestCase):
     def test_pinned_snapshot_is_complete_and_unchanged(self):
         install.verify_vendor(ROOT)
         self.assertEqual(len(list((ROOT / "vendor/pstack/skills").glob("*/SKILL.md"))), 58)
-        destinations = {destination.parent.relative_to(self.target)
-                        for _, destination in self.plan}
-        self.assertEqual(destinations, {Path(".agents/skills"), Path(".claude/skills"),
-                                       Path(".cursor/skills"), Path(".claude/agents"),
-                                       Path(".cursor/agents"), Path(".cursor/rules"),
-                                       Path(".agents"), Path(".tkstack"), Path(".grok/skills"),
-                                       Path(".kimi/skills"),
-                                       Path(".config/opencode/skills"),
-                                       Path(".copilot/skills"),
-                                       Path(".config/muse/skills")})
+        destinations = {destination.parent.relative_to(self.target) for _, destination in self.plan}
+        self.assertEqual(destinations, {Path(".agents/skills"), Path(".claude/skills"), Path(".cursor/skills"), Path(".claude/agents"), Path(".cursor/agents"), Path(".cursor/rules"), Path(".agents"), Path(".tkstack"), Path(".grok/skills"), Path(".kimi/skills"), Path(".config/opencode/skills"), Path(".copilot/skills"), Path(".config/muse/skills")})
 
         skills = install.collect(ROOT, "skills")
         self.assertEqual(skills["tdd"], ROOT / "vendor/pstack/skills/tdd")
@@ -97,19 +89,16 @@ class InstallTests(unittest.TestCase):
         subprocess.run(["git", "init", "-q", "--initial-branch=main", str(repository)], check=True)
         def commit(message):
             subprocess.run(["git", "-C", str(repository), "add", "."], check=True)
-            subprocess.run(["git", "-C", str(repository), "-c", "user.name=Fixture", "-c",
-                            "user.email=fixture@example.invalid", "commit", "-qm", message], check=True)
+            subprocess.run(["git", "-C", str(repository), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", message], check=True)
         first = repository / "skills/example/SKILL.md"
         first.parent.mkdir(parents=True)
         first.write_text("first version\n")
         commit("first")
         checkout = self.target / "checkout"
         checkout.mkdir()
-        catalog = {"sources": {"example": {"repository": "https://github.com/example/repo", "path": ".",
-                                               "revision": "old-fixed-value", "files": {"skills/example/SKILL.md": {}}}}}
+        catalog = {"sources": {"example": {"repository": "https://github.com/example/repo", "path": ".", "revision": "old-fixed-value", "files": {"skills/example/SKILL.md": {}}}}}
         (checkout / "sources.lock.json").write_text(json.dumps(catalog))
-        rewrite = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "url." + repository.as_uri() + ".insteadOf",
-                   "GIT_CONFIG_VALUE_0": "https://github.com/example/repo.git"}
+        rewrite = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "url." + repository.as_uri() + ".insteadOf", "GIT_CONFIG_VALUE_0": "https://github.com/example/repo.git"}
         with patch.dict(os.environ, rewrite):
             initial = updater.prepare_sources(checkout)
             updater.publish(checkout / ".tkstack/cache/upstreams/current", initial)
@@ -136,8 +125,7 @@ class InstallTests(unittest.TestCase):
             changed_views = updater.prepare_sources(checkout)
             self.assertNotEqual(changed_views, reselection)
             updater.publish(checkout / ".tkstack/cache/upstreams/current", updated)
-            with patch.dict(os.environ, {"GIT_CONFIG_KEY_0": "url." + (self.target / "missing").as_uri() + ".insteadOf",
-                                        "GIT_CONFIG_VALUE_0": "https://github.com/unreachable/repo.git"}):
+            with patch.dict(os.environ, {"GIT_CONFIG_KEY_0": "url." + (self.target / "missing").as_uri() + ".insteadOf", "GIT_CONFIG_VALUE_0": "https://github.com/unreachable/repo.git"}):
                 catalog["sources"]["example"]["repository"] = "https://github.com/unreachable/repo"
                 (checkout / "sources.lock.json").write_text(json.dumps(catalog))
                 with self.assertRaises(ValueError):
@@ -174,8 +162,7 @@ class InstallTests(unittest.TestCase):
         edits = [(config, "before", "after")]
         state = updater.SimpleNamespace(source_generation=reselection, runtime_generation=previous, applied=True)
         with self.assertRaisesRegex(OSError, "simulated write failure"):
-            with updater.apply_transaction(checkout, state, plan, [stale], edits,
-                                           install.target_setup.instructify(ROOT).atomic_write):
+            with updater.apply_transaction(checkout, state, plan, [stale], edits, install.target_setup.instructify(ROOT).atomic_write):
                 install.apply(plan, migrations={destination: old_file})
                 install.remove_stale([stale])
                 install.target_setup.apply_instructions(edits)
@@ -189,23 +176,20 @@ class InstallTests(unittest.TestCase):
         self.assertFalse(state.applied)
         state.applied = True
         with self.assertRaisesRegex(ValueError, "could not restore"):
-            with updater.apply_transaction(checkout, state, plan, [], [],
-                                           install.target_setup.instructify(ROOT).atomic_write):
+            with updater.apply_transaction(checkout, state, plan, [], [], install.target_setup.instructify(ROOT).atomic_write):
                 install.apply(plan, migrations={destination: old_file})
                 destination.unlink()
                 destination.write_text("user changed this")
                 raise OSError("simulated concurrent edit")
         self.assertEqual(destination.read_text(), "user changed this")
         self.assertTrue(state.applied)
-        missing = {"upstreams": str(checkout / ".tkstack/cache/upstreams/missing/sources"),
-                   "runtime": str(checkout / ".tkstack/runtime/versions/missing")}
+        missing = {"upstreams": str(checkout / ".tkstack/cache/upstreams/missing/sources"), "runtime": str(checkout / ".tkstack/runtime/versions/missing")}
         args = updater.SimpleNamespace(dry_run=False, check=False, status=False, uninstall=False)
         with patch.dict(os.environ, {"TKSTACK_OFFLINE": "0"}), \
              patch.object(updater, "prepare_sources", return_value=updated), \
              patch.object(updater, "prepare_runtime", return_value=previous), \
              patch.object(updater.economizer(), "sync") as sync_economizer:
-            with updater.installation(checkout, self.target, "home", missing, args, lambda root: None,
-                                      lambda path, root: None) as recovered:
+            with updater.installation(checkout, self.target, "home", missing, args, lambda root: None, lambda path, root: None) as recovered:
                 self.assertEqual(recovered.upstreams, updated / "sources")
                 self.assertEqual(recovered.runtime, previous)
         self.assertEqual(sync_economizer.call_count, 1)
@@ -238,30 +222,18 @@ elif action == 'find':
         self.assertEqual(releases['graphify']['requirements'], ['graphifyy[mcp]==9.9.0'])
         self.assertCountEqual(log.read_text().splitlines(), ['3.14.8', '3.15.1'])
 
-    @unittest.skipUnless((ROOT / ".tkstack/runtime/current/bin/landmines").is_file(),
-                         "Provision the Landmines runtime to test native linting")
+    @unittest.skipUnless((ROOT / ".tkstack/runtime/current/bin/landmines").is_file(), "Provision the Landmines runtime to test native linting")
     def test_landmines_runs_in_an_external_project(self):
         managed = ROOT / ".tkstack/runtime/current"
         command = [str(managed / "bin/landmines"), "--format=json", "--threads=1"]
-        fixtures = {
-            "bad.test.ts": "import { test } from 'vitest';\ntest('waits', async () => { await new Promise(resolve => setTimeout(resolve, 100)); });\n",
-            "transfer.test.ts": "import { test } from 'vitest';\n// This comment should be removed.\ntest('waits again', async () => { await new Promise(resolve => globalThis.setTimeout(resolve, 100)); });\n",
-            "conditional.test.ts": "import { test, expect } from 'vitest';\ntest('conditional', () => { if (process.env.FLAG) expect(1).toBe(1); });\n",
-            "good.test.ts": "import { test, expect } from 'vitest';\n// WARNING: Stable public behavior is under test.\ntest('returns', () => { expect(1 + 1).toBe(2); });\n",
-            "typed.ts": "export function value(): number { return 1; }\n",
-            "misnamed.spec.ts": "import { test, expect } from 'vitest';\ntest('works', () => { expect(1).toBe(1); });\n",
-        }
+        fixtures = { "bad.test.ts": "import { test } from 'vitest';\ntest('waits', async () => { await new Promise(resolve => setTimeout(resolve, 100)); });\n", "transfer.test.ts": "import { test } from 'vitest';\n// This comment should be removed.\ntest('waits again', async () => { await new Promise(resolve => globalThis.setTimeout(resolve, 100)); });\n", "conditional.test.ts": "import { test, expect } from 'vitest';\ntest('conditional', () => { if (process.env.FLAG) expect(1).toBe(1); });\n", "good.test.ts": "import { test, expect } from 'vitest';\n// WARNING: Stable public behavior is under test.\ntest('returns', () => { expect(1 + 1).toBe(2); });\n", "typed.ts": "export function value(): number { return 1; }\n", "misnamed.spec.ts": "import { test, expect } from 'vitest';\ntest('works', () => { expect(1).toBe(1); });\n", }
         for name, content in fixtures.items():
             (self.target / name).write_text(content)
         linted = subprocess.run(command + list(fixtures), cwd=self.target, text=True, capture_output=True, timeout=30)
         self.assertEqual(linted.returncode, 1, linted.stderr)
         report = json.loads(linted.stdout)
         self.assertEqual(report["number_of_files"], len(fixtures))
-        self.assertEqual({(item["filename"], item["code"]) for item in report["diagnostics"]}, {
-            ("bad.test.ts", "landmines(no-fixed-sleep)"),
-            ("transfer.test.ts", "landmines(no-fixed-sleep)"),
-            ("conditional.test.ts", "landmines(no-conditional-expect)"),
-        })
+        self.assertEqual({(item["filename"], item["code"]) for item in report["diagnostics"]}, { ("bad.test.ts", "landmines(no-fixed-sleep)"), ("transfer.test.ts", "landmines(no-fixed-sleep)"), ("conditional.test.ts", "landmines(no-conditional-expect)"), })
         clean = subprocess.run(command + ["good.test.ts"], cwd=self.target, text=True, capture_output=True, timeout=30)
         self.assertEqual(clean.returncode, 0, clean.stderr)
         self.assertEqual(json.loads(clean.stdout)["number_of_files"], 1)
@@ -278,8 +250,7 @@ elif action == 'find':
         self.assertTrue(script.stat().st_mode & 0o111)
         installed_sdlc = self.target / '.agents/skills/sdlc'
         self.assertEqual(installed_sdlc.resolve(), ROOT / 'skills/sdlc')
-        for document in (installed_sdlc / 'SKILL.md',
-                         installed_sdlc / 'references/operating-guide.md'):
+        for document in (installed_sdlc / 'SKILL.md', installed_sdlc / 'references/operating-guide.md'):
             links = re.findall(r'\]\(([^)]+)\)', document.read_text())
             measured = [link for link in links if link.endswith('measured-feature-work.md')]
             self.assertEqual(len(measured), 1, str(document))
@@ -289,8 +260,7 @@ elif action == 'find':
         by_directory = {}
         for _, destination in self.plan:
             by_directory.setdefault(destination.parent.relative_to(self.target), set()).add(destination.name)
-        shared, claude, cursor = (by_directory[Path(p)] for p in
-                                  (".agents/skills", ".claude/skills", ".cursor/skills"))
+        shared, claude, cursor = (by_directory[Path(p)] for p in (".agents/skills", ".claude/skills", ".cursor/skills"))
         developed = {path.name for path in (ROOT / "skills").iterdir() if (path / "SKILL.md").is_file()}
         self.assertLessEqual(developed, shared & claude & cursor)
         # Learn's packaged subskills are subcommands, not separately installed skills.
@@ -301,8 +271,7 @@ elif action == 'find':
             self.assertIn(name, cursor)
             self.assertNotIn(name, shared | claude)
         # Harness-independent upstream and third-party-derived skills stay shared.
-        for name in ("matt-tdd", "lever", "caveman", "fal-ai", "headroom", "open-design", "rtk",
-                     "ub-mode", "emil-design-eng", "emil-prototype"):
+        for name in ("matt-tdd", "lever", "caveman", "fal-ai", "headroom", "open-design", "rtk", "ub-mode", "emil-design-eng", "emil-prototype"):
             self.assertIn(name, shared)
             self.assertNotIn(name, claude | cursor)
         # Sources with native per-harness variants keep their own directories.
@@ -319,16 +288,9 @@ elif action == 'find':
             self.assertNotIn("architect", hosted)
             self.assertNotIn("graphify", hosted)
         self.assertIsNone(install.skill_directory("t3code"))
-        self.assertEqual(install.expand_harnesses(ROOT, ["t3code"]),
-                         ["claude", "codex", "cursor", "copilot", "grok"])
-        self.assertEqual(
-            install.expand_harnesses(ROOT, ["t3code", "claude", "muse"]),
-            ["claude", "codex", "cursor", "copilot", "grok", "muse"],
-        )
-        self.assertEqual(
-            install.expand_harnesses(ROOT, [*install.SKILL_PATHS, "t3code"]),
-            list(install.SKILL_PATHS),
-        )
+        self.assertEqual(install.expand_harnesses(ROOT, ["t3code"]), ["claude", "codex", "cursor", "copilot", "grok"])
+        self.assertEqual( install.expand_harnesses(ROOT, ["t3code", "claude", "muse"]), ["claude", "codex", "cursor", "copilot", "grok", "muse"], )
+        self.assertEqual( install.expand_harnesses(ROOT, [*install.SKILL_PATHS, "t3code"]), list(install.SKILL_PATHS), )
         self.assertEqual(install.skill_directory("copilot"), Path(".copilot/skills"))
         self.assertEqual(install.skill_directory("copilot", "project"), Path(".github/skills"))
         self.assertEqual(install.skill_directory("muse"), Path(".config/muse/skills"))
@@ -375,14 +337,12 @@ elif action == 'find':
         self.addCleanup(holding.cleanup)
         broken = Path(holding.name)
         (broken / "skills").mkdir()
-        (broken / "skills" / "skills.json").write_text(
-            '{"delegates": {"t3code": ["claude", "nope"]}}\n', encoding="utf-8")
+        (broken / "skills" / "skills.json").write_text( '{"delegates": {"t3code": ["claude", "nope"]}}\n', encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "delegates must name"):
             install.expand_harnesses(broken, ["t3code"])
         env = _env_without_uv()
         base = [sys.executable, str(ROOT / "scripts/install.py"), "--target", str(self.target), "--harness", "t3code", "--profile", "catalog"]
-        preview = subprocess.run(base + ["--dry-run", "--scope", "project"],
-                                 capture_output=True, text=True, env=env)
+        preview = subprocess.run(base + ["--dry-run", "--scope", "project"], capture_output=True, text=True, env=env)
         self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
         for relative in (".github/skills", ".claude/skills", ".agents/skills", ".cursor/skills", ".grok/skills", ".cursor/rules"):
             self.assertIn(str(self.target / relative), preview.stdout)
@@ -411,15 +371,11 @@ elif action == 'find':
         foreign_tool.write_text("user command")
         saved["links"].update({".tkstack/bin/landmines": str(old_tool), ".local/bin/landmines": str(old_tool)})
         receipt.write_text(json.dumps(saved))
-        dry_remove = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/install.py"), "--dry-run", "--uninstall", "--target", str(self.target)],
-            capture_output=True, text=True, env=env)
+        dry_remove = subprocess.run( [sys.executable, str(ROOT / "scripts/install.py"), "--dry-run", "--uninstall", "--target", str(self.target)], capture_output=True, text=True, env=env)
         self.assertEqual(dry_remove.returncode, 0, dry_remove.stdout + dry_remove.stderr)
         self.assertIn(f"Would remove: {self.target / '.copilot/skills/learn'}", dry_remove.stdout)
         self.assertTrue((self.target / ".copilot/skills/learn").is_symlink())
-        removed = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)],
-            capture_output=True, text=True, env=env)
+        removed = subprocess.run( [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)], capture_output=True, text=True, env=env)
         self.assertEqual(removed.returncode, 0, removed.stdout + removed.stderr)
         self.assertFalse((self.target / ".copilot/skills/learn").exists())
         self.assertFalse(owned_tool.exists() or owned_tool.is_symlink())
@@ -435,10 +391,7 @@ elif action == 'find':
         needle = b'"t3code": ["claude", "codex", "cursor", "copilot", "grok"]'
         self.assertIn(needle, original)
         self.addCleanup(placement.write_bytes, original)
-        command = [
-            sys.executable, str(ROOT / "scripts/install.py"),
-            "--uninstall", "--target", str(self.target),
-        ]
+        command = [ sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target), ]
         env = _env_without_uv()
         for replacement in (b'"t3code": []', b'"t3code": ["claude", "nope"]'):
             placement.write_bytes(original.replace(needle, replacement, 1))
@@ -482,10 +435,7 @@ elif action == 'find':
         foreign = self.target / ".grok" / "skills" / "foreign-skill"
         foreign.parent.mkdir(parents=True, exist_ok=True)
         foreign.symlink_to(self.target, target_is_directory=True)
-        completed = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)],
-            capture_output=True, text=True, check=False,
-        )
+        completed = subprocess.run( [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)], capture_output=True, text=True, check=False, )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         for _, destination in self.plan:
             self.assertFalse(destination.exists() or destination.is_symlink())
@@ -531,10 +481,7 @@ elif action == 'find':
         owned.symlink_to(ROOT / "skills" / "learn", target_is_directory=True)
         foreign = legacy / "other"
         foreign.symlink_to(self.target, target_is_directory=True)
-        completed = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)],
-            capture_output=True, text=True, check=False,
-        )
+        completed = subprocess.run( [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)], capture_output=True, text=True, check=False, )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         self.assertFalse(owned.exists() or owned.is_symlink())
         self.assertTrue(foreign.is_symlink())
@@ -547,8 +494,7 @@ elif action == 'find':
         (personal / "agents").mkdir()
         (personal / "agents/my-agent.md").write_text("a personal agent")
         plan = install.link_plan(personal, self.target / "project", ["cursor"])
-        self.assertEqual({destination.name for _, destination in plan},
-                         {"example", "my-agent.md"})
+        self.assertEqual({destination.name for _, destination in plan}, {"example", "my-agent.md"})
 
     def test_every_collection_is_installed_with_unique_matching_names(self):
         skills = install.collect(ROOT, "skills")
@@ -558,18 +504,12 @@ elif action == 'find':
             declared = re.search(r"^name:\s*(.*)$", text, re.M).group(1)
             self.assertEqual(declared.strip().strip('\"\''), name)
         self.assertEqual(skills["tdd"], ROOT / "vendor/pstack/skills/tdd")
-        for name in ("full-send", "full-stop", "ask-matt", "matt-tdd", "deslop",
-                     "chief-of-staff", "git-guardrails-claude-code", "learn",
-                     "ub-mode", "emil-design-eng", "emil-prototype"):
+        for name in ("full-send", "full-stop", "ask-matt", "matt-tdd", "deslop", "chief-of-staff", "git-guardrails-claude-code", "learn", "ub-mode", "emil-design-eng", "emil-prototype"):
             self.assertIn(name, skills)
-        self.assertEqual(skills["emil-prototype"],
-                         (ROOT / ".tkstack/emil-kowalski/skills/prototype").resolve())
-        self.assertEqual(skills["prototype"],
-                         (ROOT / ".tkstack/matt-pocock/skills/engineering/prototype").resolve())
-        self.assertIn("\nname: prototype\n",
-                      (ROOT / "vendor/emil-kowalski/skills/prototype/SKILL.md").read_text())
-        self.assertIn("\nname: emil-prototype\n",
-                      (skills["emil-prototype"] / "SKILL.md").read_text())
+        self.assertEqual(skills["emil-prototype"], (ROOT / ".tkstack/emil-kowalski/skills/prototype").resolve())
+        self.assertEqual(skills["prototype"], (ROOT / ".tkstack/matt-pocock/skills/engineering/prototype").resolve())
+        self.assertIn("\nname: prototype\n", (ROOT / "vendor/emil-kowalski/skills/prototype/SKILL.md").read_text())
+        self.assertIn("\nname: emil-prototype\n", (skills["emil-prototype"] / "SKILL.md").read_text())
 
     def test_alias_updates_matt_workflows_and_preserves_relative_references(self):
         skills = install.collect(ROOT, "skills")
@@ -581,8 +521,7 @@ elif action == 'find':
         original = ROOT / "vendor/matt-pocock/skills/engineering/tdd/SKILL.md"
         self.assertIn("\nname: tdd\n", original.read_text())
         text = '`tdd` /tdd $tdd "tdd" [TDD](../tdd/SKILL.md)'
-        self.assertEqual(install.rewrite_invocations(text, {"tdd": "matt-tdd"}),
-                         '`matt-tdd` /matt-tdd $matt-tdd "matt-tdd" [TDD](../tdd/SKILL.md)')
+        self.assertEqual(install.rewrite_invocations(text, {"tdd": "matt-tdd"}), '`matt-tdd` /matt-tdd $matt-tdd "matt-tdd" [TDD](../tdd/SKILL.md)')
 
     def test_principles_are_shared_and_readable_without_codex_installation(self):
         for harness in ("claude", "cursor"):
@@ -609,18 +548,12 @@ elif action == 'find':
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.symlink_to(ROOT / "harnesses" / "cursor" / name)
         env = _env_without_uv()
-        command = [
-            sys.executable, str(ROOT / "scripts/install.py"),
-            "--target", str(self.target), "--harness", "cursor", "--profile", "catalog",
-        ]
+        command = [ sys.executable, str(ROOT / "scripts/install.py"), "--target", str(self.target), "--harness", "cursor", "--profile", "catalog", ]
         preview = subprocess.run(command + ["--dry-run"], capture_output=True, text=True, env=env)
         self.assertEqual(preview.returncode, 0, preview.stdout + preview.stderr)
         for name in names:
             self.assertIn(f"Would migrate: {self.target / '.cursor' / 'rules' / name}", preview.stdout)
-            self.assertEqual(
-                os.readlink(self.target / ".cursor" / "rules" / name),
-                str(ROOT / "harnesses" / "cursor" / name),
-            )
+            self.assertEqual( os.readlink(self.target / ".cursor" / "rules" / name), str(ROOT / "harnesses" / "cursor" / name), )
         installed = subprocess.run(command, capture_output=True, text=True, env=env)
         self.assertEqual(installed.returncode, 0, installed.stdout + installed.stderr)
         for name in names:
@@ -633,10 +566,7 @@ elif action == 'find':
             destination = self.target / ".cursor" / "rules" / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.symlink_to(ROOT / "harnesses" / "cursor" / name)
-        completed = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)],
-            capture_output=True, text=True, check=False, env=_env_without_uv(),
-        )
+        completed = subprocess.run( [sys.executable, str(ROOT / "scripts/install.py"), "--uninstall", "--target", str(self.target)], capture_output=True, text=True, check=False, env=_env_without_uv(), )
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         for name in ("graphify.mdc", "tkstack-steering.mdc"):
             link = self.target / ".cursor" / "rules" / name
@@ -658,13 +588,11 @@ elif action == 'find':
         checkout = self.target / 'self checkout'
         checkout.mkdir()
         for directory in ('vendor', 'scripts', 'src', 'skills', 'integrations'):
-            shutil.copytree(ROOT / directory, checkout / directory, symlinks=True,
-                            ignore=shutil.ignore_patterns('__pycache__', 'node_modules'))
+            shutil.copytree(ROOT / directory, checkout / directory, symlinks=True, ignore=shutil.ignore_patterns('__pycache__', 'node_modules'))
         for name in ('sources.lock.json', 'AGENTS.md', 'CLAUDE.md'):
             shutil.copy2(ROOT / name, checkout / name)
         before = {name: (checkout / name).read_bytes() for name in ('AGENTS.md', 'CLAUDE.md')}
-        command = [sys.executable, str(checkout / 'scripts/install.py'), '--target', str(checkout),
-                   '--harness', 'codex', '--harness', 'claude']
+        command = [sys.executable, str(checkout / 'scripts/install.py'), '--target', str(checkout), '--harness', 'codex', '--harness', 'claude']
         installed = subprocess.run(command, capture_output=True, text=True, timeout=60, env=_env_without_uv())
         self.assertEqual(installed.returncode, 0, installed.stdout + installed.stderr)
         for name, data in before.items():
@@ -733,8 +661,7 @@ elif action == 'find':
         self.assertIn('/.tkstack/', excludes)
         self.assertEqual((target / '.agents/steering').resolve(), target / '.tkstack/steering')
         self.assertEqual((target / '.agents/skills/constrain').resolve(), ROOT / 'skills/constrain')
-        result = subprocess.run([str(target / '.tkstack/tkstack'), 'skills', 'constrain', '--', 'native', 'check', '--repo', '.'], cwd=target,
-                                env=env, capture_output=True, text=True, timeout=30)
+        result = subprocess.run([str(target / '.tkstack/tkstack'), 'skills', 'constrain', '--', 'native', 'check', '--repo', '.'], cwd=target, env=env, capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
         self.assertIn('Missing constraint input: .constrain/config.json', result.stderr)
         before = (target / 'AGENTS.md').read_bytes()
@@ -778,12 +705,10 @@ elif action == 'find':
         checkout = self.target / "checkout"
         checkout.mkdir()
         for directory in ("vendor", "scripts", "src", "skills", "integrations"):
-            shutil.copytree(ROOT / directory, checkout / directory, symlinks=True,
-                            ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
+            shutil.copytree(ROOT / directory, checkout / directory, symlinks=True, ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
         shutil.copy2(ROOT / "sources.lock.json", checkout / "sources.lock.json")
         target = self.target / "installation"
-        command = [sys.executable, str(checkout / "scripts/install.py"),
-                   "--target", str(target), "--profile", "catalog"]
+        command = [sys.executable, str(checkout / "scripts/install.py"), "--target", str(target), "--profile", "catalog"]
         env = _env_without_uv()
         subprocess.run(command + ["--dry-run"], check=True, capture_output=True, env=env)
         self.assertFalse((checkout / ".tkstack").exists())
@@ -809,15 +734,13 @@ elif action == 'find':
         subprocess.run(["git", "init", "-q", str(project)], check=True)
         setup = [str(ROOT / "install.sh")]
         subprocess.run(setup, cwd=project, env=env, check=True, capture_output=True)
-        prompt = subprocess.check_output(["codex", "debug", "prompt-input", "offline discovery"],
-                                        cwd=project, env=env, text=True, timeout=30)
+        prompt = subprocess.check_output(["codex", "debug", "prompt-input", "offline discovery"], cwd=project, env=env, text=True, timeout=30)
         self.assertIn(str(home / ".agents/principles/SKILL.md"), prompt)
         self.assertIn("constrain/SKILL.md", prompt)
         self.assertIn("scratch/SKILL.md", prompt)
         self.assertNotIn("testify/SKILL.md", prompt)
         self.assertNotIn("codify/SKILL.md", prompt)
-        self.assertLessEqual({"constrain", "investigate", "learn", "tkstack-principles", "matt-tdd", "caveman"},
-                             {p.name for p in (home / ".agents/skills").iterdir()})
+        self.assertLessEqual({"constrain", "investigate", "learn", "tkstack-principles", "matt-tdd", "caveman"}, {p.name for p in (home / ".agents/skills").iterdir()})
         self.assertTrue((home / ".cursor/skills/architect/SKILL.md").is_file())
         self.assertTrue((home / ".claude/CLAUDE.md").is_file())
         subprocess.run(setup + ["--uninstall"], cwd=project, env=env, check=True, capture_output=True)
@@ -840,14 +763,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
 
     def _env(self, path):
         environment = os.environ.copy()
-        environment.update({
-            "HOME": str(self.home),
-            "PATH": path,
-            "UV_LOG": str(self.uv_log),
-            "CURL_LOG": str(self.curl_log),
-            "INSTALL_LOG": str(self.install_log),
-            "GIT_LOG": str(self.base / "git.log"),
-        })
+        environment.update({ "HOME": str(self.home), "PATH": path, "UV_LOG": str(self.uv_log), "CURL_LOG": str(self.curl_log), "INSTALL_LOG": str(self.install_log), "GIT_LOG": str(self.base / "git.log"), })
         environment.pop("TKSTACK_PYTHON", None)
         environment.pop("UV_INSTALL_DIR", None)
         environment.pop("TKSTACK_HOME", None)
@@ -900,19 +816,10 @@ class InstallerPrerequisiteTests(unittest.TestCase):
                         member = tarfile.TarInfo("tkstack-main/" + name)
                         member.size, member.mode = len(content), 0o755
                         archive.addfile(member, io.BytesIO(content))
-            environment.update(BAD_TAR=str(fixture), TKSTACK_TARBALL_SHA256=hashlib.sha256(fixture.read_bytes()).hexdigest(),
-                               TKSTACK_REV="a" * 40)
+            environment.update(BAD_TAR=str(fixture), TKSTACK_TARBALL_SHA256=hashlib.sha256(fixture.read_bytes()).hexdigest(), TKSTACK_REV="a" * 40)
         if extra:
             environment.update(extra)
-        return subprocess.run(
-            ["bash", str(script), *arguments],
-            cwd=self.base,
-            env=environment,
-            capture_output=True,
-            text=True,
-            timeout=20,
-            check=False,
-        )
+        return subprocess.run( ["bash", str(script), *arguments], cwd=self.base, env=environment, capture_output=True, text=True, timeout=20, check=False, )
 
 
     def test_truncated_installer_does_not_run_a_prefix(self):
@@ -943,10 +850,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
         path = _stub_path(self.base / "bins", ("python", "uv"), {"curl": _CURL_UV})
         poison = self.base / "poison-bin"
         script = self._pinned_checkout()
-        result = self._run(
-            script, path, "--dry-run", "--target", str(self.base / "target"),
-            extra={"UV_INSTALLER_FILE": str(body), "UV_INSTALL_DIR": str(poison)},
-        )
+        result = self._run( script, path, "--dry-run", "--target", str(self.base / "target"), extra={"UV_INSTALLER_FILE": str(body), "UV_INSTALL_DIR": str(poison)}, )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("https://github.com/astral-sh/uv/releases/latest/download/", self.curl_log.read_text())
         self.assertIn(" -o ", " " + self.curl_log.read_text())
@@ -1103,11 +1007,7 @@ class InstallerPrerequisiteTests(unittest.TestCase):
         (dest / "install.sh").write_text("#!/bin/sh\nprintf '%s\\n' PLANTED >> \"$INSTALL_LOG\"\n")
         (dest / "install.sh").chmod(0o755)
         (dest / ".tkstack").mkdir()
-        (dest / ".tkstack" / "source-receipt.txt").write_text(
-            "kind=tarball\n"
-            "repo=https://github.com/Tyler-R-Kendrick/tkstack\n"
-            "url=https://codeload.github.com/Tyler-R-Kendrick/tkstack/tar.gz/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
-        )
+        (dest / ".tkstack" / "source-receipt.txt").write_text( "kind=tarball\n" "repo=https://github.com/Tyler-R-Kendrick/tkstack\n" "url=https://codeload.github.com/Tyler-R-Kendrick/tkstack/tar.gz/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n" )
         (dest / ".tkstack" / "keep").write_text("state\n")
         path = _stub_path(self.base / "bins-plant", ("git",), {"curl": _CURL_TARBALL})
         script = self.base / "downloaded-install.sh"
@@ -1141,18 +1041,12 @@ class InstallerPrerequisiteTests(unittest.TestCase):
         self.assertIn("Refusing to run it", mismatch.stderr)
         self.assertFalse(self.install_log.exists())
         self.assertNotIn("pull", (self.base / "git.log").read_text())
-        trusted = self._run(
-            script, path, "--dry-run",
-            extra={"GIT_ORIGIN": "https://example.com/other.git", "TKSTACK_TRUST_HOME": "1"},
-        )
+        trusted = self._run( script, path, "--dry-run", extra={"GIT_ORIGIN": "https://example.com/other.git", "TKSTACK_TRUST_HOME": "1"}, )
         self.assertEqual(trusted.returncode, 0, trusted.stdout + trusted.stderr)
         self.assertIn("PLANTED --dry-run", self.install_log.read_text())
         self.assertNotIn("pull", (self.base / "git.log").read_text())
         self.install_log.unlink()
-        matched = self._run(
-            script, path, "--check",
-            extra={"GIT_ORIGIN": "https://github.com/Tyler-R-Kendrick/tkstack.git"},
-        )
+        matched = self._run( script, path, "--check", extra={"GIT_ORIGIN": "https://github.com/Tyler-R-Kendrick/tkstack.git"}, )
         self.assertEqual(matched.returncode, 0, matched.stdout + matched.stderr)
         self.assertIn("PLANTED --check", self.install_log.read_text())
         self.assertIn("pull", (self.base / "git.log").read_text())
@@ -1183,19 +1077,8 @@ if [ "$dest" = "$FAIL_MV_DEST" ] && [ ! -f "$MV_LOG" ]; then
 fi
 exec "$REAL_MV" "$@"
 """
-        blocked = _stub_path(
-            self.base / "bins-mv", ("git", "realpath"),
-            {"curl": _CURL_TARBALL, "mv": blocker},
-        )
-        failed = self._run(
-            script, blocked, "--dry-run",
-            extra={
-                "TKSTACK_TRUST_HOME": "1",
-                "FAIL_MV_DEST": str(checkout),
-                "REAL_MV": real_mv,
-                "MV_LOG": str(mv_log),
-            },
-        )
+        blocked = _stub_path( self.base / "bins-mv", ("git", "realpath"), {"curl": _CURL_TARBALL, "mv": blocker}, )
+        failed = self._run( script, blocked, "--dry-run", extra={ "TKSTACK_TRUST_HOME": "1", "FAIL_MV_DEST": str(checkout), "REAL_MV": real_mv, "MV_LOG": str(mv_log), }, )
         self.assertNotEqual(failed.returncode, 0, failed.stdout + failed.stderr)
         self.assertIn("restored", failed.stderr)
         self.assertEqual((checkout / ".tkstack" / "keep").read_text(), "state\n")
@@ -1224,8 +1107,7 @@ class SerenaInstallTests(unittest.TestCase):
             env["HOME"] = str(base)
             env["TKSTACK_SERENA"] = str(binary)
             for target_args in ([], ["--target", str(base)]):
-                result = subprocess.run([sys.executable, str(ROOT / "scripts/install.py"), "--scope", "project",
-                                         "--index-serena", *target_args], env=env, capture_output=True, text=True)
+                result = subprocess.run([sys.executable, str(ROOT / "scripts/install.py"), "--scope", "project", "--index-serena", *target_args], env=env, capture_output=True, text=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("external --target", result.stderr)
                 self.assertFalse((base / "invocation").exists())
@@ -1236,8 +1118,7 @@ class SerenaInstallTests(unittest.TestCase):
                 config = json.loads(subprocess.check_output(cmd + ["--serena-command"], env=env))
                 self.assertEqual(config["args"], ["start-mcp-server", "--project", str(project)])
                 subprocess.run(cmd + ["--index-serena"], cwd=base, env=env, check=True)
-                self.assertEqual((project / "invocation").read_text().splitlines(),
-                                 [str(project), "project", "index", str(project)])
+                self.assertEqual((project / "invocation").read_text().splitlines(), [str(project), "project", "index", str(project)])
 
 
 _te = load("tkstack_tokeneconomizer_install", ROOT / "integrations/tokeneconomizer.py")
@@ -1247,7 +1128,6 @@ _TE_SECRET = "super-secret-token-value"
 
 
 def _te_exec(directory, name, text):
-    """Install one stub and nothing else, so the real machine stays off PATH."""
     directory.mkdir(parents=True, exist_ok=True)
     path = directory / name
     path.write_text(text)
@@ -1256,38 +1136,37 @@ def _te_exec(directory, name, text):
 _TE_GIT = r"""#!/bin/sh
 PATH=/usr/bin:/bin
 printf '%s\n' "$*" >> "$GIT_LOG"
-d=
-[ "$1" = -C ] && d=$2 && shift 2
+d=; [ "$1" = -C ] && d=$2 && shift 2
 case $1 in
 clone)
   for d in "$@"; do :; done
   mkdir -p "$d/plugin/opencode" "$d/plugin/scripts" "$d/scripts" "$d/.git"
   printf '%s\n' "$TE_REV" > "$d/.git/HEAD"
-  cat > "$d/plugin/scripts/te" << 'END'
+  cat > "$d/plugin/scripts/te" << END
 #!/bin/sh
-printf '%s\n' "$PWD" "$*" >> "$TE_LOG"
-exit 0
+printf '%s\n' "\$PWD" "\$*" >> "$TE_LOG"
 END
   chmod +x "$d/plugin/scripts/te"
   echo 'export const id = "tokeneconomizer";' > "$d/plugin/opencode/tokeneconomizer.ts"
-  cat > "$d/scripts/build_plugin.py" << 'END'
-import pathlib, sys
-out = pathlib.Path(sys.argv[sys.argv.index("--out") + 1])
-plug = out / "tokeneconomizer"
-plug.mkdir(parents=True, exist_ok=True)
-(plug / "built").write_text("ok\n")
-mkt = out / ".claude-plugin"
-mkt.mkdir(parents=True, exist_ok=True)
-(mkt / "marketplace.json").write_text('{"name":"tokeneconomizer","plugins":[{"name":"tokeneconomizer"}]}\n')
+  cat > "$d/scripts/build_plugin.py" << END
+import json,os,shutil,sys
+from pathlib import Path as P
+a=sys.argv;o=P(a[a.index("--out")+1]);P("$TE_ENV").write_text(json.dumps(dict(os.environ)))
+g=o/"tokeneconomizer";shutil.rmtree(g,1);g.mkdir(0o777,True);(g/"built").write_text("ok")
+p=o/".claude-plugin/marketplace.json";p.parent.mkdir(0o777,True,True)
+p.write_text('{"name":"tokeneconomizer","plugins":[{"name":"tokeneconomizer"}]}')
 END
   ;;
 pull) printf '%s\n' "${TE_REMOTE_REV:-$TE_REV}" > "$d/.git/HEAD" ;;
 rev-parse) cat "$d/.git/HEAD" ;;
-ls-remote) printf '%s\tHEAD\n' "${TE_REMOTE_REV:-$TE_REV}" ;;
+ls-remote) [ -n "${TE_HANG:-}" ] && sleep 2; printf '%s\tHEAD\n' "${TE_REMOTE_REV:-$TE_REV}" ;;
 esac
 exit 0
 """
-_TE_HARNESS = "#!/bin/sh\nprintf '%s\\n' \"$*\" >> \"$HARNESS_LOG\"\nexit 0\n"
+
+
+def _te_harness(log, flag):
+    return f"#!/bin/sh\nprintf '%s\\n' \"$*\" >>'{log}'\nset>>'{log}'\n[ -f '{flag}' ]&&echo 'already installed'\nexit 0\n"
 
 
 def _te_flags(**extra):
@@ -1301,31 +1180,28 @@ class TokenEconomizerInstallTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.base = Path(self.temporary.name)
-        self.home = self.base / "home dir"
-        self.root = self.base / "checkout"
-        self.home.mkdir()
-        self.root.mkdir()
-        self.git_log = self.base / "git.log"
-        self.harness_log = self.base / "harness.log"
-        self.te_log = self.base / "te.log"
+        self.home, self.root = self.base / "home dir", self.base / "checkout"
+        self.home.mkdir(); self.root.mkdir()
+        self.git_log, self.harness_log = self.base / "git.log", self.base / "harness.log"
+        self.te_log, self.already = self.base / "te.log", self.base / "already"
+        self.env_log = self.base / "child-env.json"
         bindir = self.base / "bin"
         _te_exec(bindir, "git", _TE_GIT)
+        harness = _te_harness(self.harness_log, self.already)
         for name in ("claude", "codex", "copilot", "grok", "opencode"):
-            _te_exec(bindir, name, _TE_HARNESS)
+            _te_exec(bindir, name, harness)
         self.path = str(bindir)
+        tmp = self.base / "tmp"
+        tmp.mkdir()
         self.env = {
             "PATH": self.path, "HOME": str(self.home), "GIT_LOG": str(self.git_log),
-            "HARNESS_LOG": str(self.harness_log), "TE_LOG": str(self.te_log),
-            "TE_REV": _TE_REV, "OPENAI_API_KEY": _TE_SECRET,
-            "LANG": "C.UTF-8", "TMPDIR": str(self.base / "tmp"),
+            "TE_LOG": str(self.te_log), "TE_ENV": str(self.env_log), "TE_REV": _TE_REV,
+            "OPENAI_API_KEY": _TE_SECRET, "UNIT_SENTINEL": "not-secret",
+            "LANG": "C.UTF-8", "LC_ALL": "C", "TMPDIR": str(tmp),
         }
-        Path(self.env["TMPDIR"]).mkdir()
 
     def run_sync(self, home=None, root=None, extra=None, **flag):
-        env = dict(self.env)
-        if extra:
-            env.update(extra)
-        env = {key: value for key, value in env.items() if value is not None}
+        env = {key: value for key, value in {**self.env, **(extra or {})}.items() if value is not None}
         buf = StringIO()
         with patch.dict(os.environ, env, clear=True), redirect_stdout(buf):
             _te.sync(root or self.root, home or self.home, _te_flags(**flag))
@@ -1333,57 +1209,51 @@ class TokenEconomizerInstallTests(unittest.TestCase):
 
     def test_clone_registers_present_harnesses_and_stays_idempotent(self):
         (self.home / ".cursor").mkdir()
-        output = self.run_sync()
-        receipt = json.loads(_te.receipt_path(self.root).read_text())["tokeneconomizer"]
-        self.assertEqual(receipt, {"repository": "https://github.com/microsoft/TokenEconomizer", "revision": _TE_REV})
+        out, repo, plug = self.run_sync(), _te.REPOSITORY, "tokeneconomizer@tokeneconomizer"
+        got = json.loads(_te.receipt_path(self.root).read_text())["tokeneconomizer"]
+        self.assertEqual(got, {"repository": repo, "revision": _TE_REV})
         git = self.git_log.read_text()
-        clone = next(line for line in git.splitlines() if line.startswith("clone "))
-        self.assertIn("https://github.com/microsoft/TokenEconomizer.git", clone)
-        self.assertNotIn("--branch", clone)
-        self.assertNotIn(_TE_REV, clone)
-        self.assertNotIn("tokeneconomizer", (ROOT / "sources.lock.json").read_text().lower())
+        cloned = next(line for line in git.splitlines() if line.startswith("clone "))
+        self.assertTrue(repo + ".git" in cloned and "--branch" not in cloned and _TE_REV not in cloned)
+        for name in ("sources.lock.json", "mcp.json"):
+            self.assertNotIn("tokeneconomizer", (ROOT / name).read_text().lower())
         self.assertFalse((ROOT / "vendor/tokeneconomizer").exists())
-        self.assertNotIn("tokeneconomizer", (ROOT / "mcp.json").read_text().lower())
-        commands = self.harness_log.read_text()
-        for expected in (
-            "plugin marketplace add", "plugin install tokeneconomizer@tokeneconomizer",
-            "plugin add tokeneconomizer@tokeneconomizer", "plugin install tokeneconomizer --trust",
-        ):
-            self.assertIn(expected, commands)
-        self.assertIn("build_plugin.py", output)
-        self.assertTrue((_te.cursor_plugin(self.home) / "built").is_file())
+        cmd = self.harness_log.read_text()
+        for exp in ("plugin marketplace add", "plugin install " + plug, "plugin add " + plug, "plugin install tokeneconomizer --trust"):
+            self.assertIn(exp, cmd)
         link = _te.opencode_link(self.home)
-        self.assertTrue(link.is_symlink() and link.resolve() == _te.opencode_source(_te.clone_path(self.root)).resolve())
-        status = self.te_log.read_text()
-        for host in ("claude", "codex", "copilot", "cursor", "grok", "opencode"):
-            self.assertIn(f"--host {host} status", status)
-        for line in (_te.KIMI, _te.MUSE, _te.T3):
-            self.assertIn(line, output)
-        blob = output + git + commands + _te.receipt_path(self.root).read_text()
-        blob += _te.registration_path(self.home).read_text() + (self.home / ".tokeneconomizer/bin/te").read_text()
-        self.assertNotIn(_TE_SECRET, blob)
-        self.assertNotIn("microskills=on", output)
-        digest, before = _te.receipt_digest(self.root), commands
+        src = _te.opencode_source(_te.clone_path(self.root))
+        st = self.te_log.read_text()
+        blob = out + git + cmd + st + self.env_log.read_text() + _te.registration_path(self.home).read_text()
+        seen = json.loads(self.env_log.read_text())
+        hosts = ("claude", "codex", "copilot", "cursor", "grok", "opencode")
+        self.assertTrue((_te.cursor_plugin(self.home) / "built").is_file() and link.is_symlink() and link.resolve() == src.resolve())
+        self.assertTrue(all(f"--host {host} status" in st for host in hosts) and all(x in out for x in (_te.KIMI, _te.MUSE, _te.T3, "build_plugin.py")))
+        self.assertFalse(any(s in blob for s in (_TE_SECRET, "UNIT_SENTINEL", "microskills=on")))
+        self.assertEqual(seen, {"HOME": str(self.home), "PATH": self.path, "LANG": "C.UTF-8", "TMPDIR": self.env["TMPDIR"]})
+        pwd = [line for line in st.splitlines() if line.startswith("/")]
+        banned = {str(self.root), str(self.home), str(ROOT), os.getcwd()}
+        self.assertTrue(pwd and all("tokeneconomizer-" in line for line in pwd) and banned.isdisjoint(pwd))
+        self.assertFalse((self.home / ".tokeneconomizer/bin/te").exists())
+        receipt, before = _te.receipt_path(self.root).read_text(), cmd
         again = self.run_sync()
-        self.assertEqual(_te.receipt_digest(self.root), digest)
-        self.assertEqual(sum(line.startswith("clone ") for line in self.git_log.read_text().splitlines()), 1)
-        self.assertNotIn("pull ", self.git_log.read_text())
-        self.assertEqual(self.harness_log.read_text(), before)
-        self.assertNotIn("build_plugin.py", again)
+        logged = self.git_log.read_text()
+        self.assertEqual(_te.receipt_path(self.root).read_text(), receipt)
+        self.assertEqual(sum(line.startswith("clone ") for line in logged.splitlines()), 1)
+        self.assertNotIn("pull ", logged)
+        self.assertTrue(self.harness_log.read_text() == before and "build_plugin.py" not in again)
         self.assertEqual(len(list(self.home.rglob("tokeneconomizer.ts"))), 1)
         updated = self.run_sync(extra={"TE_REMOTE_REV": _TE_NEXT})
         self.assertEqual(json.loads(_te.receipt_path(self.root).read_text())["tokeneconomizer"]["revision"], _TE_NEXT)
         log = self.harness_log.read_text()
         self.assertIn("pull --ff-only", self.git_log.read_text())
-        self.assertEqual(log.count("plugin add tokeneconomizer@tokeneconomizer"), 2)
-        self.assertEqual(log.count("plugin marketplace add"), 4)
+        self.assertEqual((log.count("plugin add " + plug), log.count("plugin marketplace add")), (2, 4))
         self.assertIn("build_plugin.py", updated)
-        windows = self.base / "win"
-        (windows / ".cursor").mkdir(parents=True)
+        win = self.base / "win"
+        (win / ".cursor").mkdir(parents=True)
         with patch.object(_te.platform, "system", return_value="Windows"):
-            skipped = self.run_sync(home=windows, root=self.base / "winroot")
-        self.assertIn("macOS and Linux only", skipped)
-        self.assertNotIn(str(windows / ".cursor"), skipped)
+            skipped = self.run_sync(home=win, root=self.base / "winroot")
+        self.assertTrue("macOS and Linux only" in skipped and str(win / ".cursor") not in skipped)
 
     def test_absent_harness_is_skipped(self):
         (self.home / ".claude").mkdir()
@@ -1393,23 +1263,18 @@ class TokenEconomizerInstallTests(unittest.TestCase):
         self.assertIn("skipping claude; .claude exists but claude is not on PATH.", output)
         for name in ("codex", "copilot", "cursor", "grok", "opencode"):
             self.assertIn(f"skipping {name}; not installed.", output)
-        self.assertIn(_te.KIMI, output)
-        self.assertIn(_te.MUSE, output)
-        self.assertIn(_te.T3, output)
+        self.assertTrue(all(line in output for line in (_te.KIMI, _te.MUSE, _te.T3)))
         self.assertFalse(self.harness_log.exists() or (self.home / ".tokeneconomizer").exists())
         self.assertEqual(json.loads(_te.receipt_path(self.root).read_text())["tokeneconomizer"]["revision"], _TE_REV)
 
     def test_dry_run_and_offline_change_nothing(self):
         with patch.object(_te.subprocess, "run", side_effect=AssertionError("dry-run ran a command")):
             output = self.run_sync(dry_run=True)
-        self.assertIn(f"would clone {_te.REPOSITORY}", output)
-        self.assertIn("plugin marketplace add", output)
-        self.assertIn("--host claude status", output)
+        self.assertTrue(all(s in output for s in (f"would clone {_te.REPOSITORY}", "plugin marketplace add", "--host claude status")))
         self.assertFalse(self.git_log.exists() or (self.home / ".tokeneconomizer").exists() or _te.clone_path(self.root).exists())
         offline = self.run_sync(extra={"TKSTACK_OFFLINE": "1"})
         self.assertIn("offline; skipped until an online home setup.", offline)
-        self.assertIn(_te.T3, offline)
-        self.assertFalse(_te.clone_path(self.root).exists() or self.git_log.exists())
+        self.assertTrue(_te.T3 in offline and not (_te.clone_path(self.root).exists() or self.git_log.exists()))
 
     def test_uninstall_keeps_the_clone(self):
         market = _te.cursor_market(self.home)
@@ -1421,30 +1286,59 @@ class TokenEconomizerInstallTests(unittest.TestCase):
         self.run_sync()
         self.assertTrue((_te.cursor_plugin(self.home) / "built").is_file())
         removed = self.run_sync(uninstall=True)
-        self.assertIn("plugin uninstall tokeneconomizer@tokeneconomizer", removed)
-        self.assertIn("plugin marketplace remove tokeneconomizer", removed)
-        self.assertIn("plugin remove tokeneconomizer@tokeneconomizer", self.harness_log.read_text())
-        self.assertFalse(_te.cursor_plugin(self.home).exists() or _te.opencode_link(self.home).exists())
+        log = self.harness_log.read_text()
+        self.assertTrue("plugin uninstall tokeneconomizer@tokeneconomizer" in removed and "plugin marketplace remove tokeneconomizer" in removed)
+        self.assertIn("plugin remove tokeneconomizer@tokeneconomizer", log)
+        self.assertFalse(_te.cursor_plugin(self.home).exists() or _te.opencode_link(self.home).exists() or _te.registration_path(self.home).exists())
         self.assertEqual(market.read_text(), '{"name": "other"}\n')
         self.assertEqual(foreign.read_text(), "keep\n")
-        self.assertFalse(_te.registration_path(self.home).exists())
-        self.assertTrue((_te.clone_path(self.root) / ".git").is_dir())
-        self.assertTrue((self.home / ".tokeneconomizer/bin/te").is_file())
+        self.assertFalse((self.home / ".tokeneconomizer/bin/te").exists())
+        clone = _te.clone_path(self.root)
+        self.assertTrue((clone / ".git").is_dir() and (clone / "plugin/scripts/te").is_file())
         self.assertIn("nothing registered.", self.run_sync(uninstall=True))
-        self.assertTrue((_te.clone_path(self.root) / "plugin/scripts/te").is_file())
+
+    def test_user_owned_state_is_kept_and_a_broken_clone_recovers(self):
+        b = self.base
+        h, r = b / "u", b / "ur"
+        h.mkdir(); r.mkdir()
+        p, k = _te.cursor_plugin(h), _te.opencode_link(h)
+        p.mkdir(parents=True); (p / "user").write_text("keep\n")
+        k.parent.mkdir(parents=True); k.symlink_to(_te.opencode_source(_te.clone_path(r)))
+        n = h / ".tokeneconomizer/bin/te"
+        n.parent.mkdir(parents=True); n.write_text("user\n")
+        self.already.write_text("1"); self.run_sync(home=h, root=r)
+        hosts = set(json.loads(_te.registration_path(h).read_text())["hosts"])
+        self.assertTrue((p / "user").read_text() == "keep\n" and not (p / "built").exists() and not (hosts & {"claude", "cursor", "opencode"}))
+        self.harness_log.write_text(""); self.run_sync(home=h, root=r, uninstall=True)
+        self.assertTrue("uninstall" not in self.harness_log.read_text() and k.is_symlink() and n.read_text() == "user\n")
+        self.already.unlink()
+        o, q = b / "o", b / "or"
+        o.mkdir(); q.mkdir(); (o / ".claude").mkdir(); self.run_sync(home=o, root=q)
+        bare = b / "g"; _te_exec(bare, "git", _TE_GIT)
+        kept = self.run_sync(home=o, root=q, uninstall=True, extra={"PATH": str(bare)})
+        self.assertTrue("keeping claude" in kept and "claude" in json.loads(_te.registration_path(o).read_text())["hosts"])
+        def bad(name, text):
+            root = b / name
+            head = _te.clone_path(root) / ".git/HEAD"
+            head.parent.mkdir(parents=True); head.write_text(text)
+            return root
+        self.run_sync(root=bad("heal", "nope\n"))
+        self.assertEqual(json.loads(_te.receipt_path(b / "heal").read_text())["tokeneconomizer"]["revision"], _TE_REV)
+        with patch.object(_te, "NETWORK_TIMEOUT", 0.2), self.assertRaises(TimeoutError):
+            self.run_sync(root=bad("hung", _TE_REV + "\n"), extra={"TE_HANG": "1"})
+        with patch.object(_te, "REPOSITORY", _te.REPOSITORY + ".invalid"), self.assertRaises(ValueError):
+            _te.validate_repository()
+        _te.validate_repository()
 
     def test_installer_dry_run_runs_no_commands(self):
         home = self.base / "wire"
         home.mkdir()
         buf = StringIO()
-        env = {"HOME": str(home), "PATH": self.path, "LANG": "C.UTF-8", "TMPDIR": str(self.base / "tmp")}
+        env = {"HOME": str(home), "PATH": self.path, "LANG": "C.UTF-8", "TMPDIR": self.env["TMPDIR"]}
         with redirect_stdout(buf), patch.dict(os.environ, env, clear=True), \
              patch("subprocess.run", side_effect=AssertionError("installer dry-run ran a command")):
             with _te_latest.installation(self.root, home, "home", {}, _te_flags(dry_run=True), lambda *_a: None, lambda *_a: None):
                 pass
         output = buf.getvalue()
-        self.assertIn("Would check for current upstream sources", output)
-        self.assertIn("would clone", output)
-        self.assertIn(_te.KIMI, output)
-        self.assertFalse(_te.clone_path(self.root).exists())
-        self.assertFalse((home / ".tokeneconomizer").exists())
+        self.assertTrue("Would check for current upstream sources" in output and "would clone" in output and _te.KIMI in output)
+        self.assertFalse(_te.clone_path(self.root).exists() or (home / ".tokeneconomizer").exists())
