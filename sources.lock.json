@@ -5349,7 +5349,7 @@
     },
     "rtk": {
       "repository": "https://github.com/rtk-ai/rtk",
-      "revision": "7e92da00a5cf737dc87850505aa3dea603454613",
+      "revision": "0b2392dace1dfe6dd3e6250b10ed16bea91af568",
       "path": ".",
       "version": "0.49.0-source",
       "license": "Apache-2.0 and BUSL-1.1",
@@ -5362,7 +5362,7 @@
       "evaluation_report": "docs/integrations.md",
       "files": {
         "Cargo.toml": {
-          "git_blob": "44624a8bcb26332b298c2078d0f68675aa1ed269",
+          "git_blob": "dc8e2be8ce8d15f8910f5764b188329b0c801cbd",
           "mode": "100644"
         },
         "LICENSE": {
@@ -5370,23 +5370,23 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "6c7f7de477856221d34f27053d882e969c896616",
+          "git_blob": "2d5bca0ac3a219051d3c21ae3997f49ec2dba11b",
           "mode": "100644"
         },
         "docs/guide/getting-started/configuration.md": {
-          "git_blob": "23f44042d081a5752d11184350a5f0e76794e713",
+          "git_blob": "4566c5f47246878f5b8fff2144077cb77b9d4e03",
           "mode": "100644"
         },
         "docs/guide/getting-started/installation.md": {
-          "git_blob": "713314d8ea8dce48bb06879069ec95b4d302d696",
+          "git_blob": "28d0ca47200df9496b40988b2161b9eab4d376f9",
           "mode": "100644"
         },
         "docs/guide/getting-started/quick-start.md": {
-          "git_blob": "c5e48ec0c0641d5509eb0d73f77b461cb20a0793",
+          "git_blob": "ec050d4e818e8866230d1710b879d6a353127f91",
           "mode": "100644"
         },
         "docs/guide/getting-started/supported-agents.md": {
-          "git_blob": "270031a6bd7e5f5ae716ee6cb1189f664ca53251",
+          "git_blob": "94ae53efd5c7babf6eb3752a22f36513b3ac69ba",
           "mode": "100644"
         },
         "engine/LICENSE": {
@@ -5394,11 +5394,11 @@
           "mode": "100644"
         },
         "hooks/README.md": {
-          "git_blob": "af7ee465abbc0f35f331f6574be79a90ec181974",
+          "git_blob": "e2a76bed29bc5386f733a8f6db1e8abe215057d8",
           "mode": "100644"
         },
         "hooks/claude/rtk-rewrite.sh": {
-          "git_blob": "1d4663ee82aee8e90378a6e6e7f71d02b251453e",
+          "git_blob": "c0d64d378d8d955c3723dd534b2dbe33ff19bd50",
           "mode": "100644"
         },
         "hooks/codex/README.md": {
@@ -5406,7 +5406,7 @@
           "mode": "100644"
         },
         "hooks/cursor/rtk-rewrite.sh": {
-          "git_blob": "b64886ee90dd08ecddbf8e99ad684ed915b8ff50",
+          "git_blob": "0b320d30b9f68b29c45e5dcad6854a9e127cdc66",
           "mode": "100644"
         },
         "hooks/rtk-awareness.md": {
@@ -5417,9 +5417,9 @@
     },
     "headroom": {
       "repository": "https://github.com/headroomlabs-ai/headroom",
-      "revision": "a2d4fe72381e186651466ee94e92ce9d8d1396cc",
+      "revision": "af9f752c802aa9f249aa5be89e10f3f6bccb5623",
       "path": ".",
-      "version": "0.42.0",
+      "version": "0.46.0",
       "license": "Apache-2.0",
       "paths": {
         "skills": null,
@@ -5434,23 +5434,23 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "85a37b3fa579c2b38186d35cad025bd104e6ce97",
+          "git_blob": "7cba3333642d442b8119e30aa0b5f793d901aa17",
           "mode": "100644"
         },
         "docs/content/docs/mcp.mdx": {
-          "git_blob": "c4d7077e4bae64edff126bac126d589f7681e09d",
+          "git_blob": "55186e8197c50625bbb5ded4bf82621533c21aec",
           "mode": "100644"
         },
         "docs/content/docs/proxy.mdx": {
-          "git_blob": "819328dad788065ef6ee91a6240dc89108285007",
+          "git_blob": "d855d7c09f14577c3c63b22a8dbe2f58cf262f4c",
           "mode": "100644"
         },
         "docs/content/docs/quickstart.mdx": {
-          "git_blob": "afa76b2b0da289e5de8bf6e7768e153e013bf72c",
+          "git_blob": "8c3d3e7b5f4cd1b4c9654d98d19ee4c694969e3d",
           "mode": "100644"
         },
         "headroom/cli/mcp.py": {
-          "git_blob": "80133029374051bff47296ea8c50a5eb49c97561",
+          "git_blob": "61c3ff55d6715d88afd30157710b8f82603a0ffc",
           "mode": "100644"
         },
         "plugins/headroom-agent-hooks/README.md": {
@@ -5462,7 +5462,7 @@
           "mode": "100644"
         },
         "pyproject.toml": {
-          "git_blob": "bc022cbf38ac76ac69ae955586bb6e7ae38c993a",
+          "git_blob": "de0fda3677d3fce166837394ecfa46421489bcaf",
           "mode": "100644"
         }
       }
@@ -5550,7 +5550,7 @@
     },
     "open-design": {
       "repository": "https://github.com/nexu-io/open-design",
-      "revision": "be0403e9ffc876fd5c706864d2be768f7010e9a5",
+      "revision": "7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5",
       "path": ".",
       "version": "1.0.0-plugin",
       "license": "Apache-2.0",
@@ -5562,6 +5562,18 @@
       "evaluation": "source-reviewed",
       "evaluation_report": "docs/integrations.md",
       "files": {
+        "LICENSE": {
+          "git_blob": "eb79c35bd865477e525b18e56f35d56fbe0f7110",
+          "mode": "100644"
+        },
+        "QUICKSTART.md": {
+          "git_blob": "0a70ada7c90e4869f4c69e56d1697d1e4454f2a0",
+          "mode": "100644"
+        },
+        "README.md": {
+          "git_blob": "79f3134d8e6b30506cc10cc2a97f558e94f66026",
+          "mode": "100644"
+        },
         "plugins/open-design/.claude-plugin/plugin.json": {
           "git_blob": "e792c8b4e0da2e04bd46cad1d54f28004813cbc5",
           "mode": "100644"
@@ -5569,24 +5581,12 @@
         "plugins/open-design/.mcp.json": {
           "git_blob": "f807e5c029aab934d6baff1b5479f39798875edd",
           "mode": "100644"
-        },
-        "LICENSE": {
-          "git_blob": "eb79c35bd865477e525b18e56f35d56fbe0f7110",
-          "mode": "100644"
-        },
-        "QUICKSTART.md": {
-          "git_blob": "3b0941ab380c9c4cfe90e867fcfdba7e7d867e7e",
-          "mode": "100644"
-        },
-        "README.md": {
-          "git_blob": "bf8b42df35f25e6aa865928233d9bfe152b9ea04",
-          "mode": "100644"
         }
       }
     },
     "skillopt": {
       "repository": "https://github.com/microsoft/SkillOpt",
-      "revision": "bc0a392ef0a7f92840ec673d80204d34ced169d0",
+      "revision": "3734a6f76efb33c2a4f26c6e0bcdfedde1ddef62",
       "path": ".",
       "version": "post-0.2.0-source",
       "license": "MIT",
@@ -5604,11 +5604,11 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "956767dc6d0d6c34704bd83536dcb2a91d6af76e",
+          "git_blob": "66ea3f5b9a6e2b3ab6c0104eb67bd6c333d1d259",
           "mode": "100644"
         },
         "docs/sleep/README.md": {
-          "git_blob": "3ed9d4568e5697c9cf03e2447659490a87037260",
+          "git_blob": "336bb4f3a1def24a37081303fcff2926752fba9c",
           "mode": "100644"
         },
         "docs/sleep/multi-skill-staging.md": {
@@ -5632,7 +5632,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/__main__.py": {
-          "git_blob": "696b15ecc28cc81b935a6ebfba954677eb222ae6",
+          "git_blob": "7c02f70cc31bf1289d32ee0c14fe9ce4f960d020",
           "mode": "100644"
         },
         "skillopt_sleep/adapters/__init__.py": {
@@ -5640,11 +5640,11 @@
           "mode": "100644"
         },
         "skillopt_sleep/adapters/superpowers.py": {
-          "git_blob": "504eea47495760b2dbd76bb10ac06de6bbeff397",
+          "git_blob": "f5fd20b3757fb4cdc627df1c34d5ae21bebefe83",
           "mode": "100644"
         },
         "skillopt_sleep/backend.py": {
-          "git_blob": "7134ae46c0e4043346afef8d0a766da2a70fb37c",
+          "git_blob": "e5940808c670b3706ac8fcfba3fa4884f0724161",
           "mode": "100644"
         },
         "skillopt_sleep/budget.py": {
@@ -5652,19 +5652,19 @@
           "mode": "100644"
         },
         "skillopt_sleep/config.py": {
-          "git_blob": "64814979d8a74b7fef4eb14cbd750c39cb4669f4",
+          "git_blob": "a94e158142e1e5d5537e8f1d885f12e312f24956",
           "mode": "100644"
         },
         "skillopt_sleep/consolidate.py": {
-          "git_blob": "3b63520a7442e81674072975a1f722117fa775d9",
+          "git_blob": "01d4971af72477aae072d4354b13c0e4a4c425b3",
           "mode": "100644"
         },
         "skillopt_sleep/cycle.py": {
-          "git_blob": "42a663628192e7998d61a73c51b4d348416b3712",
+          "git_blob": "030a3701147dd457733da27c12f35fa38e3f9749",
           "mode": "100644"
         },
         "skillopt_sleep/dream.py": {
-          "git_blob": "cfb8fba975baa59794a4bbbe2c02b641c18560f4",
+          "git_blob": "6d9d1c04939e72bf62bad7e578e387996c890425",
           "mode": "100644"
         },
         "skillopt_sleep/evalkit.py": {
@@ -5708,7 +5708,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/gate.py": {
-          "git_blob": "7eca3b430011ad20cf3cd01b5a4a0dc2f3040547",
+          "git_blob": "8e01485485e79c7bc494ec5d533f938bcb12590c",
           "mode": "100644"
         },
         "skillopt_sleep/handoff_backend.py": {
@@ -5716,11 +5716,11 @@
           "mode": "100644"
         },
         "skillopt_sleep/harvest.py": {
-          "git_blob": "61cb7044787f0f45e33963894a2a93a5609c8403",
+          "git_blob": "ef8cc4344102feb40e381cf2525d247064ed98f3",
           "mode": "100644"
         },
         "skillopt_sleep/harvest_codex.py": {
-          "git_blob": "5c90a44c7eace7f3a6efddd249e2bbf5a04a5d03",
+          "git_blob": "46ef663db80e61c1e4429d88b59137cc2377c276",
           "mode": "100644"
         },
         "skillopt_sleep/harvest_copilot.py": {
@@ -5740,15 +5740,15 @@
           "mode": "100644"
         },
         "skillopt_sleep/harvest_pi.py": {
-          "git_blob": "e5ee8bee3c988883119813919935fd3d19f71561",
+          "git_blob": "373fb5721f2abbf0ecb7b0821af4db99ec4f433d",
           "mode": "100644"
         },
         "skillopt_sleep/harvest_sources.py": {
-          "git_blob": "e4d8905668cc1e0f53327c6bbf23553e23eafc9c",
+          "git_blob": "d1954ca6488cea28029c1e4c1b21f810516b1374",
           "mode": "100644"
         },
         "skillopt_sleep/judges.py": {
-          "git_blob": "1ac68a033a8a9f7b6909bcbb7295363d201dbbd6",
+          "git_blob": "acaf0f93c9e82e33c8cb2b18d6027ab63e6961f7",
           "mode": "100644"
         },
         "skillopt_sleep/llm_miner.py": {
@@ -5756,7 +5756,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/memory.py": {
-          "git_blob": "86d91a058257a82dc9f21b33d8e638d812c8c6f4",
+          "git_blob": "344f2de879fd176a9f83894804d4bc8e25398d08",
           "mode": "100644"
         },
         "skillopt_sleep/mine.py": {
@@ -5764,7 +5764,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/multi_skill.py": {
-          "git_blob": "59aa0728fba7abb403bfbc03970f2d7862f1ab50",
+          "git_blob": "41cba37a8ee23010b37dc2aa7da20b7eef8ba49a",
           "mode": "100644"
         },
         "skillopt_sleep/prompts.py": {
@@ -5772,15 +5772,15 @@
           "mode": "100644"
         },
         "skillopt_sleep/replay.py": {
-          "git_blob": "6eba0b8612d06f64c8860af3cbd5cbdcbe44cf13",
+          "git_blob": "c7f7261b60b7c9b300a5bb17f5096506dcaaf8c1",
           "mode": "100644"
         },
         "skillopt_sleep/rollout.py": {
-          "git_blob": "d864c02f1eb5fbb79e0f2ea78958495b38554bc7",
+          "git_blob": "acf5c9af076c4162e34eb6e8cc89692ee677eef5",
           "mode": "100644"
         },
         "skillopt_sleep/scheduler.py": {
-          "git_blob": "44dfa4b8958da6031adc09631ed04dc813ba528b",
+          "git_blob": "e51e7417b3eb8bd96e8d9fb90b5f55bb495b6699",
           "mode": "100644"
         },
         "skillopt_sleep/skill_resolver.py": {
@@ -5792,7 +5792,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/staging.py": {
-          "git_blob": "e430f152a48cb6638e1b06a5752e0cdc2cd85f03",
+          "git_blob": "541cdfa22acd739fd6a79a96cb1ee1264ebd40cc",
           "mode": "100644"
         },
         "skillopt_sleep/state.py": {
@@ -5804,14 +5804,14 @@
           "mode": "100644"
         },
         "skillopt_sleep/types.py": {
-          "git_blob": "150a4f5817b9febf6380ad996bcca568b2d06145",
+          "git_blob": "d5c053d5ab71c606f3a5e9455351590236e44e89",
           "mode": "100644"
         }
       }
     },
     "lever": {
       "repository": "https://github.com/github/lever",
-      "revision": "f859d0aa2be96981157ee0480655c84877e3cd98",
+      "revision": "a0acf31d730d90248c30237225442bdd991f17b2",
       "path": ".",
       "version": "0.1.0",
       "license": "MIT",
@@ -5824,11 +5824,11 @@
           "mode": "100644"
         },
         "LICENSE": {
-          "git_blob": "7d30d37a7ee6f1e1e64b6056f7cf031356366d65",
+          "git_blob": "28a50fa22639e32febe14e4ffc7a732b0ba8c90a",
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "5757d5decaf18254e64974008f9f264ec3bec03c",
+          "git_blob": "36efc8e5f520bc7871a9f9ca758e64506c0d77af",
           "mode": "100644"
         },
         "automations/README.md": {
@@ -6083,9 +6083,9 @@
     },
     "openwiki": {
       "repository": "https://github.com/langchain-ai/openwiki",
-      "revision": "305599f8e44203f9ca6b74bb6b38eebaf0b0405e",
+      "revision": "2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39",
       "path": ".",
-      "version": "0.7.2",
+      "version": "0.9.0",
       "license": "MIT",
       "paths": {
         "skills": "integrations",
@@ -6100,15 +6100,11 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "5b72e0cae90c3a8c2810ee7c4d447164dd024eef",
-          "mode": "100644"
-        },
-        "package.json": {
-          "git_blob": "7383ea10673fd0982af3d4caa69b8f67362c6580",
+          "git_blob": "c23bac0a8fd219ac1c34f9b67ba7a2dcd8f1fdc5",
           "mode": "100644"
         },
         "integrations/openwiki/SKILL.md": {
-          "git_blob": "354a84c29e22f52105f0c2cb8ab747ff5473a77e",
+          "git_blob": "8b90e594a633d2c8214be9afcc3c527fe768e4df",
           "mode": "100644"
         },
         "integrations/openwiki/agents/bob.yaml": {
@@ -6117,6 +6113,10 @@
         },
         "integrations/openwiki/agents/openai.yaml": {
           "git_blob": "2e423a5cf150bfe6d6b93e92449f9bfe775aef2b",
+          "mode": "100644"
+        },
+        "package.json": {
+          "git_blob": "3ebaf168a2e1f7e79f90bd095c8aeeb40eaef07d",
           "mode": "100644"
         }
       }
@@ -6739,9 +6739,9 @@
     },
     "graphify": {
       "repository": "https://github.com/Graphify-Labs/graphify",
-      "revision": "0a8cd4e1e342235fe53e881fb5d591bf0460071f",
+      "revision": "10e7522ede1b4ddd1421bdc6c710988dfe9bc35a",
       "path": ".",
-      "version": "0.9.97",
+      "version": "0.9.129",
       "license": "Apache-2.0 with retained MIT notices",
       "paths": {
         "skills": null,
@@ -6782,19 +6782,19 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "a2240fea8f624fe86467911821cb9a55cede4e26",
+          "git_blob": "c4ff173c91421d2f38a4cbf859de3cc9a2c4991d",
           "mode": "100644"
         },
         "graphify/skill-agents.md": {
-          "git_blob": "f4fee6921d8d66d7dcc5cfe7231782fc1a27c87d",
+          "git_blob": "11044647084d88aaff15bc5484c089d29b9ba372",
           "mode": "100644"
         },
         "graphify/skill-codex.md": {
-          "git_blob": "7a3c0f3989768edf0b7fc9c2d6ec641ae0cfc368",
+          "git_blob": "863147ea60f926f53055a7164002809ed47b6e40",
           "mode": "100644"
         },
         "graphify/skill.md": {
-          "git_blob": "d09ad219b2c1f78f356a07dfbfcc24a57fe53c5b",
+          "git_blob": "d11ff2ae9a08fc06dc12ba175f8501884d802f7b",
           "mode": "100644"
         },
         "graphify/skills/agents/references/add-watch.md": {
@@ -6802,11 +6802,11 @@
           "mode": "100644"
         },
         "graphify/skills/agents/references/exports.md": {
-          "git_blob": "96e400fb48b2003bb8b3d370a64b3ade6bcb43a0",
+          "git_blob": "2c67cbffcb272b6e494226f1d0454d4fbca08dd1",
           "mode": "100644"
         },
         "graphify/skills/agents/references/extraction-spec.md": {
-          "git_blob": "17c25da894a5b218597dc0aef59dd8e9273ea640",
+          "git_blob": "c3a217f02f5862dfebda7b226029e9e344ed8fe0",
           "mode": "100644"
         },
         "graphify/skills/agents/references/github-and-merge.md": {
@@ -6818,7 +6818,7 @@
           "mode": "100644"
         },
         "graphify/skills/agents/references/query.md": {
-          "git_blob": "8db31ffab052c32c5e48721fdcddc01a0c132eb2",
+          "git_blob": "42521d28a63d6761f1614d9b9811c27e7a559f60",
           "mode": "100644"
         },
         "graphify/skills/agents/references/transcribe.md": {
@@ -6826,7 +6826,7 @@
           "mode": "100644"
         },
         "graphify/skills/agents/references/update.md": {
-          "git_blob": "b7644de12a85a435cc1abd29be210d6ed0b5bd27",
+          "git_blob": "3e7782f2c72d535311e3df5b56ecfba355c3724d",
           "mode": "100644"
         },
         "graphify/skills/claude/references/add-watch.md": {
@@ -6834,11 +6834,11 @@
           "mode": "100644"
         },
         "graphify/skills/claude/references/exports.md": {
-          "git_blob": "96e400fb48b2003bb8b3d370a64b3ade6bcb43a0",
+          "git_blob": "2c67cbffcb272b6e494226f1d0454d4fbca08dd1",
           "mode": "100644"
         },
         "graphify/skills/claude/references/extraction-spec.md": {
-          "git_blob": "17c25da894a5b218597dc0aef59dd8e9273ea640",
+          "git_blob": "c3a217f02f5862dfebda7b226029e9e344ed8fe0",
           "mode": "100644"
         },
         "graphify/skills/claude/references/github-and-merge.md": {
@@ -6846,11 +6846,11 @@
           "mode": "100644"
         },
         "graphify/skills/claude/references/hooks.md": {
-          "git_blob": "438b8b16be18480a1e77759b3e74fc8a9e97eae7",
+          "git_blob": "fec29d3510841962f5ed41005a274358c0359d7d",
           "mode": "100644"
         },
         "graphify/skills/claude/references/query.md": {
-          "git_blob": "8db31ffab052c32c5e48721fdcddc01a0c132eb2",
+          "git_blob": "42521d28a63d6761f1614d9b9811c27e7a559f60",
           "mode": "100644"
         },
         "graphify/skills/claude/references/transcribe.md": {
@@ -6858,7 +6858,7 @@
           "mode": "100644"
         },
         "graphify/skills/claude/references/update.md": {
-          "git_blob": "b7644de12a85a435cc1abd29be210d6ed0b5bd27",
+          "git_blob": "3e7782f2c72d535311e3df5b56ecfba355c3724d",
           "mode": "100644"
         },
         "graphify/skills/codex/references/add-watch.md": {
@@ -6866,11 +6866,11 @@
           "mode": "100644"
         },
         "graphify/skills/codex/references/exports.md": {
-          "git_blob": "96e400fb48b2003bb8b3d370a64b3ade6bcb43a0",
+          "git_blob": "2c67cbffcb272b6e494226f1d0454d4fbca08dd1",
           "mode": "100644"
         },
         "graphify/skills/codex/references/extraction-spec.md": {
-          "git_blob": "8a2aa6aa59ad25205f1315c7cb483e4c5cfc0633",
+          "git_blob": "2a2803b3665761b15de66e87fd641f6130a6c129",
           "mode": "100644"
         },
         "graphify/skills/codex/references/github-and-merge.md": {
@@ -6878,11 +6878,11 @@
           "mode": "100644"
         },
         "graphify/skills/codex/references/hooks.md": {
-          "git_blob": "438b8b16be18480a1e77759b3e74fc8a9e97eae7",
+          "git_blob": "fec29d3510841962f5ed41005a274358c0359d7d",
           "mode": "100644"
         },
         "graphify/skills/codex/references/query.md": {
-          "git_blob": "8db31ffab052c32c5e48721fdcddc01a0c132eb2",
+          "git_blob": "42521d28a63d6761f1614d9b9811c27e7a559f60",
           "mode": "100644"
         },
         "graphify/skills/codex/references/transcribe.md": {
@@ -6890,11 +6890,11 @@
           "mode": "100644"
         },
         "graphify/skills/codex/references/update.md": {
-          "git_blob": "b7644de12a85a435cc1abd29be210d6ed0b5bd27",
+          "git_blob": "3e7782f2c72d535311e3df5b56ecfba355c3724d",
           "mode": "100644"
         },
         "pyproject.toml": {
-          "git_blob": "1e621911e2bdf71d93b0930c659c999fac24e010",
+          "git_blob": "017d75b0bd25a09f276206d116ec1dfe16071570",
           "mode": "100644"
         }
       }
