@@ -482,7 +482,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "4238ec66aeff14377810b7c78befbbdb437bd408"
+          "oid": "fb91fbeb07d16c847cf3b933950c281d804c3eaa"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened constrain, hill-climb, and tkstack-principles indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped pages already name the packages and do not quote the shortened descriptions."
+      "reason": "Tightened the sdlc skill index and refreshed the workflow lock source hash for that SKILL.md. Mapped pages already describe the lifecycle and do not quote the shortened description."
     },
     "documentation": {
       "docs": {
@@ -2683,7 +2683,7 @@
         },
         "skills/sdlc/SKILL.md": {
           "mode": "100644",
-          "oid": "4c77cac816e6cc6d93245c548478ad7d49d0e53e"
+          "oid": "ea9aa4e90818b8bb61eb991a7f3ec5a501dc9270"
         },
         "skills/sdlc/commands/claim.md": {
           "mode": "100644",
@@ -2803,7 +2803,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "e48d4cc59be3a3cd0c7cd3099d838a6c5a634310"
+          "oid": "282c4a0524b4cab7e77e044528d5669884368953"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -2867,7 +2867,7 @@
         },
         "skills/sdlc/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "999b9318c5e92b99ffb10d4976cf4eb0e579d78d"
+          "oid": "05a7f1c8fd534cb0a45a47a6577df30c0013e39c"
         },
         "skills/sdlc/templates/evidence-plan.json": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened constrain, hill-climb, and tkstack-principles indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped pages already name the packages and do not quote the shortened descriptions."
+      "reason": "Tightened the sdlc skill index and refreshed the workflow lock source hash for that SKILL.md. Mapped pages already describe the lifecycle and do not quote the shortened description."
     }
   },
   "object_format": "sha1",

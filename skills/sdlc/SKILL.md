@@ -1,6 +1,6 @@
 ---
 name: sdlc
-description: Run the BDD/contract lifecycle or scoped planning, architecture, verification, review, delivery, and handoff. Invoke only when the user explicitly asks for /sdlc or one of those modes. Coordinate durable SQLite task DAGs with fenced leases and explicit development-to-requirements/ADR revisions. Full mode retains sparse COW worktrees, independent evidence review, and squash-merged stacked PRs.
+description: Run the BDD/contract lifecycle, or a scoped plan, architecture, verification, review, delivery, or handoff. Invoke only for an explicit /sdlc or one of those modes. Full mode uses leased task DAGs, evidence review, and stacked PRs.
 license: MIT
 compatibility: "Python 3.11+ with SQLite and Git for deterministic task coordination. Typed commands use the shared installed Codify command runtime. Full lifecycle requires actual delegation/PR capabilities and a reflink-capable filesystem for strict COW. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
@@ -26,15 +26,9 @@ Tool: `.tkstack/tkstack skills sdlc -- <command>`. Omit the command for determin
 <!-- tkstack:execution:end -->
 
 
-Own the requirements-to-delivery outer loop and each worker's inner red/green
-loop. Choose only the requested mode; installing this skill does not run it.
+Own the requirements-to-delivery outer loop and each worker's inner red/green loop. Choose only the requested mode. Installing this skill does not run it.
 
-Invoke `.tkstack/tkstack skills sdlc -- help` for read-only command discovery.
-Skillify supplies reserved default help and version: use `help --format man`
-for generated man(1) source, or `version` for the package version.
-Task coordination executes frozen code in `scripts/workflow.lock.json` without
-inference. The full engineering lifecycle still needs the actual agents,
-judgment, evidence, and authorized delivery described below.
+Invoke `.tkstack/tkstack skills sdlc -- help` for read-only command discovery. Use `help --format man` for generated man(1) source, or `version` for the package version. Task coordination executes frozen code in `scripts/workflow.lock.json` without inference. The full engineering lifecycle still needs the actual agents, judgment, evidence, and authorized delivery in the references below.
 
 | Request | Read before acting |
 | --- | --- |
@@ -65,23 +59,8 @@ judgment, evidence, and authorized delivery described below.
 | Original workload, amendments, events | [tasks history](commands/history.md) |
 | Current task proof readiness | [tasks gate](commands/gate.md) |
 
-Full mode requires the operating guide before implementation: freeze original
-and branch workloads; build atomic leased DAGs; provision isolated sparse COW
-worktrees with shared-safe caches; run bounded implementation/review/mitigation
-workers; collect BDD and real contract evidence; reconcile exact-head artifacts
-against the initial workload; deliver incremental commits and stacked PRs.
-Use the existing deterministic helper, templates, and gates. Unsupported strict
-COW or missing delegation is a real blocker unless the task permits a fallback.
-Persist graph coordination in scoped `.tkstack/sdlc/`, outside temporary
-sessions. Unexpected requirement, architecture, or cross-owner contract findings
-pause affected branches and return to the outer loop. Preserve the original
-workload; apply authorized amendments and ADR decisions before resuming.
+Follow the matching reference before implementation. Full mode freezes the original and branch workloads, leases an atomic DAG, uses isolated sparse COW worktrees, and reconciles exact-head evidence before stacked delivery. Unsupported strict COW or missing delegation is a blocker unless the task permits a fallback. Persist graph coordination in scoped `.tkstack/sdlc/`, outside temporary sessions. An unexpected requirement, architecture, or cross-owner contract finding pauses the affected branches and returns to the outer loop. Preserve the original workload. Apply an authorized amendment or ADR before resuming.
 
-Plan, review, and handoff modes do not dispatch the full swarm or publish PRs.
-The requested effect boundary and existing authorization govern delivery.
-Babysit authorized PRs, address every concern, keep CI green, and squash stacks
-root first only within that boundary. Do not weaken checks or fabricate review
-independence. Sources, preserved policies, and adaptations are in
-[the distillation notes](references/distilled-sources.md).
+Plan, review, and handoff modes do not dispatch the full swarm or publish PRs. The requested effect boundary and existing authorization govern delivery. Babysit authorized PRs, address every concern, keep CI green, and squash stacks root first only inside that boundary. Do not weaken checks or fabricate review independence. Sources and preserved policies are in [the distillation notes](references/distilled-sources.md).
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
