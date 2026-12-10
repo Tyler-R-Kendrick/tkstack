@@ -1,7 +1,7 @@
 # Init: extract reusable code-production assets
 
-Invoke `/reusify init [scope]` or `$reusify init [scope]` to bootstrap reuse in
-an existing codebase. The subcommand is optional: `/reusify <request>` retains
+Invoke `/learn reusify init [scope]` or `$learn reusify init [scope]` to bootstrap reuse in
+an existing codebase. The subcommand is optional: `/learn reusify <request>` retains
 the targeted [authoring workflow](authoring.md). `init` is an agent skill
 workflow, not an undocumented `scripts/reusify.py init` command.
 
@@ -121,11 +121,11 @@ measured inference/token savings without a comparison.
 
 ## Examples
 
-- `/reusify init src`: extract eligible assets in `src`, migrate applicable uses,
+- `/learn reusify init src`: extract eligible assets in `src`, migrate applicable uses,
   register and verify their production path.
-- `/reusify init src/ui; templates and components only; preview`: return a
+- `/learn reusify init src/ui; templates and components only; preview`: return a
   read-only extraction plan for that subset.
-- `/reusify init packages/service; preserve the existing Roslyn generator`:
+- `/learn reusify init packages/service; preserve the existing Roslyn generator`:
   reuse/extend its native incremental pipeline.
 
 These are skill requests, not a claim that extraction has already run on this

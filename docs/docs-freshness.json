@@ -913,11 +913,11 @@
         },
         "docs/authoring.md": {
           "mode": "100644",
-          "oid": "67a242e237293f493492b51a01bbc6593ac39963"
+          "oid": "b4682ac4e18e7c00349e13353bc0b17014b5466f"
         },
         "docs/flowify.md": {
           "mode": "100644",
-          "oid": "621f1115fedc45d1696301a1b0c3ecfef2f54ccb"
+          "oid": "23049f8f2e04e1acb8e17c690286d3e86d933c43"
         },
         "docs/grok-learn.md": {
           "mode": "100644",
@@ -937,7 +937,7 @@
         },
         "docs/lintify.md": {
           "mode": "100644",
-          "oid": "a585708cb625e847441808faff20f26cb792a18f"
+          "oid": "10805f0b41aa4b93c4ea6cbc01014f052fbf6741"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -949,7 +949,7 @@
         },
         "docs/reusify.md": {
           "mode": "100644",
-          "oid": "cc03c65485542b3111dfd08632a3811563f39cf3"
+          "oid": "75e89057fe70d2d3057d9fdfc4f3a5222f9e2861"
         },
         "docs/sdlc.md": {
           "mode": "100644",
@@ -2243,7 +2243,7 @@
         },
         "skills/learn/skills/instructify/references/operating-guide.md": {
           "mode": "100644",
-          "oid": "1f531d99154e6d2b0196aa1a5023b38bf81a7115"
+          "oid": "be05ed2bcfe00e21044a412886ad1eb17b02d273"
         },
         "skills/learn/skills/instructify/references/storage.md": {
           "mode": "100644",
@@ -2439,7 +2439,7 @@
         },
         "skills/learn/skills/reusify/SKILL.md": {
           "mode": "100644",
-          "oid": "417271e959ce8ef902fe67b2a7d67f051fe39506"
+          "oid": "33febf13d6b0c936612df9e11c444e541a81f5ae"
         },
         "skills/learn/skills/reusify/commands/help.md": {
           "mode": "100644",
@@ -2523,7 +2523,7 @@
         },
         "skills/learn/skills/reusify/references/init.md": {
           "mode": "100644",
-          "oid": "bd872a009cc7df43a13b92b0fb11a6b9163b1977"
+          "oid": "6f8d08de89697b6861ec7120e71acff6f1f17f95"
         },
         "skills/learn/skills/reusify/references/macros.md": {
           "mode": "100644",
@@ -3194,8 +3194,8 @@
           "oid": "eaab9bf1e2ff6224e4d97662272e7e2e5f4db780"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Investigate requires a disproof attempt on every branch, including rationale and research. Mapped skills docs were not edited."
+      "no_doc_impact": false,
+      "reason": "User docs and Learn indexes now invoke codify, flowify, hookify, instructify, lintify, reusify, and skillify through /learn or $learn. Quoted upstream /skillify notes stay as recorded."
     }
   },
   "object_format": "sha1",

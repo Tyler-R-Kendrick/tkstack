@@ -9,7 +9,7 @@ objective invariants in code at their owning boundary.
 
 | Request | Work |
 | --- | --- |
-| `/instructify <expectation>` or "put this in agent instructions" | Create or update the smallest applicable instruction source |
+| `/learn instructify <expectation>` or "put this in agent instructions" | Create or update the smallest applicable instruction source |
 | A named instruction file or external source | Adapt/update the stated owned target, preserving provenance and applicable license |
 | Audit, report, review, or draft only | Inspect precedence/conflicts and return findings or a plan without changing active instructions |
 | Remove a specified owned instruction | Remove only that owned section and preserve other guidance |

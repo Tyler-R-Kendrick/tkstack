@@ -35,8 +35,8 @@ and prerequisites the request needs. An omitted subcommand stays valid.
 
 | Command / topic | Read before acting |
 | --- | --- |
-| `/reusify [request]`: target a pattern or reuse a suitable existing asset | [Reuse procedure](references/authoring.md) |
-| `/reusify init [scope]`: extract and register code-production assets from a codebase | [Init workflow](references/init.md) |
+| `/learn reusify [request]`: target a pattern or reuse a suitable existing asset | [Reuse procedure](references/authoring.md) |
+| `/learn reusify init [scope]`: extract and register code-production assets from a codebase | [Init workflow](references/init.md) |
 | `init` scope, asset kinds, limits, and preview behavior | [Init inputs and parameters](references/init.md#inputs-and-parameters) |
 | T4-style templates or native project generators | [Templates and generators](references/templates.md) |
 | Roslyn compiler-integrated generation | [Incremental generators](references/incremental-generators.md) |

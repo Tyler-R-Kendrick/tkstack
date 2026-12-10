@@ -1,12 +1,12 @@
 # Reusify
 
-Use `/reusify <pattern>` or `$reusify` to turn repeated code into a canonical
+Use `/learn reusify <pattern>` or `$learn reusify` to turn repeated code into a canonical
 reusable asset. The [portable skill](../skills/learn/skills/reusify/SKILL.md) covers templates,
 snippets, native code generators, shared modules/libraries, and UI components.
 Its name follows skillify/hookify/lintify and names the desired action: reuse.
 Subcommands are optional; omitting one keeps the targeted pattern workflow.
 
-Use `/reusify init [scope]` to bootstrap deterministic code production from an
+Use `/learn reusify init [scope]` to bootstrap deterministic code production from an
 existing codebase. It discovers existing assets and real repeated patterns,
 extracts suitable snippets/templates/macros/codegen/shared code, migrates
 applicable uses, registers actual invocations, and checks native behavior and
