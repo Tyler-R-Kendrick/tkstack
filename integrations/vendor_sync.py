@@ -4,9 +4,10 @@
 Selection comes from the lock through prepare_sources. --check compares each
 recorded revision with upstream HEAD using git ls-remote and writes nothing.
 --dry-run leaves vendor/ and the lock unchanged and does not take the writer
-lock. A changed LICENSE or COPYING file, including an unrecognized or
-past-64KiB edit, is refused unless --accept-license-change NAME is given.
-Accepted unrecognized files record a content hash instead of a stale SPDX id.
+lock. A changed LICENSE or COPYING file is refused unless --accept-license-change
+NAME is given. Each license file is hashed in bounded chunks; classification
+uses only the first 64KiB, and the recorded digest covers the whole file.
+Accepted unrecognized files record that digest instead of a stale SPDX id.
 Sync builds a fresh checkout, does not reuse the installer source cache, and
 removes that checkout on every exit. It never removes the published generation.
 """
@@ -204,20 +205,40 @@ def license_files(tree):
             if (path.is_file() or path.is_symlink()) and _LICENSE_NAME.match(path.name)]
 
 
-def license_bytes(path, root):
-    """Full license bytes. A symlink contributes its target text, or the link text if it escapes."""
+_LICENSE_CHUNK = 65536
+
+
+def digest_prefix(read):
+    """Hash every byte the reader yields and keep at most one chunk of leading text."""
+    digest = hashlib.sha256()
+    prefix = bytearray()
+    while True:
+        chunk = read(_LICENSE_CHUNK)
+        if not chunk:
+            break
+        digest.update(chunk)
+        room = _LICENSE_CHUNK - len(prefix)
+        if room > 0:
+            prefix.extend(chunk[:room])
+    return digest.hexdigest(), bytes(prefix)
+
+
+def license_digest(path, root):
+    """Full-file SHA-256 and a bounded prefix. An escaping symlink hashes its own text."""
     if path.is_symlink():
         link = os.readlink(path).encode()
         resolved = path.resolve()
         if not resolved.is_file() or not resolved.is_relative_to(root.resolve()):
-            return b'symlink:' + link
-        return resolved.read_bytes()
-    return path.read_bytes()
+            data = b'symlink:' + link
+            return hashlib.sha256(data).hexdigest(), data
+        path = resolved
+    with path.open('rb') as handle:
+        return digest_prefix(handle.read)
 
 
-def license_token(data):
-    kind = classify_license(data.decode('utf-8', errors='replace'))
-    return kind or 'unrecognized:' + hashlib.sha256(data).hexdigest()
+def license_token(prefix, digest):
+    kind = classify_license(prefix.decode('utf-8', errors='replace'))
+    return kind or 'unrecognized:' + digest
 
 
 def classify_license(text):
@@ -247,8 +268,8 @@ def license_identities(tree):
     """Path, full-content hash, and SPDX id or an explicit unrecognized hash."""
     found = {}
     for path in license_files(tree):
-        data = license_bytes(path, tree)
-        found[path.relative_to(tree).as_posix()] = (hashlib.sha256(data).hexdigest(), license_token(data))
+        digest, prefix = license_digest(path, tree)
+        found[path.relative_to(tree).as_posix()] = (digest, license_token(prefix, digest))
     return found
 
 

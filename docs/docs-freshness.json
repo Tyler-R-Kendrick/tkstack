@@ -510,7 +510,7 @@
         },
         "integrations/vendor_sync.py": {
           "mode": "100644",
-          "oid": "3d7426765edda0e4351c90ddb19933565c824492"
+          "oid": "d2e3a5b2cf3f3b0fa0cd073882e65432821a9c1a"
         },
         "mcp.json": {
           "mode": "100644",
@@ -530,7 +530,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Sync removes its fresh upstream generation on every exit, including dry-run and failure, and never deletes the published current generation."
+      "reason": "License files are hashed in 64KiB chunks. Classification keeps a 64KiB prefix and the digest covers the whole file. Catalog pages are unchanged."
     },
     "documentation": {
       "docs": {
