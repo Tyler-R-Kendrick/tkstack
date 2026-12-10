@@ -12,7 +12,7 @@ installing `learn@tkstack` installs its subskills as `/learn <name>`.
 | Engineering | `tkstack-principles`, `investigate`, `sdlc` |
 | Learning and authoring | `learn`, `skillify`, `codify`, `reusify`, `lintify`, `testify`, `evalify`, `hookify`, `instructify`, `flowify` |
 | Quality and optimization | `unslop`, `hill-climb`, `web-performance`, `constrain` |
-| Knowledge and writing | `document`, `write` |
+| Knowledge and writing | `document`, `write`, `scratch` |
 | Design, media, context | `open-design`, `fal-ai`, `headroom`, `rtk` |
 
 The checkout is also one [Agent Plugins 1.0](https://agent-plugins.org/specification)
@@ -44,11 +44,12 @@ finds one skill named `investigate`:
 npx skills add Tyler-R-Kendrick/tkstack/skills/investigate --list
 ```
 
-Other real packages are `document`
+Other real packages are `constrain` (`skills/constrain`), `document`
 (`skills/document`), `write` (`skills/write`), `fal-ai`
 (`.agents/skills/fal-ai`), `headroom` (`.agents/skills/headroom`),
 `hill-climb` (`skills/hill-climb`), `web-performance` (`skills/web-performance`), `learn` (`skills/learn`), `open-design`
-(`.agents/skills/open-design`), `rtk` (`.agents/skills/rtk`), `sdlc`
+(`.agents/skills/open-design`), `rtk` (`.agents/skills/rtk`), `scratch`
+(`skills/scratch`), `sdlc`
 (`skills/sdlc`), `tkstack-principles` (`skills/tkstack-principles`), and
 `unslop` (`skills/unslop`). From a local checkout, replace the GitHub source
 with the same relative path, for example `./skills/investigate`.

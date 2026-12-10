@@ -26,11 +26,13 @@ existing conversation. Cases and labels it can see are not independent holdouts.
 The old separate-backend results below are historical and do not authorize
 replaying another model or agent.
 
-## All 19 owned skills
+## All 24 owned packages
 
-Every owned skill now has a reviewed `evals/<skill>/tasks.json`. The driver accepts
-all actual owned names. The original four-case learn/SDLC suites are retained;
-the other 17 have authored train/validation/test policy scenarios. Current-source
+There are 24 owned packages. 22 have a reviewed `evals/<skill>/tasks.json`.
+`scratch` and `web-performance` are guidance-only and have no eval task set.
+The driver accepts the owned names that have a suite. The original four-case
+learn and SDLC suites are retained; the other 20 have authored
+train/validation/test policy scenarios. Current-source
 real handoff results are recorded in
 [the 2026-10-31 aggregate](results/2026-10-31-owned-skills.json). Every strict gate
 rejected a perfect tie; no arbitrary optimizer edit was adopted. These narrow

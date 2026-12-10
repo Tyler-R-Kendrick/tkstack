@@ -979,7 +979,7 @@
       "inputs": {
         "evals/README.md": {
           "mode": "100644",
-          "oid": "8c640ced409c5c7f0c5fcb1abab3193ae5bece29"
+          "oid": "7cec53532d537c34dc6950d375ecfc4ee970b80f"
         },
         "evals/codify/tasks.json": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored lost natural-language triggers in owned and Learn skill descriptions, rewrote Learn subskill commands to /learn <name> in the routing generator, regenerated the routing inventory, and synced marketplace descriptions. Mapped pages already document that invocation."
+      "reason": "Recorded 24 owned packages, 22 eval task sets, and guidance-only scratch and web-performance. Mapped skills pages do not repeat the eval inventory counts."
     }
   },
   "object_format": "sha1",
