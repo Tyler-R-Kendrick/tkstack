@@ -482,7 +482,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "7780df8296de8bf628ab28f60a8ae9333c1f8598"
+          "oid": "4238ec66aeff14377810b7c78befbbdb437bd408"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened document, write, investigate, and unslop indexes and refreshed the version-1 locks that snapshot those SKILL.md files. Mapped pages already name the packages and do not quote the shortened descriptions."
+      "reason": "Tightened constrain, hill-climb, and tkstack-principles indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped pages already name the packages and do not quote the shortened descriptions."
     },
     "documentation": {
       "docs": {
@@ -1143,7 +1143,7 @@
         },
         "skills/constrain/SKILL.md": {
           "mode": "100644",
-          "oid": "d7e4ce86c1f7a677918cfd9af3ecb979d514aa7f"
+          "oid": "f8dce99fac58e4b2d864cbb4a22e15dde27e7eee"
         },
         "skills/constrain/commands/help.md": {
           "mode": "100644",
@@ -1275,7 +1275,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "cf349d3d02288615cace0afb3339b71fd2ea154f"
+          "oid": "49d083116993605702522da84f5e6eae642f142d"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -1363,7 +1363,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "f659251843a64e2fb8a1207f31d444858747eaef"
+          "oid": "6e591733ede9ea7da1e7ecb747345d33fc77f203"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -1567,7 +1567,7 @@
         },
         "skills/hill-climb/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "26b29796e7b68f5b36f3b93126ac858cdbdef8c9"
+          "oid": "014f90cc88751ca9e881e37fc2776076bc9c5b6d"
         },
         "skills/hill-climb/templates/plan.json": {
           "mode": "100644",
@@ -2803,7 +2803,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "f291a2bdb9c86e08084df526b22229645b203f8f"
+          "oid": "e48d4cc59be3a3cd0c7cd3099d838a6c5a634310"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -2911,7 +2911,7 @@
         },
         "skills/tkstack-principles/SKILL.md": {
           "mode": "100644",
-          "oid": "be6c914a959e2552a6ba09d31e9dba1888020df9"
+          "oid": "89e6c7164be70e3c083196897c59af696269cfe8"
         },
         "skills/tkstack-principles/commands/help.md": {
           "mode": "100644",
@@ -2995,7 +2995,7 @@
         },
         "skills/tkstack-principles/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "10b96f8f9d791129d5e3e5075b7c7c1f59b7c055"
+          "oid": "0ffed37a4a4486f335407f45ad2ab551e18f64d4"
         },
         "skills/unslop/LICENSE": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened document, write, investigate, and unslop indexes and refreshed the version-1 locks that snapshot those SKILL.md files. Mapped pages already name the packages and do not quote the shortened descriptions."
+      "reason": "Tightened constrain, hill-climb, and tkstack-principles indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped pages already name the packages and do not quote the shortened descriptions."
     }
   },
   "object_format": "sha1",

@@ -10,7 +10,7 @@
     {
       "name": "constrain",
       "source": "./skills/constrain",
-      "description": "Enforce repository constraints when adding or reviewing tests, files, folders, or documentation. Use for constrain, test-value review, sparsity budgets, or preventing low-value CI noise. Run deterministic checks, inspect behavioral oracles, and retain only tests with distinct regression value.",
+      "description": "Enforce repository constraints when adding or reviewing tests, files, folders, or documentation. Use for test-value review, sparsity budgets, or low-value CI noise. Keep only tests with a distinct regression.",
       "version": "0.1.1",
       "license": "MIT",
       "strict": false,
@@ -54,7 +54,7 @@
     {
       "name": "hill-climb",
       "source": "./skills/hill-climb",
-      "description": "Run a bounded, evidence-driven improvement loop for code, prompts, skills, websites, or generated media. Use for an explicitly requested measured improvement loop or as an SDLC subworkflow for qualifying feature work with an observable quality difference. Freeze a sensitive evaluation, measure baseline noise, change one hypothesis at a time, keep or revert from evidence, and confirm the winner on untouched cases.",
+      "description": "Run a bounded measured improvement loop for code, prompts, skills, websites, or media. Use when asked, or as an SDLC subworkflow when quality is observable. Freeze the eval, change one hypothesis, and keep or revert from evidence.",
       "version": "0.4.1",
       "license": "MIT",
       "strict": false,
@@ -131,7 +131,7 @@
     {
       "name": "tkstack-principles",
       "source": "./skills/tkstack-principles",
-      "description": "Apply tkstack's personal engineering principles when designing, implementing, or reviewing code, skills, hooks, rules, workflows, and harness configuration. Prefer deterministic code and explicit rules, then narrowly scoped decision models or APIs, with LLMs and agents as the last resort. Design all code for safe bounded concurrency and parallel composition.",
+      "description": "Apply tkstack principles when designing, implementing, or reviewing code, skills, hooks, rules, workflows, or harness configuration. Prefer deterministic code, then narrow models or APIs, then agents. Design for bounded concurrency.",
       "version": "0.3.0",
       "license": "MIT",
       "strict": false,
