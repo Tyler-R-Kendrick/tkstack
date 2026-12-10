@@ -504,5 +504,15 @@
       "state-machine"
     ],
     "overlap": "Owns grading coverage/catalog semantics; shared correction persistence is exercised only at its feature integration boundary."
+  },
+  "tests/test_vendor_sync.py": {
+    "sha256": "dca8a7f8161b61b1122fe75daa913ba0034f031fbe4e6abf2004ab9ee33c4ef3",
+    "risk": "A re-sync could publish a partial vendor tree, the wrong revision, or an unaccepted license change.",
+    "oracle": "Local git repositories prove new blobs, deleted files, a blocked license change, check drift without writes, and a dry run that leaves the lock unchanged.",
+    "kinds": [
+      "contract",
+      "simulation"
+    ],
+    "overlap": "verify_vendor stays in the installer suite. This suite runs the re-sync command."
   }
 }

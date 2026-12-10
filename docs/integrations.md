@@ -33,7 +33,9 @@ On November 18, 2026, local stdio probes initialized the current runtimes and li
 Home dotfiles setup installs the latest published `@interfere/landmines` and
 Oxlint packages. The [bundled source](../vendor/landmines/README.md) is a
 historical reference; current upstream source revisions are recorded in the
-local update receipt. Dotfiles setup provisions the current Node runtime.
+local update receipt. Refresh a bundled snapshot with
+`python3 integrations/vendor_sync.py`. The lock keeps the previous license
+identity until that change is accepted. Dotfiles setup provisions the current Node runtime.
 
 Run the recommended rules as a separate pass from the target project, replacing
 `src` with the files to inspect:

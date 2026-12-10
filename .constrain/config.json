@@ -154,9 +154,9 @@
         ],
         "exclude": [],
         "max_files": 2,
-        "max_bytes": 44000,
+        "max_bytes": 44500,
         "max_depth": 2,
-        "reason": "Keep one policy and per-suite review inventory, including the reviewed Evalify deadline and framework adapter tests."
+        "reason": "Keep one policy and per-suite review inventory, including Evalify and the vendor sync suite."
       },
       {
         "id": "owned-tree",

@@ -151,6 +151,13 @@ the repository.
 Keep historical upstream snapshots unchanged. Normal dotfiles setup resolves
 current upstream sources and records their observed revisions in `.tkstack/`;
 `sources.lock.json` describes the bundled reference inventory and selection.
+`python3 integrations/vendor_sync.py` replaces the selected `vendor/<name>`
+trees with the upstream files that lock entry already chooses. It rewrites
+that entry's revision, git blob, mode, and a version taken from the same
+manifest as the recorded version. `--check` compares revisions with upstream
+`HEAD` and writes nothing. `--dry-run` does not replace `vendor/` or the lock.
+A new `LICENSE` or `COPYING` identity is refused until
+`--accept-license-change NAME`.
 Keep name adaptations in `skills/skills.json`; generated views belong in
 `.tkstack/`. When a skill is
 added or removed, add or remove its phase and strengths in
