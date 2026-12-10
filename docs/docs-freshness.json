@@ -2439,7 +2439,7 @@
         },
         "skills/learn/skills/reusify/SKILL.md": {
           "mode": "100644",
-          "oid": "33febf13d6b0c936612df9e11c444e541a81f5ae"
+          "oid": "5394524813c4f11d6d6eb0060253d1c90a03cc07"
         },
         "skills/learn/skills/reusify/commands/help.md": {
           "mode": "100644",
@@ -2807,7 +2807,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "592be437a1d3cc03471df596bc0ea6fcbd9850c9"
+          "oid": "0ac498c5e837dd10a4cd1e74aba9b42b785f7551"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -3194,8 +3194,8 @@
           "oid": "eaab9bf1e2ff6224e4d97662272e7e2e5f4db780"
         }
       },
-      "no_doc_impact": false,
-      "reason": "User docs and Learn indexes now invoke codify, flowify, hookify, instructify, lintify, reusify, and skillify through /learn or $learn. Quoted upstream /skillify notes stay as recorded."
+      "no_doc_impact": true,
+      "reason": "Reusify again says three occurrences or a requested third use normally trigger extraction, and explicit init or an asset request can start earlier. The routing guide was regenerated from that description. Mapped skills docs were not edited."
     }
   },
   "object_format": "sha1",

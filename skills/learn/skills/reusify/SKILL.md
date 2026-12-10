@@ -1,6 +1,6 @@
 ---
 name: reusify
-description: Extract repeated code into a snippet, template, or generator. Use /learn reusify for a targeted pattern, repeated boilerplate, T4 templates, Roslyn generators, or shared components. /learn reusify init extracts assets after three occurrences.
+description: Extract a snippet, template, or generator. Use /learn reusify for a targeted pattern, boilerplate, or T4/Roslyn. Three verified occurrences or a requested third use normally trigger extraction; explicit init or asset requests can start earlier.
 license: MIT
 compatibility: "Harness independent. Python 3.11+ for optional read-only catalog/evidence helpers. Actual generation, compilation, editor expansion, and package checks require their native engines. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
@@ -47,8 +47,8 @@ and prerequisites the request needs. An omitted subcommand stays valid.
 | Attribution and native execution limits | [Sources](references/sources.md) |
 
 Search existing assets first. Three verified occurrences or a requested third
-use trigger the smallest fitting extraction; an explicit `init` or asset request
-can act earlier. Preserve legitimate variation, caller behavior, and user scope.
+use normally trigger the smallest fitting extraction; an explicit `init` or
+asset request can start earlier. Preserve legitimate variation, caller behavior, and user scope.
 Audit/preview stays read-only. Counts do not prove semantic equivalence.
 
 Use native engines and deterministic code for repeated production; reserve
