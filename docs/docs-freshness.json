@@ -529,8 +529,8 @@
           "oid": "ea6013d44ea5dccc8dae8af4acd51334f92b2a19"
         }
       },
-      "no_doc_impact": true,
-      "reason": "License files are hashed in 64KiB chunks. Classification keeps a 64KiB prefix and the digest covers the whole file. Catalog pages are unchanged."
+      "no_doc_impact": false,
+      "reason": "docs/standards.md records full license-file hashes, unrecognized:<sha256>, update_lock, and fail-closed rollback."
     },
     "documentation": {
       "docs": {
@@ -954,7 +954,7 @@
         },
         "docs/standards.md": {
           "mode": "100644",
-          "oid": "8b5c5e065121bca37800245696429fd660c85b31"
+          "oid": "67b10f5c0ba97a583a862e0725d4fc5f6ee32a0d"
         },
         "docs/state-layout.md": {
           "mode": "100644",
@@ -3180,7 +3180,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Recorded the re-synced pstack and impeccable revisions, and kept ESLint at 9.39.5 because 10.x rejects the template RuleTester type property."
+      "reason": "docs/standards.md records full license-file hashes, unrecognized:<sha256>, update_lock, and fail-closed rollback."
     }
   },
   "object_format": "sha1",
