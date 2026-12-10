@@ -8,8 +8,10 @@ sys.path.insert(0,str(ROOT / "src"))
 from skill_roots import load  # noqa: E402
 sync=load("vendor_sync_test",ROOT / "integrations/vendor_sync.py")
 URL="https://github.com/example/repo"
+LK="sources.lock.json"
+RM="README.md"
 MIT="Permission is hereby granted, free of charge.\n"
-APACHE="Apache License\nVersion 2.0, January 2004\n"
+APACHE="Apache License\nVersion 2.0\n"
 SRC=("--source","example")
 ACCEPT=(*SRC,"--accept-license-change","example")
 BUSY="Another dotfiles update"
@@ -31,6 +33,9 @@ def tracked(root):
     elif path.is_file():
       found[rel]=("file",path.read_bytes(),path.stat().st_mode&0o777)
   return found
+def gens(root):
+  d=root/".tkstack/cache/upstreams"
+  return sum(n.startswith("generation-") for n in (os.listdir(d) if d.is_dir() else ()))
 class VendorSyncTests(unittest.TestCase):
   def setUp(self):
     self.tmp=tempfile.TemporaryDirectory()
@@ -60,22 +65,22 @@ class VendorSyncTests(unittest.TestCase):
     vendor=self.c / "vendor/example"
     shutil.copytree(self.u,vendor,symlinks=True,ignore=shutil.ignore_patterns(".git"))
     entry={"repository":URL,"revision":revision,"path":".","version":"1.0.0","license":name,
-    "evaluation":"fixture","files":sync.file_records(vendor)}
-    (self.c / "sources.lock.json").write_text(json.dumps({"version":1,"sources":{"example":entry}},indent=2) + "\n")
+    "evaluation":"f","files":sync.file_records(vendor)}
+    (self.c / LK).write_text(json.dumps({"version":1,"sources":{"example":entry}},indent=2) + "\n")
   def go(self,*args):
     stdout,stderr=io.StringIO(),io.StringIO()
     with patch.object(sync,"tool_root",lambda:self.c),redirect_stdout(stdout),redirect_stderr(stderr):
       code=sync.main(list(args))
     return code,stdout.getvalue(),stderr.getvalue()
   def entry(self):
-    return json.loads((self.c / "sources.lock.json").read_text())["sources"]["example"]
+    return json.loads((self.c / LK).read_text())["sources"]["example"]
   def pin(self,extra=False,text=MIT,name="MIT"):
-    self.put("README.md","first\n")
+    self.put(RM,"first\n")
     self.put("package.json",'{"version":"1.0.0"}\n')
     self.put("LICENSE",text)
     if extra:
-      self.put("extra.txt","remove me\n")
-      self.put("bin/run","#!/bin/sh\necho ok\n",0o755)
+      self.put("extra.txt","z\n")
+      self.put("bin/run","x\n",0o755)
       (self.u / "docs").mkdir()
       (self.u / "docs/link").symlink_to("../README.md")
     revision=self.commit("first")
@@ -84,7 +89,7 @@ class VendorSyncTests(unittest.TestCase):
   def v(self,rel):
     return self.c / "vendor/example" / rel
   def same(self,before):
-    self.assertEqual(tracked(self.c),before)
+    self.assertEq((tracked(self.c),gens(self.c)),(before,0))
   def manifest(self,name,rel,text):
     path=self.work / name / rel
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -94,7 +99,7 @@ class VendorSyncTests(unittest.TestCase):
     self.assertEqual(left,right,msg)
   def test_sync_updates_files(self):
     self.pin(True)
-    self.put("README.md","second\n")
+    self.put(RM,"second\n")
     (self.u / "extra.txt").unlink()
     self.put("package.json",'{"version":"1.1.0"}\n')
     self.put("skip.txt","no\n")
@@ -102,20 +107,20 @@ class VendorSyncTests(unittest.TestCase):
     code,_o,err=self.go(*SRC)
     e=self.entry()
     f=e["files"]
-    self.assertEq((code,"WARNING" in err,e["revision"],e["version"],e["license"],e["evaluation"],list(e)[-2:]),
-    (0,False,rev,"1.1.0","MIT","fixture",["evaluation","files"]),err)
+    self.assertEq((code,"WARNING" in err,e["revision"],e["version"],e["license"],e["evaluation"],list(e)[-2:],gens(self.c)),
+    (0,False,rev,"1.1.0","MIT","f",["evaluation","files"],0),err)
     self.assertFalse(any(n in f or self.v(n).exists() for n in ("extra.txt","skip.txt")))
-    self.assertEq(self.v("README.md").read_text(),"second\n")
-    self.assertEq(f["README.md"],{"git_blob":blob(b"second\n"),"mode":"100644"})
+    self.assertEq(self.v(RM).read_text(),"second\n")
+    self.assertEq(f[RM],{"git_blob":blob(b"second\n"),"mode":"100644"})
     self.assertEq((f["bin/run"]["mode"],self.v("bin/run").stat().st_mode&0o111),("100755",0o111))
     self.assertEq((f["docs/link"]["mode"],f["docs/link"]["git_blob"],os.readlink(self.v("docs/link"))),
     ("120000",blob(b"../README.md"),"../README.md"))
   def test_check_dry_run(self):
     first=self.pin()
-    self.put("README.md","two\n")
+    self.put(RM,"two\n")
     second=self.commit("second")
     before=tracked(self.c)
-    path=self.c / "sources.lock.json"
+    path=self.c / LK
     code,out,err=self.go("--check")
     self.assertEq((code,f"DRIFT example lock={first} upstream={second}" in out,(self.c / ".tkstack").exists()),(1,True,False),err)
     self.same(before)
@@ -125,15 +130,15 @@ class VendorSyncTests(unittest.TestCase):
     self.assertEq((code,out.strip(),(self.c / ".tkstack").exists()),(0,"ok",False))
     path.write_text(saved)
     code,out,err=self.go("--dry-run",*SRC)
-    self.assertEq((code,f"dry-run example {first} {second}" in out,(self.c / ".tkstack/locks").exists()),(0,True,False),err)
+    self.assertEq((code,f"dry-run example {first} {second}" in out,(self.c / ".tkstack/locks").exists(),gens(self.c)),(0,True,False,0),err)
     self.same(before)
   def test_faults(self):
     self.pin(True)
-    self.put("README.md","changed\n")
+    self.put(RM,"changed\n")
     (self.u / "extra.txt").unlink()
     self.commit("second")
     before=tracked(self.c)
-    original=(self.c / "sources.lock.json").read_bytes()
+    original=(self.c / LK).read_bytes()
     def run(fault=None,verify=False):
       sync.FAULT=fault
       ctx=patch.object(sync.install_module(),"verify_vendor",side_effect=ValueError("boom")) if verify else NOTHING
@@ -149,15 +154,15 @@ class VendorSyncTests(unittest.TestCase):
     quiet("rename-vendor","rename-vendor")
     quiet("rename-staged","rename-staged")
     code,err=run("lock-restore",True)
-    raw=(self.c / "sources.lock.json").read_bytes()
+    raw=(self.c / LK).read_bytes()
     backup=next(self.c.glob("vendor-sync-backup-*")) / "previous/example"
-    kept=(backup / "README.md").read_text() + (backup / "extra.txt").read_text()
-    got=json.loads(raw)["sources"]["example"]["files"]["README.md"]["git_blob"]
-    self.assertEq((code,"backups remain" in err,raw.endswith(b"\n"),raw != original,kept),(1,True,True,True,"first\nremove me\n"))
-    self.assertEq((got,self.v("README.md").read_text(),self.v("extra.txt").exists()),(blob(b"changed\n"),"changed\n",False))
+    kept=(backup / RM).read_text() + (backup / "extra.txt").read_text()
+    got=json.loads(raw)["sources"]["example"]["files"][RM]["git_blob"]
+    self.assertEq((code,"backups remain" in err,raw.endswith(b"\n"),raw != original,kept),(1,True,True,True,"first\nz\n"))
+    self.assertEq((got,self.v(RM).read_text(),self.v("extra.txt").exists()),(blob(b"changed\n"),"changed\n",False))
   def test_one_writer(self):
     self.pin()
-    self.put("README.md","two\n")
+    self.put(RM,"two\n")
     second=self.commit("second")
     before=tracked(self.c)
     held,release=threading.Event(),threading.Event()
@@ -180,16 +185,16 @@ class VendorSyncTests(unittest.TestCase):
     latest=sync.latest_module()
     generation=latest.prepare_sources(self.c)
     root=generation / "sources/example"
-    readme,link=root / "README.md",root / "docs/link"
-    readme.write_text("CORRUPT\n")
+    readme,link=root / RM,root / "docs/link"
+    readme.write_text("BAD\n")
     link.unlink()
-    link.write_text("not-a-link\n")
+    link.write_text("x\n")
     current=self.c / ".tkstack/cache/upstreams/current"
     current.symlink_to(os.path.relpath(generation,current.parent))
     reused=latest.prepare_sources(self.c)
     code,_o,err=self.go(*SRC)
-    self.assertEq((reused.resolve(),readme.read_text(),link.is_symlink()),(generation.resolve(),"CORRUPT\n",False))
-    self.assertEq((code,self.v("README.md").read_text(),os.readlink(self.v("docs/link"))),(0,"first\n","../README.md"),err)
+    self.assertEq((reused.resolve(),readme.read_text(),link.is_symlink(),gens(self.c)),(generation.resolve(),"BAD\n",False,1))
+    self.assertEq((code,self.v(RM).read_text(),os.readlink(self.v("docs/link"))),(0,"first\n","../README.md"),err)
   def test_license_bytes(self):
     self.pin(text="A\n",name="custom")
     def edit(text=None,take=False):
@@ -209,12 +214,12 @@ class VendorSyncTests(unittest.TestCase):
     self.assertIn("MIT",edit(MIT))
     self.assertEq(edit(take=True),"MIT")
     self.assertIn("unrecognized:",edit("Z\n"))
-    self.assertEqual(self.entry()["license"],"MIT")
+    self.assertEq(self.entry()["license"],"MIT")
     self.assertTrue(edit(take=True).startswith("unrecognized:"))
     body=(MIT + "a" *70000).encode()
     self.assertEq(edit(body,True),"MIT")
     old=self.v("LICENSE").read_bytes()
-    nxt=body[: - 1] + b"b"
+    nxt=body[:-1]+b"b"
     edit(nxt)
     self.assertEq(self.v("LICENSE").read_bytes(),old)
     self.assertEq(old[:65536],nxt[:65536])

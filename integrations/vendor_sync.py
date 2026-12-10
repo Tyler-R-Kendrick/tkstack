@@ -7,7 +7,8 @@ recorded revision with upstream HEAD using git ls-remote and writes nothing.
 lock. A changed LICENSE or COPYING file, including an unrecognized or
 past-64KiB edit, is refused unless --accept-license-change NAME is given.
 Accepted unrecognized files record a content hash instead of a stale SPDX id.
-Sync builds a fresh checkout and does not reuse the installer source cache.
+Sync builds a fresh checkout, does not reuse the installer source cache, and
+removes that checkout on every exit. It never removes the published generation.
 """
 from concurrent.futures import ThreadPoolExecutor
 import argparse
@@ -402,6 +403,20 @@ def publish(root, lock, replacements):
             shutil.rmtree(work, ignore_errors=True)
 
 
+def drop_fresh_generation(root, generation):
+    """Delete a sync-only checkout. Keep the installer's published current generation."""
+    cache = root / '.tkstack/cache/upstreams'
+    current = cache / 'current'
+    try:
+        if current.is_symlink() and current.resolve() == generation.resolve():
+            return
+        if generation.resolve().parent != cache.resolve() or not generation.name.startswith('generation-'):
+            return
+    except OSError:
+        return
+    shutil.rmtree(generation, ignore_errors=True)
+
+
 def load_lock(root):
     lock = json.loads((root / 'sources.lock.json').read_text())
     if lock.get('version') != 1 or not isinstance(lock.get('sources'), dict):
@@ -430,12 +445,13 @@ def sync_sources(root, args):
         raise ValueError('Unknown source for --accept-license-change: ' + ', '.join(unknown))
     names = selected_names(lock, requested)
     generation = latest_module().prepare_sources(root, trust_cache=False)
-    receipts = json.loads((generation / 'sources.json').read_text())
-    updated = copy.deepcopy(lock)
-    warnings = []
-    blocked = []
-    stage_root = Path(tempfile.mkdtemp(prefix='vendor-sync-', dir=root))
+    stage_root = None
     try:
+        receipts = json.loads((generation / 'sources.json').read_text())
+        updated = copy.deepcopy(lock)
+        warnings = []
+        blocked = []
+        stage_root = Path(tempfile.mkdtemp(prefix='vendor-sync-', dir=root))
         staged = []
         for name in names:
             entry = updated['sources'][name]
@@ -480,7 +496,9 @@ def sync_sources(root, args):
             print(f"updated {name} {lock['sources'][name].get('revision')} {updated['sources'][name]['revision']}")
         return 0
     finally:
-        shutil.rmtree(stage_root, ignore_errors=True)
+        if stage_root is not None:
+            shutil.rmtree(stage_root, ignore_errors=True)
+        drop_fresh_generation(root, generation)
 
 
 def main(argv=None):

@@ -510,7 +510,7 @@
         },
         "integrations/vendor_sync.py": {
           "mode": "100644",
-          "oid": "517daa3e2ddd6c78f7179c50d4fbcc74e630d0b6"
+          "oid": "3d7426765edda0e4351c90ddb19933565c824492"
         },
         "mcp.json": {
           "mode": "100644",
@@ -530,7 +530,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Re-synced pstack, impeccable, and open-design to current upstream revisions. Impeccable README text changed; catalog pages do not cite those revisions."
+      "reason": "Sync removes its fresh upstream generation on every exit, including dry-run and failure, and never deletes the published current generation."
     },
     "documentation": {
       "docs": {
@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "742fd0e1e12d0d34b3fda1fbe9cf9b6a2c0d00f8"
+          "oid": "64d901db95126e6582f616c67364b04ab02a11ea"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -775,11 +775,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "1fea37cb70c5487784a4a2f893fac070eafc85aa"
+          "oid": "7a7a85f49c0ab3b73331aa77c269a8770fd837c0"
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored the constraint-policy budget to 44000 by shortening review prose. The documentation procedure is unchanged."
+      "reason": "Vendor sync tests count upstream generations after sync and dry-run. The documentation pages are unchanged."
     },
     "execution": {
       "docs": {
