@@ -26,7 +26,7 @@
         },
         "skills/learn/skills/codify/SKILL.md": {
           "mode": "100644",
-          "oid": "a12b0fe7c85dc98f287e3e5ff911f69c64968b5e"
+          "oid": "26ef0965cc287f749ce82c9f7f6433082474e1d7"
         },
         "skills/learn/skills/codify/commands/help.md": {
           "mode": "100644",
@@ -190,7 +190,7 @@
         },
         "skills/learn/skills/codify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "769d7923c168c9ad23115123ebe972221afce40f"
+          "oid": "c58e3aae6c2ed28f07dd8b07b1008e28de8c5b26"
         },
         "skills/learn/skills/codify/scripts/workflow_authoring.py": {
           "mode": "100644",
@@ -226,7 +226,7 @@
         },
         "skills/learn/skills/skillify/SKILL.md": {
           "mode": "100644",
-          "oid": "70c351bdcacbe12bd55c3dd5ec1d3dbd1ed46643"
+          "oid": "bca9f9363f8faf170c301f0b83ce876df0179bd4"
         },
         "skills/learn/skills/skillify/commands/help.md": {
           "mode": "100644",
@@ -426,7 +426,7 @@
         },
         "skills/learn/skills/skillify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "3f89dd285b554cfd15bf127096d8c2b13831c700"
+          "oid": "2fb6a542f2ccf6bc3346cdf292ba96b974a64445"
         },
         "skills/learn/skills/skillify/templates/SKILL.md.tmpl": {
           "mode": "100644",
@@ -445,8 +445,8 @@
           "oid": "a9b0ac87ba1c50c57e335b6de7791eb177a0b353"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Reviewed the shared README profile table and the normalization instruction boundary. Codify and Skillify inputs are unchanged."
+      "no_doc_impact": true,
+      "reason": "Tightened Learn and its subskill indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped authoring, catalog, and skills pages already name the packages and do not quote the shortened descriptions."
     },
     "catalog": {
       "docs": {
@@ -482,7 +482,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "fb91fbeb07d16c847cf3b933950c281d804c3eaa"
+          "oid": "9fd83abc94f9e0a2b8d11f16ea4db13573134370"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened the sdlc skill index and refreshed the workflow lock source hash for that SKILL.md. Mapped pages already describe the lifecycle and do not quote the shortened description."
+      "reason": "Tightened Learn and its subskill indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped authoring, catalog, and skills pages already name the packages and do not quote the shortened descriptions."
     },
     "documentation": {
       "docs": {
@@ -1663,7 +1663,7 @@
         },
         "skills/learn/SKILL.md": {
           "mode": "100644",
-          "oid": "9c85648edfccf551e369a2f9a1be7eff5cef394b"
+          "oid": "94fb63a928dc7680ac984f30b1cee1136652790d"
         },
         "skills/learn/commands/codify.md": {
           "mode": "100644",
@@ -1823,7 +1823,7 @@
         },
         "skills/learn/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "0f9a546a34081359d2892e6104518bbe674d4755"
+          "oid": "80787c2fabaecd93f8f99242d14e72c9d28b9e25"
         },
         "skills/learn/skills/evalify/LICENSE": {
           "mode": "100644",
@@ -1923,7 +1923,7 @@
         },
         "skills/learn/skills/flowify/SKILL.md": {
           "mode": "100644",
-          "oid": "5aaa85c7d3e269719f13ee08f6bae61cb5f511e2"
+          "oid": "c10bf62f27c3c86df42897e4aea7ef97e5f88683"
         },
         "skills/learn/skills/flowify/commands/help.md": {
           "mode": "100644",
@@ -2023,7 +2023,7 @@
         },
         "skills/learn/skills/flowify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "5070e0b989315efabcbb6d77cfdf384d4cb53137"
+          "oid": "d2ec6bb1a73eaaff990366a9db8783618fd237a0"
         },
         "skills/learn/skills/flowify/templates/maf/README.md.tmpl": {
           "mode": "100644",
@@ -2071,7 +2071,7 @@
         },
         "skills/learn/skills/hookify/SKILL.md": {
           "mode": "100644",
-          "oid": "76ca9017f5c9198acd384bb564a231da60063980"
+          "oid": "8c0d96762aecdec7a0b76de91d26c0f6d3588bcd"
         },
         "skills/learn/skills/hookify/commands/help.md": {
           "mode": "100644",
@@ -2175,7 +2175,7 @@
         },
         "skills/learn/skills/hookify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "b1adc881727e640c230070245926e7971882e9a3"
+          "oid": "74b15d796d32395291277805b959177f6a84d31d"
         },
         "skills/learn/skills/instructify/LICENSE": {
           "mode": "100644",
@@ -2183,7 +2183,7 @@
         },
         "skills/learn/skills/instructify/SKILL.md": {
           "mode": "100644",
-          "oid": "3318a0b67b366ff1a74dc80a93a680513db24beb"
+          "oid": "4df7a3caeb49310cf5bb49eb1107a1a6c48144bd"
         },
         "skills/learn/skills/instructify/commands/help.md": {
           "mode": "100644",
@@ -2279,7 +2279,7 @@
         },
         "skills/learn/skills/instructify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "baf314fed90d4cc15d07b26e7bb8ce802240574f"
+          "oid": "a9e9991dce7fca4ff6067369f5a6911ebed83a44"
         },
         "skills/learn/skills/lintify/LICENSE": {
           "mode": "100644",
@@ -2287,7 +2287,7 @@
         },
         "skills/learn/skills/lintify/SKILL.md": {
           "mode": "100644",
-          "oid": "723d7fdcb07d30917c5b4e4e6836eaf72e37f521"
+          "oid": "25124f8d46d289dcc3ebe51f7341f76e016b934d"
         },
         "skills/learn/skills/lintify/commands/help.md": {
           "mode": "100644",
@@ -2371,7 +2371,7 @@
         },
         "skills/learn/skills/lintify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "6dd2274f74d0676916f5c6e7d4b2f53cf3bb4707"
+          "oid": "3577e97554af4556eaeb61fae5c2638513eb5b87"
         },
         "skills/learn/skills/lintify/templates/eslint/README.md": {
           "mode": "100644",
@@ -2435,7 +2435,7 @@
         },
         "skills/learn/skills/reusify/SKILL.md": {
           "mode": "100644",
-          "oid": "c6845867e135d0e9a35b4f5ca53a7cb3d4a7185d"
+          "oid": "2e39e2009c9b20eaf99dbd8b4b922dc111b5d1e6"
         },
         "skills/learn/skills/reusify/commands/help.md": {
           "mode": "100644",
@@ -2571,7 +2571,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "c465ee8ebac96aae1904422a3a05c3685d627a72"
+          "oid": "480b29c2fe35b8658aeb511c63d4914c6070927a"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -2579,7 +2579,7 @@
         },
         "skills/learn/skills/testify/SKILL.md": {
           "mode": "100644",
-          "oid": "ff5652d94ea0c4244dfe2b806fced92b780a6d0b"
+          "oid": "6402e6ba0022581487a484dfd646b077b7fab299"
         },
         "skills/learn/skills/testify/commands/help.md": {
           "mode": "100644",
@@ -2659,7 +2659,7 @@
         },
         "skills/learn/skills/testify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "e5d7200d0d33f91db4b244c112508517bf49ff57"
+          "oid": "ddfd0b2dfd8841e2fa3d0908c8996d58eeddf7a2"
         },
         "skills/learn/templates/improvement.json": {
           "mode": "100644",
@@ -2803,7 +2803,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "282c4a0524b4cab7e77e044528d5669884368953"
+          "oid": "58c7ff2be2d026d33b5a669418df0f6618c15ee4"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened the sdlc skill index and refreshed the workflow lock source hash for that SKILL.md. Mapped pages already describe the lifecycle and do not quote the shortened description."
+      "reason": "Tightened Learn and its subskill indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped authoring, catalog, and skills pages already name the packages and do not quote the shortened descriptions."
     }
   },
   "object_format": "sha1",

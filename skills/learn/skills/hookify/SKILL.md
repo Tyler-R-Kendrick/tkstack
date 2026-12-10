@@ -1,6 +1,6 @@
 ---
 name: hookify
-description: Turn an explicit rule or confirmed recurring correction into a deterministic tool-event hook or workflow gate. Use for /hookify, create a command hook, or prevent this tool behavior. Route native CLI lint-rule authoring to lintify when available. Define precise predicates, replay cases, preserve configuration, and distinguish evaluation from native activation.
+description: Turn an explicit rule or confirmed correction into a tool-event hook or workflow gate. Use for /hookify or blocking a tool behavior. Route source lint rules to lintify and keep evaluation separate from activation.
 license: MIT
 compatibility: "Python 3.11+ for the offline rule engine and replay. Bundled native adapter supports Claude Code PreToolUse and Stop command hooks; other harnesses require verified adapters. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
@@ -27,11 +27,7 @@ Tool: `.tkstack/tkstack skills hookify -- <command>`. Omit the command for deter
 `model` reads the explicit contract; `verify` checks retained facts/evidence. Native commands execute existing code. Residual semantic decisions use the focused procedures below; a recorded review is not an independently authenticated judgment.
 <!-- tkstack:execution:end -->
 
-Semantic work stays with the invoking agent in its current conversation, model
-and harness. Do not select another model or provider or launch another agent
-harness. Deterministic local tools may support the current agent's work.
-
-
+Keep semantic work in this conversation, model, and harness. Do not select another model or provider or launch another agent harness. Use deterministic local tools for the current agent's work.
 
 Turn an explicit mechanically observable rule into enforcement at the right
 boundary. Prefer deterministic code and existing type/lint/contract/CI checks.
@@ -60,7 +56,4 @@ to perform the same prohibited action. See [sources](references/sources.md) and
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
 
-When creating or running workflows, use finite default deadlines for supported
-operations and an outer bound; retain elapsed time and timeout outcomes. Test
-timeout recovery where meaningful. A deadline is not a performance SLO, and an
-unsupported host timeout or uncertain remote effect must remain explicit.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time, timeout outcomes, and recovery when that recovery is a distinct behavior. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.

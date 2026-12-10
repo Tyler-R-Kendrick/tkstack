@@ -1,6 +1,6 @@
 ---
 name: instructify
-description: Create, adapt, audit, and update scoped agent instructions from explicit preferences or verified workflows. Use for /instructify, turn this into agent instructions, maintain AGENTS.md or CLAUDE.md, and generate native instruction rules. Preserve existing content, choose the right durable layer, and preview deterministic managed updates.
+description: Create or update scoped agent instructions from an explicit preference or verified workflow. Use for /instructify, AGENTS.md or CLAUDE.md, or native instruction rules. Preview managed updates and preserve existing content.
 license: MIT
 compatibility: "Python 3.11+ for the optional offline planner and writer. Portable instruction data; project-file adapters for AGENTS.md, CLAUDE.md, Cursor, and Copilot. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
@@ -27,11 +27,7 @@ Tool: `.tkstack/tkstack skills instructify -- <command>`. Omit the command for d
 `model` reads the explicit contract; `verify` checks retained facts/evidence. Native commands execute existing code. Residual semantic decisions use the focused procedures below; a recorded review is not an independently authenticated judgment.
 <!-- tkstack:execution:end -->
 
-Semantic work stays with the invoking agent in its current conversation, model
-and harness. Do not select another model or provider or launch another agent
-harness. Deterministic local tools may support the current agent's work.
-
-
+Keep semantic work in this conversation, model, and harness. Do not select another model or provider or launch another agent harness. Use deterministic local tools for the current agent's work.
 
 Create or update stable scoped context with one canonical owner. Procedures,
 tool enforcement, and correction history belong in their respective layers.
@@ -59,7 +55,4 @@ See [source adaptations](references/distilled-sources.md).
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
 
-When creating or running workflows, use finite default deadlines for supported
-operations and an outer bound; retain elapsed time and timeout outcomes. Test
-timeout recovery where meaningful. A deadline is not a performance SLO, and an
-unsupported host timeout or uncertain remote effect must remain explicit.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time, timeout outcomes, and recovery when that recovery is a distinct behavior. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.

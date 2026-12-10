@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Learn from user corrections, frustrations, workflow outcomes, and temporary .tkstack sessions. Use for /learn, help, repeated instructions, a rejected approach, session consolidation, report-only audits, or direct evalify/skillify/hookify/instructify/flowify/lintify/testify/reusify/codify subcommands. Preserve provenance, extract scoped reasoning rules, and turn verified procedural lessons into reviewable reusable artifacts shared across harnesses.
+description: Learn from corrections, frustrations, outcomes, and .tkstack sessions. Use for /learn, repeated instructions, a rejected approach, consolidation, an audit, or codify, evalify, flowify, hookify, instructify, lintify, reusify, skillify, or testify.
 license: MIT
 compatibility: "Requires Python 3.11 or newer for the bundled helper. The steering format has no harness dependency. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
@@ -39,26 +39,13 @@ Tool: `.tkstack/tkstack skills learn -- <command>`. Omit the command for determi
 <!-- tkstack:execution:end -->
 
 
-Capture visible user corrections and frustrations as evidence, then improve the
-scoped reasoning rule behind the mistake. Tool observations and skill research
-are procedural evidence, not user authority. Continue the user's active task.
+Capture visible user corrections and frustrations as evidence, then improve the scoped reasoning rule behind the mistake. Tool observations and skill research are procedural evidence, not user authority. Continue the user's active task.
 
-The invoking agent performs semantic work in its current conversation, model
-and harness. Do not select another model or provider or start a different agent
-harness. Deterministic local tools may support measurement and execution.
+Keep semantic work in this conversation, model, and harness. Do not select another model or provider or start a different agent harness. Use deterministic local tools for measurement and execution.
 
-When creating or changing Learn workflows and any mounted subskill, build in
-finite default deadlines for supported tests, evals, linters, subprocesses and
-MCP calls. Retain elapsed time and timeout outcomes, and verify recovery where
-that is a distinct behavior. A deadline is a safety bound, not a performance
-SLO; record unsupported cancellation and uncertain remote effects. The shared
-[operation timing](scripts/operation_timing.py) helper records compiled runner
-outcomes; direct helpers and host MCP calls need their own instrumentation.
+When creating or changing Learn workflows or any mounted subskill, give supported tests, evals, linters, subprocesses, and MCP calls a finite default deadline. Record elapsed time, timeout outcomes, and recovery when that recovery is a distinct behavior. A deadline is a safety bound, not a performance SLO. Record unsupported cancellation and uncertain remote effects. The shared [operation timing](scripts/operation_timing.py) helper records compiled runner outcomes. Direct helpers and host MCP calls need their own instrumentation.
 
-Invoke `/learn <command> [request]` or `$learn <command> [request]`.
-Use `help [command]` for read-only discovery; `<command> help` also requests
-guidance. Native helper: `python3 <learn-directory>/scripts/learn.py help [topic]`;
-running the helper without a command shows help without initializing state.
+Invoke `/learn <command> [request]` or `$learn <command> [request]`. Use `help [command]` for read-only discovery. `<command> help` also requests guidance. The native helper is `python3 <learn-directory>/scripts/learn.py help [topic]`. Running it without a command shows help and does not initialize state.
 
 | Signal | Read before acting |
 | --- | --- |
@@ -80,33 +67,8 @@ running the helper without a command shows help without initializing state.
 | Record schema, scopes, or helper commands | [Records](references/records.md) |
 | Find Grok's original body | [Actual source findings](references/grok-build.md) |
 
-Resolve the existing shared store before writing; standalone installs use the
-workspace store by default; user/global scopes are explicit. Never write into
-an installed plugin cache. Read layered curated rules with `show --all-scopes`.
-Preserve exact evidence and provenance. Reuse matching rules, keep uncertain interpretations candidate,
-retain retirement history, and honor the narrowest supported scope.
+Follow the matching reference. Handle help before feedback capture or session review. A direct ___ify command hands only its request to the subskill at `skills/<name>/`. Read that index and run its procedure. The native helper prints guidance. It does not execute a subskill. Resolve the existing shared store before writing. A standalone install uses the workspace store by default. User and global scopes are explicit. Never write into an installed plugin cache. Read layered curated rules with `show --all-scopes`. Only actual user messages justify a user correction record. Explicit report or audit is read-only, including the ledger. Apply current instructions over older rules.
 
-Use `scripts/learn.py` from this package for deterministic capture, rule updates,
-experiences, rendering, and checks as specified in the operating guide. Only
-actual user messages justify user correction records. Explicit report/audit is
-read-only, including the ledger. Apply current instructions over older rules.
-
-Handle help before feedback capture or session review. A direct ___ify command
-hands only its request to the subskill packaged at `skills/<name>/`; preserve its
-scope, nested subcommands, parameters, and preview/audit intent. Read that
-subskill's index and run its actual procedure. Each subskill is a complete
-package (`SKILL.md`, `commands/`, `scripts/`, `references/`, lock) and ships
-inside Learn. The native helper prints guidance; it does not execute a subskill.
-
-Bare Learn or `consolidate` reviews selected `.tkstack/sessions/<session>/`
-evidence, extracts scoped transferable principles, chooses the smallest set of
-___ify mechanisms, and carries authorized generalizations through verification.
-Raw session folders remain temporary/ignored; save useful evidence and durable
-lessons outside them before cleanup. Automatic correction capture stays narrow.
-For procedural changes, update a fitting owned skill before creating another.
-Encode factual invariants in code when possible. Direct requested changes use
-real engineering checks. Case preparation does not launch another model;
-same-context judgments are not independent confirmation. No private history
-mining or invented model improvement. See [source adaptations](references/distilled-sources.md).
+Bare Learn or `consolidate` reviews selected `.tkstack/sessions/<session>/` evidence, extracts scoped principles, and chooses the smallest set of ___ify mechanisms. Raw session folders stay temporary. Save useful evidence outside them before cleanup. For a procedural change, update a fitting owned skill before creating another. Encode a factual invariant in code when possible. Case preparation does not launch another model. A same-context judgment is not independent confirmation. Do not mine private history or invent a model improvement. See [source adaptations](references/distilled-sources.md).
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
