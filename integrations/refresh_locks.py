@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Advance direct requirement pins and recompile hash locks from their uv headers."""
+"""Advance direct pins and recompile hash locks with --upgrade so transitive pins move."""
 import json
 import re
 import shlex
@@ -88,9 +88,12 @@ def upgrade_argv(argv, token, temp_in, temp_out):
 
 
 def ensure_hashes(argv):
-    if "--generate-hashes" in argv:
-        return list(argv)
-    return [*argv[:3], "--generate-hashes", *argv[3:]]
+    rebuilt = list(argv)
+    if "--generate-hashes" not in rebuilt:
+        rebuilt[3:3] = ["--generate-hashes"]
+    if "--upgrade" not in rebuilt:
+        rebuilt[3:3] = ["--upgrade"]
+    return rebuilt
 
 
 def versions(text):
@@ -156,7 +159,7 @@ def snapshots(root):
 
 
 def refresh(root, run=None, locks=LOCKS):
-    """Return note lines. Direct == pins move to the upgraded resolution, then the header is replayed."""
+    """Return note lines. Direct == pins move to the upgraded resolution, then the header is replayed with --upgrade."""
     root = Path(root).resolve()
     run = run or default_run
     entries = []

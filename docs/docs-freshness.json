@@ -510,7 +510,7 @@
         },
         "integrations/refresh_locks.py": {
           "mode": "100644",
-          "oid": "5de5fa2bea9ebef6a8dc7e3bbbe3c97dc0479906"
+          "oid": "2fbf4518a28aeff4a12b444ed6ced5a038c27f4c"
         },
         "integrations/tokeneconomizer.py": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Added refresh_locks.py. Pages unchanged."
+      "reason": "Final lock compile passes --upgrade. Pages unchanged."
     },
     "documentation": {
       "docs": {
@@ -558,7 +558,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "ca93948da4ae38d3911ad850d1b631aef7f2a98c"
+          "oid": "ada83e0f8df7d2835e81bae3fe896f7a8f859b02"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -783,11 +783,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "c2d417d1c2f26ccd768e5b887c53002c481b0efa"
+          "oid": "c0385273385d937c27fc28013e68b5aed2887476"
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored one-job review. Pages unchanged."
+      "reason": "Final lock compile passes --upgrade. Pages unchanged."
     },
     "execution": {
       "docs": {
