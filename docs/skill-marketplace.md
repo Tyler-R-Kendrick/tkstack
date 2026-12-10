@@ -35,12 +35,13 @@ npx skills add Tyler-R-Kendrick/tkstack --skill investigate
 ```
 
 The `investigate` package's tree path is `skills/investigate`. This command
-names that manifest package and path. `--list` on skills 1.10.1 resolves the
-source to `https://github.com/Tyler-R-Kendrick/tkstack.git`
-(`skills/investigate`) and finds one skill named `investigate`:
+names that manifest package and path. `skills` 1.10.1 `--list` (`-l`) lists
+skills in the repository and does not install them. It resolves the source to
+`https://github.com/Tyler-R-Kendrick/tkstack.git` (`skills/investigate`) and
+finds one skill named `investigate`:
 
 ```sh
-npx skills add Tyler-R-Kendrick/tkstack/skills/investigate
+npx skills add Tyler-R-Kendrick/tkstack/skills/investigate --list
 ```
 
 Other real packages are `document`
