@@ -456,7 +456,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "07405fdedac090d831c745f4b01bd6c1852f5679"
+          "oid": "ae3a3d0491ea4ff9cfef371b050bfd8fdce9cb72"
         },
         "docs/harnesses.md": {
           "mode": "100644",
@@ -476,7 +476,7 @@
         },
         "docs/t3code.md": {
           "mode": "100644",
-          "oid": "840a2be2025a9d1a8c8951198aa15daed8a2c080"
+          "oid": "3b233ec9684249dbf491d07ddb8829a874f23589"
         }
       },
       "inputs": {
@@ -534,7 +534,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "TokenEconomizer registration, trust, and ownership."
+      "reason": "TokenEconomizer registration table and trust model."
     },
     "documentation": {
       "docs": {
@@ -821,7 +821,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "07405fdedac090d831c745f4b01bd6c1852f5679"
+          "oid": "ae3a3d0491ea4ff9cfef371b050bfd8fdce9cb72"
         },
         "docs/bootstrap.md": {
           "mode": "100644",
@@ -887,7 +887,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "TokenEconomizer registration, trust, and ownership."
+      "reason": "TokenEconomizer registration table and trust model."
     },
     "skills": {
       "docs": {
@@ -897,7 +897,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "07405fdedac090d831c745f4b01bd6c1852f5679"
+          "oid": "ae3a3d0491ea4ff9cfef371b050bfd8fdce9cb72"
         },
         "docs/authoring.md": {
           "mode": "100644",
@@ -3183,7 +3183,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "TokenEconomizer registration, trust, and ownership."
+      "reason": "TokenEconomizer registration table and trust model."
     }
   },
   "object_format": "sha1",

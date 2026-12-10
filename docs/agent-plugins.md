@@ -42,10 +42,6 @@ The portable document declares Playwright, Firecrawl, Vercel, and Graphify. Node
 
 Serena needs the project's absolute path. The portable protocol starts stdio processes in the plugin root. Use `./install.sh --target /path/to/project --serena-command`. See [runtime provisioning and probes](integrations.md).
 
-## Host hook plugins
-
-TokenEconomizer is a host hook plugin, not an MCP server, so `plugin.json`, `skills/skills.json`, `mcp.json`, and `EXPECTED_SERVERS` omit it.
-
 ## Client files that stay where the host reads them
 
 The spec puts client-specific data under a reverse-domain `extensions` key and a top-level directory of that name (§8). A namespace is at least two dot-separated lowercase labels, such as `com.example.client`. Conformance rejects any other key. The schema only requires each value to be an object. No targeted client publishes a namespace it loads today, so `plugin.json` has no `extensions` object.
