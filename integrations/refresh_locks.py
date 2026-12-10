@@ -18,7 +18,7 @@ LOCKS = (
 VALUE_FLAGS = {
     "-c", "--constraint", "--override", "--python", "--python-version", "--python-platform",
     "--cache-dir", "--index-url", "--extra-index-url", "--upgrade-package", "--annotation-style",
-    "--custom-compile-command", "--prefix", "--exclude-newer", "--emit-index-url",
+    "--custom-compile-command", "--prefix", "--exclude-newer",
 }
 PIN = re.compile(r"^(\s*)([A-Za-z0-9][A-Za-z0-9._-]*)(\[[^\]]+\])?==([^;\s#]+)(.*)$")
 RESOLVED = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)==([^\\\s]+)")

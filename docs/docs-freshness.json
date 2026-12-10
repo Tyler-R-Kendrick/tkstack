@@ -510,7 +510,7 @@
         },
         "integrations/refresh_locks.py": {
           "mode": "100644",
-          "oid": "2fbf4518a28aeff4a12b444ed6ced5a038c27f4c"
+          "oid": "bbe715184f55ca859bd5450c83382778b299c3fa"
         },
         "integrations/tokeneconomizer.py": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Final lock compile passes --upgrade. Pages unchanged."
+      "reason": "--emit-index-url is boolean. Catalog pages unchanged."
     },
     "documentation": {
       "docs": {
@@ -558,7 +558,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "ada83e0f8df7d2835e81bae3fe896f7a8f859b02"
+          "oid": "1a0ae9b1565e3dafa3793ff6435b4d11da5443f3"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -783,11 +783,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "c0385273385d937c27fc28013e68b5aed2887476"
+          "oid": "52879ff59f67680358530538fe2fc78ac2395201"
         }
       },
       "no_doc_impact": true,
-      "reason": "Final lock compile passes --upgrade. Pages unchanged."
+      "reason": "Parser assertion only. Documentation pages unchanged."
     },
     "execution": {
       "docs": {
@@ -855,7 +855,7 @@
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "68389ee9dc7d70ea2af73e6800de41e2d4b96c44"
+          "oid": "bfa43706d0c3c49bf887de3ddae043e70e6eef3f"
         },
         "install.sh": {
           "mode": "100755",
@@ -894,8 +894,8 @@
           "oid": "7cf7a807db4722209d13d6707a6126584c123cb1"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Draft hash-lock sync. Lean pins stay manual."
+      "no_doc_impact": true,
+      "reason": "Fail publish when the remote head has moved."
     },
     "skills": {
       "docs": {

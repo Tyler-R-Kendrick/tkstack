@@ -298,7 +298,10 @@ class VendorSyncTests(unittest.TestCase):
       self.assertEq(len(publish),1)
       self.assertEq(publish[0]["env"]["GH_TOKEN"],"${{ github.token }}")
       self.assertIn("http.extraheader",publish[0]["run"])
-      self.assertIn("gh workflow run skills.yml --ref automation/vendor-sync",publish[0]["run"])
+      run=publish[0]["run"]
+      dispatched=run.rindex("gh workflow run skills.yml --ref automation/vendor-sync")
+      self.assertLess(run.rindex("git rev-parse HEAD"),dispatched)
+      self.assertLess(dispatched,run.rindex("ls-remote --heads origin automation/vendor-sync"))
       self.assertIn("gh pr ready automation/vendor-sync --undo",publish[0]["run"])
       self.assertNotIn("gh pr ready automation/vendor-sync\n",publish[0]["run"])
     with self.subTest("skills"):
@@ -338,7 +341,9 @@ class VendorSyncTests(unittest.TestCase):
         extra="" if "--upgrade" not in argv else "trans==9.0.0 \\\n    --hash=sha256:"+"cd"*32+"\n"
         dest=Path(out if Path(out).is_absolute() else Path(cwd)/out)
         dest.write_text(name+"=="+ver+" \\\n    --hash=sha256:"+"ab"*32+"\n"+extra)
-      notes=load("refresh_locks_test",ROOT/"integrations/refresh_locks.py").refresh(root,run=run,locks=(rel,))
+      locks=load("refresh_locks_test",ROOT/"integrations/refresh_locks.py")
+      self.assertEq(locks.split_compile(["uv","pip","compile","--emit-index-url","in.txt","-o","out.lock"]),(["in.txt"],"out.lock"))
+      notes=locks.refresh(root,run=run,locks=(rel,))
       self.assertEq(src.read_text(),"demo==2.0.0\n")
       got=(root/rel).read_text()
       self.assertIn("demo==2.0.0",got)
