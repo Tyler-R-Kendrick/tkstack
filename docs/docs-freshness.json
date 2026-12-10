@@ -460,7 +460,7 @@
         },
         "docs/harnesses.md": {
           "mode": "100644",
-          "oid": "90d075bc8628b8837a9edcad510844e9a41d94c4"
+          "oid": "1e8bf282bad553d201e5630b63917a4b7bff1d74"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -494,7 +494,7 @@
         },
         ".cursor/rules/tkstack-steering.mdc": {
           "mode": "100644",
-          "oid": "b1e15dcb3506ea938c366df81f12ad9298dcfe5b"
+          "oid": "a416971ceda6ebb2ef568f7ff64a816bb000187e"
         },
         ".github/lever.yml": {
           "mode": "100644",
@@ -537,8 +537,8 @@
           "oid": "ea6013d44ea5dccc8dae8af4acd51334f92b2a19"
         }
       },
-      "no_doc_impact": true,
-      "reason": "--emit-index-url is boolean. Catalog pages unchanged."
+      "no_doc_impact": false,
+      "reason": "Shortened the installed Cursor steering rule and noted in harnesses.md that it is the copy other projects load."
     },
     "documentation": {
       "docs": {
@@ -548,7 +548,7 @@
         },
         "docs/documentation.md": {
           "mode": "100644",
-          "oid": "51c28d3b590e68377bedd2c5d01a4c1d280875b2"
+          "oid": "f779097ffbc3d066f94ef129df2f54fde095a1e6"
         }
       },
       "inputs": {
@@ -567,7 +567,7 @@
         "AGENTS.md": {
           "mode": "100644",
           "normalized": "installer-steering-v1",
-          "oid": "944a5841128ba3ae677a78e31994bc166d1404a3"
+          "oid": "4992d8904b5eec36e978678c4df156805c96efb6"
         },
         "docs/docs-policy.json": {
           "mode": "100644",
@@ -786,8 +786,8 @@
           "oid": "52879ff59f67680358530538fe2fc78ac2395201"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Parser assertion only. Documentation pages unchanged."
+      "no_doc_impact": false,
+      "reason": "Kept the repository steering block in AGENTS.md and documented that CLAUDE.md imports it."
     },
     "execution": {
       "docs": {
@@ -929,7 +929,7 @@
         },
         "docs/learning.md": {
           "mode": "100644",
-          "oid": "e2251f50594ce7d14a6db165c50de7964c1ca0bd"
+          "oid": "db46945ebb1534a8345fa0576554b418d6b8a75d"
         },
         "docs/lintify.md": {
           "mode": "100644",
@@ -3190,8 +3190,8 @@
           "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
         }
       },
-      "no_doc_impact": true,
-      "reason": "One job per workflow. Skill docs unchanged."
+      "no_doc_impact": false,
+      "reason": "Documented that the repository steering block lives in AGENTS.md and that the Learn package version is metadata.version in its SKILL.md."
     }
   },
   "object_format": "sha1",

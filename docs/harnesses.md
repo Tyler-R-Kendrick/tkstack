@@ -12,7 +12,7 @@
 | OpenCode | `.config/opencode/skills` at home, `.opencode/skills` in a project |
 | t3code | No skills directory. `./install.sh --harness t3code` installs the delegate harnesses' placements (`delegates.t3code`): `.claude/skills`, `.agents/skills`, `.cursor/skills` and `.cursor/rules`, `~/.copilot/skills` or `.github/skills`, and `.grok/skills`. |
 
-The personal, development, and design profiles select named skills. The catalog profile enables full source placement, vendored agents, and Cursor rules, and each Cursor install includes the steering rule. Learn ships a host index that points at its canonical package; authoring subcommands use the mounted Learn interface. Codex user instructions honor CODEX_HOME. Project and isolated homes use their own paths.
+The personal, development, and design profiles select named skills. The catalog profile enables full source placement, vendored agents, and Cursor rules. Each Cursor install includes `.cursor/rules/tkstack-steering.mdc`. The repository startup block lives in `AGENTS.md`; that rule is the copy installed projects load. Learn ships a host index that points at its canonical package; authoring subcommands use the mounted Learn interface. Codex user instructions honor CODEX_HOME. Project and isolated homes use their own paths.
 
 Pstack alias and host details: [bootstrap](bootstrap.md#pstack-in-codex).
 
