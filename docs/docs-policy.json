@@ -62,6 +62,7 @@
         "README.md",
         "docs/agent-plugins.md",
         "docs/skills.md",
+        "docs/skill-marketplace.md",
         "docs/integrations.md",
         "docs/normalization.md",
         "docs/harnesses.md",

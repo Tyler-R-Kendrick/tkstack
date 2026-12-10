@@ -16,6 +16,7 @@ python3 src/check_docs.py check
 ```
 
 The policy in `docs/docs-policy.json` maps source paths to documentation owners.
+The catalog area includes `docs/skill-marketplace.md`.
 The error identifies affected areas and pages. Compare the source change to
 those pages, update actual instructions/examples, and verify relevant commands.
 `render` updates only the README's install block from `PYTHON_VERSION` in

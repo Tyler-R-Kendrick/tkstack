@@ -445,8 +445,8 @@
           "oid": "a9b0ac87ba1c50c57e335b6de7791eb177a0b353"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Refreshed workflow locks after skill index edits. Mapped pages are unchanged in this commit. v1 locks were replayed with codify.invoke; v3 locks were recompiled, and compile replays workflow.cases.json."
+      "no_doc_impact": false,
+      "reason": "Authoring inputs changed: codify and skillify SKILL.md indexes and their v3 workflow locks. The indexes restored triggers (transpile this prompt, compile Markdown to code, convert a skill to a tool), require a timeout-recovery check, and took a patch version bump. codify.py compile replayed each lock's workflow.cases.json before publication. docs/codify.md and docs/skillify.md were not edited. README and normalization.md were: authoring commands stay mounted through Learn, and self-project setup preserves the AGENTS.md block plus the CLAUDE.md import. no_doc_impact is false because those shared pages changed."
     },
     "catalog": {
       "docs": {
@@ -469,6 +469,10 @@
         "docs/normalization.md": {
           "mode": "100644",
           "oid": "3afc9e6b7699b9f25e6c179580ca52e72939a5a2"
+        },
+        "docs/skill-marketplace.md": {
+          "mode": "100644",
+          "oid": "d5465db66779f841ef244d0b13c34bf3a1000cbe"
         },
         "docs/skills.md": {
           "mode": "100644",
@@ -537,8 +541,8 @@
           "oid": "ea6013d44ea5dccc8dae8af4acd51334f92b2a19"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Bumped patch versions for every owned and Learn skill whose index changed in this branch, synced marketplace versions, and set the root plugin to 0.8.1 because Scratch was added. Mapped pages do not quote those version numbers."
+      "no_doc_impact": false,
+      "reason": "Catalog inputs that changed are plugin.json and .claude-plugin/plugin.json (0.8.0 to 0.8.1 because Scratch was added), marketplace plugin descriptions and versions, and .cursor/rules/tkstack-steering.mdc, now the installed copy of the AGENTS.md startup block. skills/skills.json did not change. Mapped docs: README lists Scratch in the personal profile; skills.md inventories 11 developed skills and 9 Learn subskills, including constrain, evalify, and testify, and collapses other placement to the routing guide; harnesses.md says the repository startup block lives in AGENTS.md and the Cursor rule is the copy installed projects load; normalization.md records the AGENTS.md block and the CLAUDE.md import. docs/skill-marketplace.md is now a catalog page. It documents skills CLI 1.10.1 discovery with --list, and the distribution table and package paths include scratch and constrain. no_doc_impact is false because those pages changed."
     },
     "documentation": {
       "docs": {
@@ -548,7 +552,7 @@
         },
         "docs/documentation.md": {
           "mode": "100644",
-          "oid": "f779097ffbc3d066f94ef129df2f54fde095a1e6"
+          "oid": "80aca01b47266c45e94824d97835479d5826acd9"
         }
       },
       "inputs": {
@@ -571,7 +575,7 @@
         },
         "docs/docs-policy.json": {
           "mode": "100644",
-          "oid": "08456fa822182fecbd11c1d8b15d3fd079f1f505"
+          "oid": "529679731b848f2e4793f61410b4eb068e3e7df7"
         },
         "skills/constrain/scripts/git_snapshot.py": {
           "mode": "100644",
@@ -786,8 +790,8 @@
           "oid": "52879ff59f67680358530538fe2fc78ac2395201"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Routing generator and inventory changes do not edit the documentation tests. The existing routing check still compares the rendered guide."
+      "no_doc_impact": false,
+      "reason": "AGENTS.md is the single committed steering source. CLAUDE.md is only @AGENTS.md and no longer repeats the block. documentation.md says the checker normalizes one well-formed block, self-project setup preserves both files, and the catalog area includes docs/skill-marketplace.md. The mapping policy adds that page to catalog. README's profile table and Constrain summary also changed. The docs checker source and the documentation tests were not edited. no_doc_impact is false because README and documentation.md changed."
     },
     "execution": {
       "docs": {
@@ -815,7 +819,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed the shared README profile table. Runner inputs are unchanged."
+      "reason": "Runner inputs are unchanged: src/tkstack.py and src/runner.json were not edited. README still says executed TKStack operations use a bounded runner and retain local timing records, and it shortened the Constrain summary beside that sentence. normalization.md still records native compiler bindings, selected project and deadline, and nested process groups. no_doc_impact is false because README and normalization.md changed."
     },
     "setup": {
       "docs": {
@@ -895,7 +899,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed the README profile table against install.py --help and the self-project instruction note in normalization.md. Setup inputs are unchanged."
+      "reason": "Setup inputs are unchanged: install.sh, scripts, src (except the docs checker), workflows, and devcontainer files were not edited. Shared mapped docs did change. README's profile table puts Scratch in the personal set and web performance in development, says omitting --profile selects catalog, and points the Constrain summary at the skill instead of restating the mutation procedure. normalization.md says self-project setup preserves the committed AGENTS.md block and the CLAUDE.md import. no_doc_impact is false because those pages changed."
     },
     "skills": {
       "docs": {
@@ -3190,14 +3194,14 @@
           "oid": "eaab9bf1e2ff6224e4d97662272e7e2e5f4db780"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Refreshed workflow locks after skill index edits. Mapped pages are unchanged in this commit. v1 locks were replayed with codify.invoke; v3 locks were recompiled, and compile replays workflow.cases.json."
+      "no_doc_impact": false,
+      "reason": "Skills inputs include the owned index tightening, Learn and Learn-subskill timeout-recovery checks, restored natural-language triggers, /learn <name> invocation in the generated routing guide, the investigate disproof sentence, document/write/hill-climb execute-verify spines, patch version bumps, evals/README.md counts, and refreshed workflow locks. v1 locks were replayed with codify.invoke because those packages have no lock-runtime.json. v3 locks were recompiled, and compile replays workflow.cases.json. scratch and web-performance are guidance-only and have no locks. Mapped docs that changed: standards.md collapses per-skill routing to the skill routing guide; learning.md makes AGENTS.md the startup source, makes CLAUDE.md an import, and stops pinning Learn at 0.6.0; skills.md lists the developed skills and /learn invocations; skill-distillation.md notes inventory fields omitted when they match defaults; normalization.md records the steering split. no_doc_impact is false because those pages changed."
     }
   },
   "object_format": "sha1",
   "policy": {
     "mode": "100644",
-    "oid": "08456fa822182fecbd11c1d8b15d3fd079f1f505"
+    "oid": "529679731b848f2e4793f61410b4eb068e3e7df7"
   },
   "version": 1
 }
