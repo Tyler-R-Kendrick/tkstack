@@ -53,7 +53,7 @@
   "tests/test_constrain.py": {
     "sha256": "6109ce788f2c92c49cb903b39063028622a04c818888174d474753704f33e0a3",
     "risk": "A constraint gate could admit noise, stale staged approval or oversized ignored build outputs. Mutation evidence could misclassify harness errors or deadlines as behavioral detection, or mutate the original checkout.",
-    "oracle": "Invoke the real CLI against isolated Git snapshots, known-bad/good tests, exact exceptions, symlinks and deployment byte/growth boundaries. Distinct fixture and decorator contexts remain valid while renamed same-context duplicate bodies fail. Exercise bounded mutation execution on a clean Git fixture, including an opt-in real locked Cosmic Ray engine; distinguish assertion failures, passing cells, invalid mutations, test errors, failed baselines, a retained timeout receipt during engine setup, malformed plan versions, source drift and timeouts, verify snapshot Git discovery isolation, ordinary descendant cleanup after both timeouts and successful leaders and never overwrite receipts.",
+    "oracle": "Invoke the real CLI against isolated Git snapshots, known-bad/good tests, exact exceptions, symlinks and deployment byte/growth boundaries. Distinct fixture and decorator contexts remain valid while renamed same-context duplicate bodies fail. Exercise bounded mutation on a clean Git fixture, including opt-in locked Cosmic Ray; distinguish assertion failures, passing cells, invalid mutations, test errors, failed baselines, a retained timeout receipt during engine setup, malformed plan versions, source drift and timeouts, verify snapshot Git discovery isolation, ordinary descendant cleanup after both timeouts and successful leaders and never overwrite receipts.",
     "kinds": [
       "contract",
       "simulation"
@@ -85,7 +85,7 @@
   "tests/test_experiment_agent_arm.py": {
     "sha256": "8f1f290d6320fdf00dea6ec2d82d3a82cfc50d6c70477d152cc86850246def16",
     "risk": "A proposal could change protected paths or apply to a stale or dirty arm.",
-    "oracle": "Temporary Git worktrees and retained receipts verify scope, preimages, failure handling and frozen identities. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks.",
+    "oracle": "Temporary Git worktrees and retained receipts verify scope, preimages, failure handling and frozen identities. Current-agent-only and harness-boundary failures stay distinct.",
     "kinds": [
       "contract",
       "functional"
@@ -144,7 +144,7 @@
   "tests/test_experiment_integration.py": {
     "sha256": "117d38f387c5891d43556d11fceb15284357d23925bebd87d6bcb5dd072cb959",
     "risk": "Stale evidence, invalid confirmation, changed evaluator inputs or interrupted promotion could advance the wrong candidate.",
-    "oracle": "CLI, Git and SQLite fixtures exercise feedback, regrading, confirmation, crash recovery, same-tree source provenance and tamper rejection against retained decisions and refs. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks. Alternate evaluation harness requests must fail before initialization. CLI, Git and SQLite fixtures exercise feedback, regrading, confirmation, crash recovery and same-tree provenance; the compiled skill must register and compare a host-written arm.",
+    "oracle": "CLI, Git and SQLite fixtures exercise feedback, regrading, confirmation, crash recovery, same-tree source provenance and tamper rejection against retained decisions and refs. Current-agent-only and harness-boundary failures stay distinct. Alternate evaluation harness requests must fail before initialization. The compiled skill must register and compare a host-written arm.",
     "kinds": [
       "contract",
       "functional"
@@ -244,7 +244,7 @@
   "tests/test_experiment_proposer.py": {
     "sha256": "b2340e82feb9625c3d766ddd07f6bdc92743fb1314ce7f9a4745eeb4619a94c6",
     "risk": "An untrusted or over-budget provider could run or alter unauthorized files.",
-    "oracle": "Provider and broker fixtures check frozen inputs, scope, bounded usage, failures and durable receipts. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks.",
+    "oracle": "Provider and broker fixtures check frozen inputs, scope, bounded usage, failures and durable receipts. Current-agent-only and harness-boundary failures stay distinct.",
     "kinds": [
       "contract",
       "functional"
@@ -366,7 +366,7 @@
   "tests/test_lintify.py": {
     "sha256": "22a32b98115291f69e012efa3cf6a29440c4b7e6f6fce53aec3c9d5fd98b3e5b",
     "risk": "Linter scaffolding could overwrite an existing path, follow escaping templates or leave partial output under concurrency.",
-    "oracle": "Run scaffold helper against collision, corruption, simultaneous writer and injected copy-error cases; inspect exact preserved and rolled-back files. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks.",
+    "oracle": "Run scaffold helper against collision, corruption, simultaneous writer and injected copy-error cases; inspect exact preserved and rolled-back files. Current-agent-only and harness-boundary failures stay distinct.",
     "kinds": [
       "contract",
       "simulation"
@@ -376,7 +376,7 @@
   "tests/test_repo_quality.py": {
     "sha256": "866f3641d79a09006e264148cff6ed660893186a6a26b49411676e2f1ce91f65",
     "risk": "Published plugin commands, bounded review snapshots and measured release gates can disagree with the shipped install surface.",
-    "oracle": "Check immutable MCP definitions and reject invalid launch properties. Inspect retained target verification evidence in the bounded snapshot. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks.",
+    "oracle": "Check immutable MCP definitions and reject invalid launch properties. Inspect retained target verification evidence in the bounded snapshot. Current-agent-only and harness-boundary failures stay distinct.",
     "kinds": [
       "contract",
       "simulation",
@@ -433,7 +433,7 @@
   "tests/test_skill_evolution.py": {
     "sha256": "1d6598777178c9b2ee327c7512e9be056bf08e0d8ca8998791202a03022fe26a",
     "risk": "Skill improvement could publish changed or unanswered candidates using stale proof or weak substring grading.",
-    "oracle": "Copy standalone packages, execute scoped improvement handoffs and mutate graded source/evidence; assert no false completion or cache/global writes. Prepare each requested authored suite and check its splits and non-adoption gate. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks. Evolution preparation rejects an alternate backend option without changing its recorded run state.",
+    "oracle": "Copy standalone packages, execute scoped improvement handoffs and mutate graded source/evidence; assert no false completion or cache/global writes. Prepare each requested authored suite and check its splits and non-adoption gate. Current-agent-only and harness-boundary failures stay distinct. Evolution preparation rejects an alternate backend option without changing its recorded run state.",
     "kinds": [
       "contract",
       "functional",
@@ -465,7 +465,7 @@
   "tests/test_skillify_workflows.py": {
     "sha256": "b5cd2e7f2568596e50aebb2617107890c68dd788b5251ab194c46e3a6b71a2c5",
     "risk": "A draft or standalone generated skill could falsely claim implementation or publish partial package conversion.",
-    "oracle": "Run real scaffold/conversion and frozen workflow commands with collisions, concurrent writers and copied packages; assert output, rejection and publication rollback. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks.",
+    "oracle": "Run real scaffold/conversion and frozen workflow commands with collisions, concurrent writers and copied packages; assert output, rejection and publication rollback. Current-agent-only and harness-boundary failures stay distinct.",
     "kinds": [
       "contract",
       "functional",
@@ -476,7 +476,7 @@
   "tests/test_stack_runner.py": {
     "sha256": "8758562371b8a5cedb7caca62e118745db62cb915920c49cd74582d1a839a9bb",
     "risk": "Registry precedence, provider selection, missing deadlines or unsafe timing traces could misroute execution, hang, or expose payloads.",
-    "oracle": "Invoke the actual runner against isolated registries and compiled fixtures; assert paths, outputs, rejection, state preservation, timing metadata, payload exclusion and a real deadline. Direct lock payloads with reserved-looking operation names must still produce private timing records. Reviewed the current-agent-only model and harness boundary and retained distinct executable failure checks.",
+    "oracle": "Invoke the actual runner against isolated registries and compiled fixtures; assert paths, outputs, rejection, state preservation, timing metadata, payload exclusion and a real deadline. Direct lock payloads with reserved-looking operation names must still produce private timing records. Current-agent-only and harness-boundary failures stay distinct.",
     "kinds": [
       "contract",
       "functional"
@@ -508,7 +508,7 @@
   "tests/test_vendor_sync.py": {
     "sha256": "8897cab27d522151e783a95328eb8805eb1aa79303acd388322e188688d03250",
     "risk": "A re-sync could publish a partial vendor tree, the wrong revision, or an unaccepted license change.",
-    "oracle": "Local git repositories prove new blobs, deleted files, a blocked license change, check drift without writes, and a dry run that leaves the lock unchanged.",
+    "oracle": "Git fixtures prove restore after rename and lock faults, one writer, full license hashes for unrecognized and long files, check and dry-run without the writer lock, and a sync that ignores a poisoned cache.",
     "kinds": [
       "contract",
       "simulation"

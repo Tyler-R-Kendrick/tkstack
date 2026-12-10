@@ -546,11 +546,11 @@
       "inputs": {
         ".constrain/config.json": {
           "mode": "100644",
-          "oid": "e523b975d4a0b5475108d8c0d53a38fca9ea8475"
+          "oid": "71124b267225577a22a89baca052d87ac126b1e9"
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "807cde2aee613b85fc00941d8004c38e1150c3e2"
+          "oid": "742fd0e1e12d0d34b3fda1fbe9cf9b6a2c0d00f8"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -779,7 +779,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Vendor re-sync tests cover restore faults, the writer lock, license hashes, and cache poisoning. The documentation procedure is unchanged."
+      "reason": "Restored the constraint-policy budget to 44000 by shortening review prose. The documentation procedure is unchanged."
     },
     "execution": {
       "docs": {
