@@ -32,7 +32,7 @@ theorem reservation_preserves (s next : Budget) (amount : Nat)
   next hg =>
     simp only [Option.some.injEq] at h
     subst next
-    simp only [Bool.and_eq_true, Bool.not_eq_true, decide_eq_true_eq] at hg
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hg
     dsimp [withinLimit]
     omega
   next => simp at h

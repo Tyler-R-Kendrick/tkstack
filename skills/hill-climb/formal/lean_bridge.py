@@ -36,8 +36,8 @@ class BridgeMismatch(AssertionError):
 def oracle(lean):
     lean = str(Path(lean).resolve(strict=True))
     version = subprocess.run([lean, "--version"], check=True, capture_output=True, text=True).stdout
-    if "version 4.19.0" not in version or "commit 6caaee842e94" not in version:
-        raise ValueError("Lean must be the pinned 4.19.0 release")
+    if "version 4.36.0" not in version or "commit 611c117bfaf7" not in version:
+        raise ValueError("Lean must be the pinned 4.36.0 release")
     with tempfile.TemporaryDirectory(prefix="lean-budget-") as temporary:
         root = Path(temporary)
         compiled = subprocess.run([lean, "-o", str(root / "Budget.olean"), str(PROOF)],

@@ -134,20 +134,20 @@ for every integer or interleaving. The real concurrent admission test exercises
 SQLite's `BEGIN IMMEDIATE` boundary separately. The TLA+ model checks bounded
 interleavings and does not establish Lean-to-Python equivalence.
 
-Run with the official Lean 4.19.0 Linux x86-64 release binary:
+Run with the official Lean 4.36.0 Linux x86-64 release binary:
 
 ```sh
-LEAN_BIN=/path/to/lean-4.19.0-linux/bin/lean \
+LEAN_BIN=/path/to/lean-4.36.0-linux/bin/lean \
   python3 -B -m unittest discover -s tests -p test_experiment_lean.py -v
 ```
 
 The existing CI job downloads
-`https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-linux.tar.zst`
-and checks SHA-256 `6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe`
+`https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst`
+and checks SHA-256 `2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb`
 before extraction. The hash was calculated from the downloaded official
 release asset; it is a reproducibility pin, not an independent attestation.
-The checker also verifies the compiler identifies itself as Lean 4.19.0, commit
-`6caaee842e94`. The normal offline suite explicitly skips this bridge if
+The checker also verifies the compiler identifies itself as Lean 4.36.0, commit
+`611c117bfaf7`. The normal offline suite explicitly skips this bridge if
 `LEAN_BIN` is unavailable. The CI job always runs it.
 
 ## Proposal attempt count

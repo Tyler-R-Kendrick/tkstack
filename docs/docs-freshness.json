@@ -836,7 +836,7 @@
       "inputs": {
         ".devcontainer/devcontainer.json": {
           "mode": "100644",
-          "oid": "ca217807661377394be0cd624bb72adbc93bbd16"
+          "oid": "9f78c58bfe8737691a896d2b9c63a78d941755cf"
         },
         ".gitattributes": {
           "mode": "100644",
@@ -844,7 +844,7 @@
         },
         ".github/workflows/skills.yml": {
           "mode": "100644",
-          "oid": "2bcc5a6aabddf609256e9a62afad6a7444a0063f"
+          "oid": "4ae9fc4af49448e784b5d338d3fe17c0070c044f"
         },
         "install.sh": {
           "mode": "100755",
@@ -883,8 +883,8 @@
           "oid": "7cf7a807db4722209d13d6707a6126584c123cb1"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Routed the new upstream skills, allowlisted installer-view duplicates, and updated inventory counts and pin citations to the re-synced snapshots."
+      "no_doc_impact": true,
+      "reason": "Pinned actions/checkout v7.0.1 and actions/setup-python v7.1.0, kept Python 3.12, and refreshed the devcontainer 3.12-bookworm image digest. Mapped setup docs do not cite those SHAs."
     },
     "skills": {
       "docs": {
@@ -1380,7 +1380,7 @@
         },
         "skills/hill-climb/formal/Budget.lean": {
           "mode": "100644",
-          "oid": "d8ad9d0b3d140000f4ffc1c4f42b04e0678e2cda"
+          "oid": "9f22f55258b974524cfe30495b7ee9fe41dc3fee"
         },
         "skills/hill-climb/formal/Budget.tla": {
           "mode": "100644",
@@ -1412,11 +1412,11 @@
         },
         "skills/hill-climb/formal/README.md": {
           "mode": "100644",
-          "oid": "e27f1b57eea1c4011e75ff0a1ce31524faa7a105"
+          "oid": "2ebf8fa53d619402f32853fac81fcc92340153ff"
         },
         "skills/hill-climb/formal/lean_bridge.py": {
           "mode": "100644",
-          "oid": "2536b96ce6171af1abc8bea76f6c50c18cb05006"
+          "oid": "5b40c05018dbb3f2b29b3d8a97b392549acb3f56"
         },
         "skills/hill-climb/formal/model_check.py": {
           "mode": "100644",
@@ -3179,8 +3179,8 @@
           "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Raised the flowify MAF pin to agent-framework-declarative 2.0.0 and the Copier example to 9.19.1, and refreshed their hash locks. Cosmic Ray stays 8.9.0 and GEPA stays 0.1.4."
+      "no_doc_impact": true,
+      "reason": "Pinned Lean 4.36.0 in the hill-climb formal guide and dropped an unused simp argument that this compiler warns on. docs/hill-climb.md points at that guide and does not cite the compiler version."
     }
   },
   "object_format": "sha1",
