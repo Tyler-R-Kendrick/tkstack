@@ -244,3 +244,39 @@ class VendorSyncTests(unittest.TestCase):
     entry={"version":"9.9.9"}
     warning=sync.refresh_version("demo",entry,self.work / "o0",self.work / "n0")
     self.assertEq((entry["version"],"9.9.9" in warning),("9.9.9",True))
+    import re,yaml
+    dep=yaml.safe_load((ROOT/".github/dependabot.yml").read_text())
+    self.assertEq(dep["version"],2)
+    pip=("skills/constrain/requirements","skills/learn/skills/codify/requirements","skills/learn/skills/skillify/scripts/codify_runtime/requirements","skills/learn/skills/flowify/templates/maf","skills/learn/skills/reusify/examples/copier")
+    npm=("skills/learn/skills/evalify/requirements","skills/learn/skills/lintify/templates/eslint")
+    rows={(u["package-ecosystem"],u["directory"]):u for u in dep["updates"]}
+    self.assertEq(set(rows),{("github-actions","/"),*(("npm","/"+n) for n in npm),*(("pip","/"+n) for n in pip)})
+    for (eco,directory),item in rows.items():
+      self.assertEq(item["schedule"]["interval"],"weekly")
+      self.assertTrue(item["groups"])
+      folder=ROOT/directory.lstrip("/")
+      self.assertTrue(folder.is_dir(),directory)
+      if eco=="pip":
+        self.assertTrue((folder/"requirements.in").is_file() or (folder/"requirements.txt").is_file())
+      elif eco=="npm":
+        self.assertTrue((folder/"package.json").is_file())
+      else:
+        self.assertTrue(any((folder/".github/workflows").glob("*.yml")))
+    hit=rows[("npm","/"+npm[1])]["ignore"]
+    self.assertTrue(any(row.get("dependency-name")=="eslint" and "version-update:semver-major" in row.get("update-types",[]) for row in hit))
+    flow=(ROOT/".github/workflows/vendor-sync.yml").read_text()
+    parsed=yaml.safe_load(flow)
+    self.assertEq(parsed["permissions"],{"contents":"write","pull-requests":"write"})
+    called=[job for job in parsed["jobs"].values() if "uses" in job]
+    self.assertEq([job.get("permissions") for job in parsed["jobs"].values() if "uses" not in job],[None])
+    self.assertEq(called[0]["permissions"],{"contents":"read"})
+    for needle in ('workflow_dispatch:','cron: "17 6 * * 1"','uses: ./.github/workflows/skills.yml'):
+      self.assertIn(needle,flow)
+    skills=(ROOT/".github/workflows/skills.yml").read_text()
+    self.assertIn("workflow_call:",skills)
+    self.assertIn("sha256sum --check",skills)
+    self.assertRegex(skills,r"\b[0-9a-f]{64}\b")
+    for path in (ROOT/".github/workflows").glob("*.yml"):
+      for uses in re.findall(r"(?m)^\s*uses:\s*(\S+)",path.read_text()):
+        local=uses.startswith("./") and ".." not in uses
+        self.assertTrue(local or re.fullmatch(r".+@[0-9a-f]{40}",uses),uses)

@@ -221,6 +221,9 @@ class Second(unittest.TestCase):
         self.assertEqual({item['rule'] for item in self.cli('--staged', expected=1)['errors']}, rules)
         workflow.write_text(template.replace('timeout-minutes: 15', 'timeout-minutes: 16'))
         self.assertIn('execution.timeout-budget', {item['rule'] for item in self.cli(expected=1)['errors']})
+        doubled = template.replace('  build:\n', '  other:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    steps: []\n  build:\n', 1)
+        workflow.write_text(doubled)
+        self.assertIn('execution.job-budget', {item['rule'] for item in self.cli(expected=1)['errors']})
         mcp = self.repo / 'mcp.json'
         mcp.write_text(json.dumps({'mcpServers':{'unlocked':{'command':'npx', 'args':['example@latest']}}}))
         strict = self.cli('--category', 'dependencies', '--strict-dependencies', expected=1)
@@ -230,6 +233,17 @@ class Second(unittest.TestCase):
         (self.repo / 'install.sh').write_text('TKSTACK_TARBALL=https://example.test/tar.gz/main\n')
         strict = self.cli('--category', 'dependencies', '--strict-dependencies', expected=1)
         self.assertTrue({'scripts/install.py:serena', 'install.sh:archive'} <= {item['path'] for item in strict['errors']})
+        workflow = self.repo / '.github/workflows/ci.yml'
+        workflow.parent.mkdir(parents=True, exist_ok=True)
+        pin = 'b' * 40
+        base = ('name: CI\non: [push]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n'
+                '    steps:\n      - uses: actions/checkout@' + pin + '\n  call:\n    uses: ./.github/workflows/skills.yml\n')
+        workflow.write_text(base)
+        self.assertEqual(self.cli('--category', 'execution')['status'], 'pass')
+        workflow.write_text(base + '  other:\n    runs-on: ubuntu-latest\n    timeout-minutes: 15\n    steps:\n      - run: "true"\n')
+        self.assertIn('execution.job-budget', {item['rule'] for item in self.cli('--category', 'execution', expected=1)['errors']})
+        workflow.write_text(base + '  again:\n    uses: ./.github/workflows/other.yml\n')
+        self.assertIn('execution.job-budget', {item['rule'] for item in self.cli('--category', 'execution', expected=1)['errors']})
 
     def test_document_duplicates_and_python_boundary_rules_are_independently_enforced(self):
         docs = self.repo / 'docs'

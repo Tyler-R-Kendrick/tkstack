@@ -554,7 +554,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "95b97e6c91b50beeacee0418252333a407e96291"
+          "oid": "09b47ff1db70c1c02c1fdec630614dd6e485ba86"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -599,7 +599,7 @@
         },
         "tests/test_constrain.py": {
           "mode": "100644",
-          "oid": "ca802f114f4bb8045cbd83c241fc7ff3037885f9"
+          "oid": "cc4eecbe35749f43d07ce52e7627d0e724d5c828"
         },
         "tests/test_docs_hooks.py": {
           "mode": "100644",
@@ -635,7 +635,7 @@
         },
         "tests/test_experiment_integration.py": {
           "mode": "100644",
-          "oid": "40379ae31aa2f34bd5d79300a5e86dc2555bfe1b"
+          "oid": "43ef2133d3584cd21c0ef547c444fa557df14645"
         },
         "tests/test_experiment_integrity.py": {
           "mode": "100644",
@@ -703,7 +703,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "9025c93f67834b7bef65756ee70dccf38e2d4c94"
+          "oid": "b97f1c6c7a6aeb1c1d9d0951fdd0763d5dfe1c22"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -779,11 +779,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "7a7a85f49c0ab3b73331aa77c269a8770fd837c0"
+          "oid": "20b5f3115ed2bac24169d9c0e80f5eb3165cde96"
         }
       },
       "no_doc_impact": true,
-      "reason": "Install review digest matches the suite."
+      "reason": "Merged install and contract reviews. Documentation pages unchanged."
     },
     "execution": {
       "docs": {
@@ -825,7 +825,7 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "a0c562577ba170f973e8067a05072d6ee9c9a035"
+          "oid": "cc2ca0c9e7f625bd9b895290208fa74ff2b45fb0"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -847,7 +847,11 @@
         },
         ".github/workflows/skills.yml": {
           "mode": "100644",
-          "oid": "4ae9fc4af49448e784b5d338d3fe17c0070c044f"
+          "oid": "db7f28dea2b3b88ed3948ceb0856d7ef23920c8e"
+        },
+        ".github/workflows/vendor-sync.yml": {
+          "mode": "100644",
+          "oid": "3912d5399f44895b12a9ecb675aeccd485eb228d"
         },
         "install.sh": {
           "mode": "100755",
@@ -887,7 +891,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "TokenEconomizer registration table and trust model."
+      "reason": "Weekly Dependabot and vendor-sync; Lean and devcontainer pins stay manual."
     },
     "skills": {
       "docs": {
@@ -1187,7 +1191,7 @@
         },
         "skills/constrain/references/execution-budgets.md": {
           "mode": "100644",
-          "oid": "4b58b0ee8938949f6589eeebd5d4ecc230fe9d13"
+          "oid": "9ca17d86c02d8d08e6e9f1f05e63b2101678fad1"
         },
         "skills/constrain/references/execution.md": {
           "mode": "100644",
@@ -1231,7 +1235,7 @@
         },
         "skills/constrain/scripts/dependencies.py": {
           "mode": "100644",
-          "oid": "dac9709ce66a72c4874f1940011d4b32f762292f"
+          "oid": "902f23d54b0da1f56b91d16f2f0eae9076a85724"
         },
         "skills/constrain/scripts/git_snapshot.py": {
           "mode": "100644",
@@ -1240,6 +1244,10 @@
         "skills/constrain/scripts/json_contract.py": {
           "mode": "100644",
           "oid": "7b12683b116ee4368438b1cffd77cf7c5d504954"
+        },
+        "skills/constrain/scripts/lock-runtime.json": {
+          "mode": "100644",
+          "oid": "31602f45fa19447981fb5946491051fbfb0b0df2"
         },
         "skills/constrain/scripts/mutate.py": {
           "mode": "100644",
@@ -1267,7 +1275,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "cf349d3d02288615cace0afb3339b71fd2ea154f"
+          "oid": "8afed7c9ac5e42cf1c557f9569562f9672f4c0d6"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -3182,8 +3190,8 @@
           "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
         }
       },
-      "no_doc_impact": false,
-      "reason": "TokenEconomizer registration table and trust model."
+      "no_doc_impact": true,
+      "reason": "max_jobs caps each job class. Skill docs unchanged."
     }
   },
   "object_format": "sha1",
