@@ -22,9 +22,10 @@ Build a compact claim/evidence table when the conclusion is contested:
 | --- | --- | --- | --- |
 | The behavior changed in this revision | Exact diff and reproducing result | An earlier reproduction may disagree | Supported versions not exercised |
 
-Try an alternative explanation before settling. Preserve contradictions rather
-than smoothing them into a story. Label inference explicitly; do not translate
-plausibility, model agreement, or confidence language into historical fact.
+Try an alternative explanation and attempt to disprove the leading account
+before settling. Preserve contradictions rather than smoothing them into a story.
+Label inference explicitly; do not translate plausibility, model agreement, or
+confidence language into historical fact.
 
 Write findings to the requested artifact or the repository's established notes
 location. A research request does not authorize posting to chat, an issue tracker,

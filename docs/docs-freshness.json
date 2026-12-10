@@ -1587,7 +1587,7 @@
         },
         "skills/investigate/SKILL.md": {
           "mode": "100644",
-          "oid": "8f77acf2ddc885682292abb150dca493bd7521c3"
+          "oid": "1378f05ed5b92f8f3403b35b653e3e81757a8f8d"
         },
         "skills/investigate/commands/help.md": {
           "mode": "100644",
@@ -1615,7 +1615,7 @@
         },
         "skills/investigate/references/rationale-and-research.md": {
           "mode": "100644",
-          "oid": "b0a0ee953b7ee3388fe36805ca51c766d8fcb334"
+          "oid": "cbe676fc7dcf12540aaa43f18c507eac5520e4ce"
         },
         "skills/investigate/references/sources.md": {
           "mode": "100644",
@@ -3194,8 +3194,8 @@
           "oid": "eaab9bf1e2ff6224e4d97662272e7e2e5f4db780"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Skills inputs include the owned index tightening, Learn and Learn-subskill timeout-recovery checks, restored natural-language triggers, /learn <name> invocation in the generated routing guide, the investigate disproof sentence, document/write/hill-climb execute-verify spines, patch version bumps, evals/README.md counts, and refreshed workflow locks. v1 locks were replayed with codify.invoke because those packages have no lock-runtime.json. v3 locks were recompiled, and compile replays workflow.cases.json. scratch and web-performance are guidance-only and have no locks. Mapped docs that changed: standards.md collapses per-skill routing to the skill routing guide; learning.md makes AGENTS.md the startup source, makes CLAUDE.md an import, and stops pinning Learn at 0.6.0; skills.md lists the developed skills and /learn invocations; skill-distillation.md notes inventory fields omitted when they match defaults; normalization.md records the steering split. no_doc_impact is false because those pages changed."
+      "no_doc_impact": true,
+      "reason": "Investigate requires a disproof attempt on every branch, including rationale and research. Mapped skills docs were not edited."
     }
   },
   "object_format": "sha1",
