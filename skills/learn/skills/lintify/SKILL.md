@@ -1,6 +1,6 @@
 ---
 name: lintify
-description: Create or adapt a real CLI lint rule from an explicit standard or correction. Use for /lintify or turning a standard into a linter check. Reuse native rules first and use a model only for residual judgment.
+description: Create or adapt a real CLI lint rule from an explicit standard or correction. Use for /learn lintify, turn this into a lint rule, enforce this with a linter, or author a Markdown prompt rule. Reuse native rules first.
 license: MIT
 compatibility: "Harness independent. Python 3.11+ for the optional example scaffolder. Native validation requires the selected CLI/runtime; semantic review stays with the invoking agent. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

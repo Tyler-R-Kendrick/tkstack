@@ -1,6 +1,6 @@
 ---
 name: skillify
-description: Turn a skill or demonstrated procedure into an executable workflow under scripts/. Use for /skillify, converting a skill into a tool, or creating or updating an owned skill. Leave residual judgment with the invoking agent.
+description: Turn a skill or demonstrated procedure into an executable workflow under scripts/. Use for /learn skillify, convert a skill to a tool, capture a workflow, or create, adapt, or update an owned skill. Leave residual judgment with the invoking agent.
 license: MIT
 compatibility: "Markdown command interfaces require the bundled hash-locked PyYAML/jsonschema environment. Python 3.11+ for packaging and pure-code workflows. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

@@ -1,6 +1,6 @@
 ---
 name: hill-climb
-description: Run a bounded measured improvement loop for code, prompts, skills, websites, or media. Use when asked, or as an SDLC subworkflow when quality is observable. Freeze the eval, change one hypothesis, and keep or revert from evidence.
+description: Run a bounded measured improvement loop for code, prompts, skills, websites, or media. Use for an explicitly requested measured improvement loop or an SDLC subworkflow for qualifying feature work with an observable quality difference.
 license: MIT
 compatibility: "Harness independent. Python 3.11+ for the optional offline comparison helper. Actual experiments require the project's runner and relevant runtime or media tools. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

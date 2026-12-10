@@ -26,7 +26,7 @@
         },
         "skills/learn/skills/codify/SKILL.md": {
           "mode": "100644",
-          "oid": "d8f0f0c3ba5d7e26407ce7e5ba722bfa993ae054"
+          "oid": "95a7dd184f90e288f732ecb7b47118cad2be2acb"
         },
         "skills/learn/skills/codify/commands/help.md": {
           "mode": "100644",
@@ -226,7 +226,7 @@
         },
         "skills/learn/skills/skillify/SKILL.md": {
           "mode": "100644",
-          "oid": "0de76998dcda917f0a72263867947a7b2aa18106"
+          "oid": "99f9aac6800703d71e4ab0721637b072d6fa18d0"
         },
         "skills/learn/skills/skillify/commands/help.md": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored the requirement to verify timeout recovery in Learn and to test timeout recovery where meaningful in codify, flowify, hookify, instructify, lintify, reusify, skillify, and testify. Mapped authoring and skills pages do not quote those sentences."
+      "reason": "Restored lost natural-language triggers in owned and Learn skill descriptions, rewrote Learn subskill commands to /learn <name> in the routing generator, regenerated the routing inventory, and synced marketplace descriptions. Mapped pages already document that invocation."
     },
     "catalog": {
       "docs": {
@@ -482,7 +482,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "9fd83abc94f9e0a2b8d11f16ea4db13573134370"
+          "oid": "ea826a6ba2bbf6036744457f53e30abdcbf6e39d"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened Learn and its subskill indexes and refreshed the workflow locks that record those SKILL.md hashes. Mapped authoring, catalog, and skills pages already name the packages and do not quote the shortened descriptions."
+      "reason": "Restored lost natural-language triggers in owned and Learn skill descriptions, rewrote Learn subskill commands to /learn <name> in the routing generator, regenerated the routing inventory, and synced marketplace descriptions. Mapped pages already document that invocation."
     },
     "documentation": {
       "docs": {
@@ -786,8 +786,8 @@
           "oid": "52879ff59f67680358530538fe2fc78ac2395201"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Kept the repository steering block in AGENTS.md and documented that CLAUDE.md imports it."
+      "no_doc_impact": true,
+      "reason": "Routing generator and inventory changes do not edit the documentation tests. The existing routing check still compares the rendered guide."
     },
     "execution": {
       "docs": {
@@ -1143,7 +1143,7 @@
         },
         "skills/constrain/SKILL.md": {
           "mode": "100644",
-          "oid": "f8dce99fac58e4b2d864cbb4a22e15dde27e7eee"
+          "oid": "7cf2b94655a2bee89f41ff91492d41f9d13134b3"
         },
         "skills/constrain/commands/help.md": {
           "mode": "100644",
@@ -1283,7 +1283,7 @@
         },
         "skills/document/SKILL.md": {
           "mode": "100644",
-          "oid": "b83b224145b363c20287ace697f8552e699f87a0"
+          "oid": "404075b45ff81b037d2ad35829dcbe5e0501c2d2"
         },
         "skills/document/commands/help.md": {
           "mode": "100644",
@@ -1363,7 +1363,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "6e591733ede9ea7da1e7ecb747345d33fc77f203"
+          "oid": "395657b858e77fca507b4acc0277c00ff945a7cb"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -1583,7 +1583,7 @@
         },
         "skills/investigate/SKILL.md": {
           "mode": "100644",
-          "oid": "949bfe064faa455a98dca333d09064bcf1380fd1"
+          "oid": "40769be8425a20671b09a88bd261b41c1faf2267"
         },
         "skills/investigate/commands/help.md": {
           "mode": "100644",
@@ -1663,7 +1663,7 @@
         },
         "skills/learn/SKILL.md": {
           "mode": "100644",
-          "oid": "67bd7b19d7fc78c0baf4e961cd350ac81dc104ab"
+          "oid": "2312271099c66a6dff2bcf1fa932ad7414b50b85"
         },
         "skills/learn/commands/codify.md": {
           "mode": "100644",
@@ -1923,7 +1923,7 @@
         },
         "skills/learn/skills/flowify/SKILL.md": {
           "mode": "100644",
-          "oid": "8a180364f2c62887c80d268f77468fd02c861d43"
+          "oid": "ab5028c420e1a3949aaa20ba68feffa898466826"
         },
         "skills/learn/skills/flowify/commands/help.md": {
           "mode": "100644",
@@ -2071,7 +2071,7 @@
         },
         "skills/learn/skills/hookify/SKILL.md": {
           "mode": "100644",
-          "oid": "ed22435733ac2cb054e1ff65f97088189d27e7c9"
+          "oid": "df2e22fb6718d6524f0738a35786598dee97bc1a"
         },
         "skills/learn/skills/hookify/commands/help.md": {
           "mode": "100644",
@@ -2183,7 +2183,7 @@
         },
         "skills/learn/skills/instructify/SKILL.md": {
           "mode": "100644",
-          "oid": "53e8a9f291d7b76df751a56aeb54ae993c8b5480"
+          "oid": "1dbf51cb24e0d5bf1411d4bed2625669a2ab2712"
         },
         "skills/learn/skills/instructify/commands/help.md": {
           "mode": "100644",
@@ -2287,7 +2287,7 @@
         },
         "skills/learn/skills/lintify/SKILL.md": {
           "mode": "100644",
-          "oid": "7177a50872346a49dc8ad5aae51188d852b98384"
+          "oid": "65323f3ae489fa9755e4b1b4684067838359239f"
         },
         "skills/learn/skills/lintify/commands/help.md": {
           "mode": "100644",
@@ -2435,7 +2435,7 @@
         },
         "skills/learn/skills/reusify/SKILL.md": {
           "mode": "100644",
-          "oid": "45c0dc3f8c83263d834c8205c5c28d9203567a41"
+          "oid": "aace1b772d9bfd462de1a5d9754e9069b0187954"
         },
         "skills/learn/skills/reusify/commands/help.md": {
           "mode": "100644",
@@ -2579,7 +2579,7 @@
         },
         "skills/learn/skills/testify/SKILL.md": {
           "mode": "100644",
-          "oid": "31a2c538cb8aeae56f8d796932ab94844b0a3166"
+          "oid": "d52eb636f47bd38342fa628d711c925c5768aa90"
         },
         "skills/learn/skills/testify/commands/help.md": {
           "mode": "100644",
@@ -2675,7 +2675,7 @@
         },
         "skills/scratch/SKILL.md": {
           "mode": "100644",
-          "oid": "2a64c1579b9792f24d652f91523b9974689221d1"
+          "oid": "1524e2e00b544310773fcf51502654fd0f08f63a"
         },
         "skills/sdlc/LICENSE": {
           "mode": "100644",
@@ -2683,7 +2683,7 @@
         },
         "skills/sdlc/SKILL.md": {
           "mode": "100644",
-          "oid": "ea9aa4e90818b8bb61eb991a7f3ec5a501dc9270"
+          "oid": "5eb8aaf0900b78a811abc9a91462128614600010"
         },
         "skills/sdlc/commands/claim.md": {
           "mode": "100644",
@@ -2803,7 +2803,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "58c7ff2be2d026d33b5a669418df0f6618c15ee4"
+          "oid": "592be437a1d3cc03471df596bc0ea6fcbd9850c9"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -2839,7 +2839,7 @@
         },
         "skills/sdlc/scripts/routing_inventory.py": {
           "mode": "100644",
-          "oid": "84bdf0bb080b0db56dd88e08c95d02d21b065689"
+          "oid": "3435c0afb1681cf5f55ddcbfcb114cd7a25671c0"
         },
         "skills/sdlc/scripts/run.py": {
           "mode": "100644",
@@ -2911,7 +2911,7 @@
         },
         "skills/tkstack-principles/SKILL.md": {
           "mode": "100644",
-          "oid": "89e6c7164be70e3c083196897c59af696269cfe8"
+          "oid": "c7bca9d82c895715aca894de4211801f27eb90fe"
         },
         "skills/tkstack-principles/commands/help.md": {
           "mode": "100644",
@@ -3003,7 +3003,7 @@
         },
         "skills/unslop/SKILL.md": {
           "mode": "100644",
-          "oid": "edb7f413edc9ce1784fd024c3802f6e9953e3f01"
+          "oid": "960129652991d9bc0a626e27385ae2d0e5c47b72"
         },
         "skills/unslop/catalog/seeds.json": {
           "mode": "100644",
@@ -3111,7 +3111,7 @@
         },
         "skills/web-performance/SKILL.md": {
           "mode": "100644",
-          "oid": "d52f726fc6723e947d3bcd2f301473879e813c89"
+          "oid": "73c1c099ad1602adf4d805d8457706bf40a846f9"
         },
         "skills/write/LICENSE": {
           "mode": "100644",
@@ -3119,7 +3119,7 @@
         },
         "skills/write/SKILL.md": {
           "mode": "100644",
-          "oid": "1cd4a47830f7bc94a7d813714deac2aa5965db59"
+          "oid": "d8ed0139e14687e16c3dfd27df25aeadd9ae24cb"
         },
         "skills/write/commands/help.md": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored the requirement to verify timeout recovery in Learn and to test timeout recovery where meaningful in codify, flowify, hookify, instructify, lintify, reusify, skillify, and testify. Mapped authoring and skills pages do not quote those sentences."
+      "reason": "Restored lost natural-language triggers in owned and Learn skill descriptions, rewrote Learn subskill commands to /learn <name> in the routing generator, regenerated the routing inventory, and synced marketplace descriptions. Mapped pages already document that invocation."
     }
   },
   "object_format": "sha1",

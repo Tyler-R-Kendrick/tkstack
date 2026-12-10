@@ -1,6 +1,6 @@
 ---
 name: hookify
-description: Turn an explicit rule or confirmed correction into a tool-event hook or workflow gate. Use for /hookify or blocking a tool behavior. Route source lint rules to lintify and keep evaluation separate from activation.
+description: Turn an explicit rule or confirmed correction into a tool-event hook or workflow gate. Use for /learn hookify, create a command hook, or prevent this tool behavior. Route source lint rules to lintify and keep evaluation separate from activation.
 license: MIT
 compatibility: "Python 3.11+ for the offline rule engine and replay. Bundled native adapter supports Claude Code PreToolUse and Stop command hooks; other harnesses require verified adapters. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

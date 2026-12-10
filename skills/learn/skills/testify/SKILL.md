@@ -1,6 +1,6 @@
 ---
 name: testify
-description: Add or improve a behavioral test for a concrete regression or boundary. Use for /learn testify, a failure simulation, or redundant-test review. Prefer types and existing checks, then the cheapest test that can catch the remaining fault.
+description: Add or improve a behavioral test for a concrete regression or boundary. Use for /learn testify, author a test, failure simulation, or redundant-test review. Prefer types and existing checks, then the cheapest test that can catch the remaining fault.
 license: MIT
 compatibility: "Python 3.11+ for the bundled Python CLI test generator. The typed command interface requires tkstack's managed command-schema runtime. Other test types use their native project tooling."
 metadata:

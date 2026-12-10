@@ -350,6 +350,15 @@ def _cell(text):
     return text.replace("|", "\\|")
 
 
+def learn_subskill_purpose(name, record):
+    """Learn mounts subskills as `/learn <name>`, not a bare `/<name>` command."""
+    purpose = record["purpose"]
+    mounted = record.get("placement") == "installed only through learn" or str(record.get("stack", "")).endswith(" subskill")
+    if not mounted:
+        return purpose
+    return re.sub(r"(?<![\w/])/" + re.escape(name) + r"\b", "/learn " + name, purpose)
+
+
 def render_inventory(skills, catalog):
     """Markdown for the marked region: stack overviews, then one row per skill."""
     order = list(catalog["stacks"])
@@ -376,7 +385,7 @@ def render_inventory(skills, catalog):
     for name, record in sorted(skills.items(), key=sort_key):
         entry = catalog["skills"][name]
         lines.append("| " + " | ".join(_cell(value) for value in (
-            f"`{name}`", record["stack"], record["purpose"], entry["strengths"], entry["phase"], record["placement"],
+            f"`{name}`", record["stack"], learn_subskill_purpose(name, record), entry["strengths"], entry["phase"], record["placement"],
         )) + " |")
     return "\n".join(lines) + "\n"
 

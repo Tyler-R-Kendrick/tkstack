@@ -1,6 +1,6 @@
 ---
 name: web-performance
-description: Improve a real page with Chrome Modern Web Guidance and agent-browser vitals in a bounded measured loop. Use for web performance work, or an SDLC web change that can affect loading or rendering.
+description: Improve a real page with Chrome Modern Web Guidance and agent-browser vitals in a bounded measured loop. Use for web performance optimization or an SDLC web implementation when loading or rendering can change.
 license: MIT
 compatibility: "Requires Node.js, agent-browser with a compatible browser, and the project's runnable web app. Modern Web Guidance is retrieved with its npm CLI."
 metadata:

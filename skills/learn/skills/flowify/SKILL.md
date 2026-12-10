@@ -1,6 +1,6 @@
 ---
 name: flowify
-description: Turn a demonstrated procedure into a reusable workflow in an existing DSL. Use for /flowify, MAF YAML, or Grok-style Rhai. Prefer deterministic bindings, explicit failure gates, and bounded concurrency.
+description: Turn a demonstrated procedure or explicit request into a workflow in an existing DSL. Use for /learn flowify, automate this workflow, MAF YAML, or Grok-style Rhai. Prefer deterministic bindings, explicit failure gates, and bounded concurrency.
 license: MIT
 compatibility: "Python 3.11+ for the offline authoring helper. MAF inspection needs PyYAML 6.x; native MAF or Grok/Rhai validation/execution requires its actual runtime. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

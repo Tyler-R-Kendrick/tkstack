@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Identify and correct AI slop in writing, code, tests, websites, images, video, and audio. Use for /unslop, grading, or a user-named slop pattern. Grade from artifact evidence and keep legitimate exceptions.
+description: Identify and correct AI slop in writing, code, tests, websites, images, video, and audio. Use for /unslop, output grading, anti-slop review, or a user-named slop pattern. Grade from artifact evidence and keep legitimate exceptions.
 license: MIT
 compatibility: "Python 3.11+ for the optional offline catalog helper. Visual and runtime review require tools that can inspect the actual artifacts. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

@@ -1,6 +1,6 @@
 ---
 name: write
-description: Draft a human-facing article, explanation, proposal, or narrative from supplied ideas or sources. Use for an argument or a collaborative writing session, not file writes, agent instructions, repository docs, or grading alone.
+description: Draft a human-facing article, explanation, proposal, or narrative from supplied ideas or sources. Use for drafting, shaping an argument, or a collaborative writing session, not file writes, agent instructions, repository docs, or grading alone.
 license: MIT
 compatibility: "Markdown only; no harness or model-provider dependency. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

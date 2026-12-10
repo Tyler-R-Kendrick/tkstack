@@ -1,6 +1,6 @@
 ---
 name: tkstack-principles
-description: Apply tkstack principles when designing, implementing, or reviewing code, skills, hooks, rules, workflows, or harness configuration. Prefer deterministic code, then narrow models or APIs, then agents. Design for bounded concurrency.
+description: Apply tkstack personal engineering principles when designing, implementing, or reviewing code, skills, hooks, rules, workflows, or harness configuration. Prefer deterministic code, narrow models or APIs, then agents. Design for bounded concurrency.
 license: MIT
 compatibility: "Markdown only; no provider, harness, or runtime dependency. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

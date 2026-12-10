@@ -1,6 +1,6 @@
 ---
 name: reusify
-description: Turn repeated code into a snippet, template, generator, module, or component. Use /reusify for one pattern and /reusify init to extract assets. Search existing assets first; three occurrences normally trigger extraction.
+description: Extract repeated code into a snippet, template, or generator. Use /learn reusify for a targeted pattern, repeated boilerplate, T4 templates, Roslyn generators, or shared components. /learn reusify init extracts assets after three occurrences.
 license: MIT
 compatibility: "Harness independent. Python 3.11+ for optional read-only catalog/evidence helpers. Actual generation, compilation, editor expansion, and package checks require their native engines. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

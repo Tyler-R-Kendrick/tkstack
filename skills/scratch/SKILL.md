@@ -1,6 +1,6 @@
 ---
 name: scratch
-description: Use an ignored, task-owned workspace for drafts, notes, and exploratory artifacts. Select when temporary material needs a place during a task, then keep requested results and remove only that task's files.
+description: Use an ignored, task-owned workspace for drafts, whiteboarding, notes, and exploratory artifacts. Select when temporary working material needs a place during a task, then keep requested results and remove only that task's files.
 license: MIT
 compatibility: "Any agent harness; TKstack's state helper requires Python 3.11+."
 metadata:

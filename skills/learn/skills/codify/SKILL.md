@@ -1,6 +1,6 @@
 ---
 name: codify
-description: Compile a prompt, Markdown procedure, or skill into a verified executable lock. Use for /codify, or so later runs execute code instead of reinterpreting Markdown. Reject stale inputs.
+description: Compile a prompt, Markdown procedure, or skill into a verified executable lock. Use for /learn codify, transpile this prompt, compile Markdown to code, or cache a procedure. Reject stale inputs.
 license: MIT
 compatibility: "Markdown command interfaces require the bundled hash-locked PyYAML/jsonschema environment. Python 3.11+ and a POSIX host for the compiler/runner. Pure Python workflows need no models or package install. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

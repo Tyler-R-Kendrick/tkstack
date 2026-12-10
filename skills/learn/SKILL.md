@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Learn from corrections, frustrations, outcomes, and .tkstack sessions. Use for /learn, repeated instructions, a rejected approach, consolidation, an audit, or codify, evalify, flowify, hookify, instructify, lintify, reusify, skillify, or testify.
+description: Learn from corrections, frustrations, outcomes, and sessions. Use for /learn, help, repeated instructions, rejected approach, session consolidation, report-only audits, or codify/evalify/flowify/hookify/instructify/lintify/reusify/skillify/testify.
 license: MIT
 compatibility: "Requires Python 3.11 or newer for the bundled helper. The steering format has no harness dependency. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

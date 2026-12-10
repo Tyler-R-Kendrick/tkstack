@@ -1,6 +1,6 @@
 ---
 name: sdlc
-description: Run the BDD/contract lifecycle, or a scoped plan, architecture, verification, review, delivery, or handoff. Invoke only for an explicit /sdlc or one of those modes. Full mode uses leased task DAGs, evidence review, and stacked PRs.
+description: Run the BDD/contract lifecycle, or scoped planning, architecture, verification, review, delivery, or handoff. Invoke only when the user explicitly asks for /sdlc or one of those modes. Full mode uses leased task DAGs, evidence review, stacked PRs.
 license: MIT
 compatibility: "Python 3.11+ with SQLite and Git for deterministic task coordination. Typed commands use the shared installed Codify command runtime. Full lifecycle requires actual delegation/PR capabilities and a reflink-capable filesystem for strict COW. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

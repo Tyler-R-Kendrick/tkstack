@@ -1,6 +1,6 @@
 ---
 name: investigate
-description: Explain how a system works, why a decision was made, an unfamiliar API, or the cause of a bug or slowdown. Use for source-grounded research and diagnosis. A diagnosis request alone does not authorize a fix.
+description: Explain how a system works, why a decision was made, an unfamiliar API, or the cause of a bug or slowdown. Use for source-grounded explanations, research, diagnosis, and captured-trace analysis. A diagnosis request alone does not authorize a fix.
 license: MIT
 compatibility: "Markdown guidance works in any harness. Use available repository, search, history, and runtime tools; unavailable sources remain gaps. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

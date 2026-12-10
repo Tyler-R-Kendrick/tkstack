@@ -1,6 +1,6 @@
 ---
 name: document
-description: Create or maintain source-grounded repository docs, a wiki, a glossary, an ADR, or a task handoff. Use for documentation and knowledge capture. Use instructify for agent policy, open-design for UI systems, and write for articles.
+description: Create or maintain source-grounded repository docs, a wiki, a glossary, an ADR, or a resumable task handoff. Use for documentation maintenance and knowledge capture. Use instructify for agent policy, open-design for UI, and write for articles.
 license: MIT
 compatibility: "Markdown and repository tools suffice. OpenWiki's real MCP lifecycle is optional and must be available before claiming its state/Claims guarantees. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

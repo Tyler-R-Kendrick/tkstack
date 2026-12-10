@@ -1,6 +1,6 @@
 ---
 name: instructify
-description: Create or update scoped agent instructions from an explicit preference or verified workflow. Use for /instructify, AGENTS.md or CLAUDE.md, or native instruction rules. Preview managed updates and preserve existing content.
+description: Create, adapt, audit, or update scoped agent instructions from an explicit preference or verified workflow. Use for /learn instructify, turn this into agent instructions, AGENTS.md or CLAUDE.md, or native instruction rules. Preview managed updates.
 license: MIT
 compatibility: "Python 3.11+ for the optional offline planner and writer. Portable instruction data; project-file adapters for AGENTS.md, CLAUDE.md, Cursor, and Copilot. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:

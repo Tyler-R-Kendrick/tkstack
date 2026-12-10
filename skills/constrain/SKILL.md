@@ -1,6 +1,6 @@
 ---
 name: constrain
-description: Enforce repository constraints when adding or reviewing tests, files, folders, or documentation. Use for test-value review, sparsity budgets, or low-value CI noise. Keep only tests with a distinct regression.
+description: Enforce repository constraints when adding or reviewing tests, files, folders, or documentation. Use for constrain, test-value review, sparsity budgets, or preventing low-value CI noise. Keep only tests with a distinct regression.
 license: MIT
 compatibility: Python 3.11+ and Git for the standalone checker. Python mutation experiments also require POSIX waitid and the separately installed locked Cosmic Ray tool. Typed commands use tkstack's shared runtime.
 metadata:
