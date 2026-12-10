@@ -445,8 +445,8 @@
           "oid": "a9b0ac87ba1c50c57e335b6de7791eb177a0b353"
         }
       },
-      "no_doc_impact": true,
-      "reason": "PyYAML pin moved to 6.0.4 in the codify and skillify command-schema locks. The version is recorded in command-definitions.md; mapped authoring docs do not cite package versions."
+      "no_doc_impact": false,
+      "reason": "Vendor re-sync; authoring docs unchanged."
     },
     "catalog": {
       "docs": {
@@ -456,15 +456,15 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "4bbb9d797f0b85f7657545c0ff649aad9751d623"
+          "oid": "ae3a3d0491ea4ff9cfef371b050bfd8fdce9cb72"
         },
         "docs/harnesses.md": {
           "mode": "100644",
-          "oid": "6f556ff757cea2c334e95e54421640f4b8c38a51"
+          "oid": "90d075bc8628b8837a9edcad510844e9a41d94c4"
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "97c97bc158d6ba1490254fe140c2a470bf1f8476"
+          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -476,7 +476,7 @@
         },
         "docs/t3code.md": {
           "mode": "100644",
-          "oid": "9411acdc5aa81d526e88e52f44f42caaee0c9d67"
+          "oid": "3b233ec9684249dbf491d07ddb8829a874f23589"
         }
       },
       "inputs": {
@@ -506,7 +506,11 @@
         },
         "integrations/latest.py": {
           "mode": "100644",
-          "oid": "1c83a8693e0c3caa40e7f1d7f07bac9dfc381153"
+          "oid": "056db62df9c0f12877878cea080dc31f4a6cdcf3"
+        },
+        "integrations/tokeneconomizer.py": {
+          "mode": "100644",
+          "oid": "d920b0cef18c6e96930d0309d5a03e1b7e7bfe23"
         },
         "integrations/vendor_sync.py": {
           "mode": "100644",
@@ -530,7 +534,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "docs/standards.md records full license-file hashes, unrecognized:<sha256>, update_lock, and fail-closed rollback."
+      "reason": "TokenEconomizer registration table and trust model."
     },
     "documentation": {
       "docs": {
@@ -550,7 +554,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "64d901db95126e6582f616c67364b04ab02a11ea"
+          "oid": "95b97e6c91b50beeacee0418252333a407e96291"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -699,7 +703,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "2a49ba2847b3c216cd4f0ee9b06afbf2acfa2cd9"
+          "oid": "9025c93f67834b7bef65756ee70dccf38e2d4c94"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -779,7 +783,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Vendor sync tests count upstream generations after sync and dry-run. The documentation pages are unchanged."
+      "reason": "Install review digest matches the suite."
     },
     "execution": {
       "docs": {
@@ -796,7 +800,6 @@
           "oid": "f37747bd3c5a757eed1106afb9c07ed40eb6a2ff"
         }
       },
-      "docs_refresh_reason": "Reviewed compact workflow inventories and web-performance routing alongside updated SDLC verification guidance",
       "inputs": {
         "src/runner.json": {
           "mode": "100644",
@@ -808,7 +811,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed current dotfiles installation, compatible runtime selection, update recovery, Pstack placement, host-bound evolution, and their documented commands after rebasing onto main."
+      "reason": "Vendor re-sync; execution docs unchanged."
     },
     "setup": {
       "docs": {
@@ -818,7 +821,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "4bbb9d797f0b85f7657545c0ff649aad9751d623"
+          "oid": "ae3a3d0491ea4ff9cfef371b050bfd8fdce9cb72"
         },
         "docs/bootstrap.md": {
           "mode": "100644",
@@ -826,7 +829,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "97c97bc158d6ba1490254fe140c2a470bf1f8476"
+          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -884,7 +887,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Statechart Lean extraction elaborates project Lean code and therefore executes project-controlled code; point it only at a trusted tree."
+      "reason": "TokenEconomizer registration table and trust model."
     },
     "skills": {
       "docs": {
@@ -894,7 +897,7 @@
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
-          "oid": "4bbb9d797f0b85f7657545c0ff649aad9751d623"
+          "oid": "ae3a3d0491ea4ff9cfef371b050bfd8fdce9cb72"
         },
         "docs/authoring.md": {
           "mode": "100644",
@@ -914,7 +917,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "97c97bc158d6ba1490254fe140c2a470bf1f8476"
+          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -3180,7 +3183,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "docs/standards.md records full license-file hashes, unrecognized:<sha256>, update_lock, and fail-closed rollback."
+      "reason": "TokenEconomizer registration table and trust model."
     }
   },
   "object_format": "sha1",

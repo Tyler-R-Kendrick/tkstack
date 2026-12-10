@@ -12,8 +12,22 @@
 | OpenCode | `.config/opencode/skills` at home, `.opencode/skills` in a project |
 | t3code | No skills directory. `./install.sh --harness t3code` installs the delegate harnesses' placements (`delegates.t3code`): `.claude/skills`, `.agents/skills`, `.cursor/skills` and `.cursor/rules`, `~/.copilot/skills` or `.github/skills`, and `.grok/skills`. |
 
-The personal, development and design profiles select named skills. The catalog profile enables the full source placement, vendored agents and Cursor rules. TKStack's Cursor steering rule accompanies each Cursor installation. Learn uses a generated host-facing index with a pointer to its canonical package; its authoring subcommands run through the mounted Learn interface. Codex user instructions honor CODEX_HOME; project and isolated home targets use their own paths.
+The personal, development, and design profiles select named skills. The catalog profile enables full source placement, vendored agents, and Cursor rules, and each Cursor install includes the steering rule. Learn ships a host index that points at its canonical package; authoring subcommands use the mounted Learn interface. Codex user instructions honor CODEX_HOME. Project and isolated homes use their own paths.
 
-Pstack alias and host compatibility details are in [bootstrap](bootstrap.md#pstack-in-codex).
+Pstack alias and host details: [bootstrap](bootstrap.md#pstack-in-codex).
 
-The installer checks link destinations and owned startup sections. Native Codex discovery is exercised in the release suite. Other hosts need their own reload/trust and activation checks. See [bootstrap](bootstrap.md) for personal versus team configuration, and [integrations](integrations.md) for MCP and hook readiness.
+The installer checks link destinations and owned startup sections. The release suite exercises native Codex discovery. Other hosts need their own reload, trust, and activation checks. See [bootstrap](bootstrap.md) for personal versus team setup and [integrations](integrations.md) for MCP and hook readiness.
+
+## TokenEconomizer
+
+| Harness | Registration |
+| --- | --- |
+| Claude Code | `claude plugin marketplace add <clone>` then `claude plugin install tokeneconomizer@tokeneconomizer` |
+| Codex | `codex plugin marketplace add <clone>` then `codex plugin add tokeneconomizer@tokeneconomizer`; a new revision repeats the add |
+| Cursor | `python <clone>/scripts/build_plugin.py --out ~/.cursor/plugins/local` on macOS and Linux; an existing or replaced directory stays |
+| Copilot | `copilot plugin marketplace add <clone>` then `copilot plugin install tokeneconomizer@tokeneconomizer` |
+| Grok | `grok plugin marketplace add <clone>` then `grok plugin install tokeneconomizer --trust` |
+| Kimi | Unsupported |
+| Muse | Unsupported |
+| opencode | Symlink `<clone>/plugin/opencode/tokeneconomizer.ts` to `~/.config/opencode/plugins/tokeneconomizer.ts` |
+| t3code | None. Inherits Claude Code, Codex, Grok, or opencode. |
