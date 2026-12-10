@@ -30,13 +30,10 @@ When the host exposes no request timeout/cancellation, record that gap rather
 than claiming the server or request is bounded.
 
 When `.constrain/config.json` supplies `execution.max_jobs` and
-`execution.max_timeout_minutes`, ordinary jobs and reusable-workflow calls are
-each capped by that same `max_jobs` value. The number is not raised. Two
-ordinary jobs, or two reusable calls, still fail `execution.job-budget`. One of
-each is allowed, which is how a sync job can call the skill workflow. Ordinary
-jobs still need a literal positive timeout within the limit. A reusable call
-has no local timeout and stays a provider-side check. Matrix expansion,
-transitive reusable workflows, shell commands, cost and actual runtime are not
-inferred by this adapter. Capture real
+`execution.max_timeout_minutes`, the GitHub YAML adapter rejects workflows over
+the job budget and ordinary jobs without a literal positive timeout within the
+limit. Reusable workflow jobs have no local timeout field and remain a separate
+provider-side check. Matrix expansion, transitive reusable workflows, shell
+commands, cost and actual runtime are not inferred by this adapter. Capture real
 runner traces before claiming a speedup. Use appropriate smaller tests locally
 and run required integration checks once before delivery.

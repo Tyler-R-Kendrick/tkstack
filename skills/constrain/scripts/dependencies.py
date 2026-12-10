@@ -139,10 +139,8 @@ def inspect(snapshot, execution=None):
             if jobs is not None:
                 if not isinstance(jobs, dict):
                     raise ValueError('Workflow jobs must be a mapping: ' + name)
-                if execution:
-                    ordinary = sum(1 for value in jobs.values() if not (isinstance(value, dict) and 'uses' in value))
-                    if ordinary > execution['max_jobs'] or len(jobs) - ordinary > execution['max_jobs']:
-                        fail('execution.job-budget', name, 'Workflow exceeds the configured job budget.')
+                if execution and len(jobs) > execution['max_jobs']:
+                    fail('execution.job-budget', name, 'Workflow exceeds the configured job budget.')
                 for job, value in jobs.items():
                     if not isinstance(value, dict):
                         raise ValueError('Workflow job must be a mapping: ' + name)

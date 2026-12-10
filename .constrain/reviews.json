@@ -51,9 +51,9 @@
     "overlap": "Boundary coercion and routing cases are not repeated as whole skill workflows; compiler freeze invariants remain in test_codify."
   },
   "tests/test_constrain.py": {
-    "sha256": "94f53d319ecb4e86dff8b7530b6539ee4dddb1e234faca9ece296066398d1ecd",
+    "sha256": "6109ce788f2c92c49cb903b39063028622a04c818888174d474753704f33e0a3",
     "risk": "A constraint gate could admit noise, stale staged approval or oversized ignored build outputs. Mutation evidence could misclassify harness errors or deadlines as behavioral detection, or mutate the original checkout.",
-    "oracle": "Invoke the real CLI against isolated Git snapshots, known-bad/good tests, exact exceptions, symlinks and deployment byte/growth boundaries. Distinct fixture and decorator contexts remain valid while renamed same-context duplicate bodies fail. Exercise bounded mutation on a clean Git fixture, including locked Cosmic Ray; distinguish assertion failures, passing cells, invalid mutations, test errors, failed baselines, a timeout receipt during engine setup, malformed plan versions, source drift and timeouts, verify snapshot Git discovery isolation, ordinary descendant cleanup after both timeouts and successful leaders and never overwrite receipts. Jobs are split.",
+    "oracle": "Invoke the real CLI against isolated Git snapshots, known-bad/good tests, exact exceptions, symlinks and deployment byte/growth boundaries. Distinct fixture and decorator contexts remain valid while renamed same-context duplicate bodies fail. Exercise bounded mutation on a clean Git fixture, including opt-in locked Cosmic Ray; distinguish assertion failures, passing cells, invalid mutations, test errors, failed baselines, a retained timeout receipt during engine setup, malformed plan versions, source drift and timeouts, verify snapshot Git discovery isolation, ordinary descendant cleanup after both timeouts and successful leaders and never overwrite receipts.",
     "kinds": [
       "contract",
       "simulation"

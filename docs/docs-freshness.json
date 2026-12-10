@@ -558,7 +558,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "ad70bf7bfbff4ffbaf8acf9b27c77c6ca6c6d920"
+          "oid": "ca93948da4ae38d3911ad850d1b631aef7f2a98c"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -603,7 +603,7 @@
         },
         "tests/test_constrain.py": {
           "mode": "100644",
-          "oid": "cc4eecbe35749f43d07ce52e7627d0e724d5c828"
+          "oid": "ca802f114f4bb8045cbd83c241fc7ff3037885f9"
         },
         "tests/test_docs_hooks.py": {
           "mode": "100644",
@@ -787,7 +787,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Reviewed lock refresh. Pages unchanged."
+      "reason": "Restored one-job review. Pages unchanged."
     },
     "execution": {
       "docs": {
@@ -1195,7 +1195,7 @@
         },
         "skills/constrain/references/execution-budgets.md": {
           "mode": "100644",
-          "oid": "9ca17d86c02d8d08e6e9f1f05e63b2101678fad1"
+          "oid": "4b58b0ee8938949f6589eeebd5d4ecc230fe9d13"
         },
         "skills/constrain/references/execution.md": {
           "mode": "100644",
@@ -1239,7 +1239,7 @@
         },
         "skills/constrain/scripts/dependencies.py": {
           "mode": "100644",
-          "oid": "902f23d54b0da1f56b91d16f2f0eae9076a85724"
+          "oid": "dac9709ce66a72c4874f1940011d4b32f762292f"
         },
         "skills/constrain/scripts/git_snapshot.py": {
           "mode": "100644",
@@ -1248,10 +1248,6 @@
         "skills/constrain/scripts/json_contract.py": {
           "mode": "100644",
           "oid": "7b12683b116ee4368438b1cffd77cf7c5d504954"
-        },
-        "skills/constrain/scripts/lock-runtime.json": {
-          "mode": "100644",
-          "oid": "31602f45fa19447981fb5946491051fbfb0b0df2"
         },
         "skills/constrain/scripts/mutate.py": {
           "mode": "100644",
@@ -1279,7 +1275,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "8afed7c9ac5e42cf1c557f9569562f9672f4c0d6"
+          "oid": "cf349d3d02288615cace0afb3339b71fd2ea154f"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -3195,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "max_jobs caps each job class. Skill docs unchanged."
+      "reason": "One job per workflow. Skill docs unchanged."
     }
   },
   "object_format": "sha1",
