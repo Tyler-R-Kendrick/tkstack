@@ -14,7 +14,7 @@ companion skills Pstack references.
 
 | Source | Pinned revision | Skills | Snapshot files |
 | --- | --- | ---: | ---: |
-| Pstack 0.15.51 | `688d288e21005376939854000797bc10a8930d48` | 60 | 643 |
+| Pstack 0.15.51 | `86f7cdeff476dad1196e2edc7137488e68b97788` | 60 | 643 |
 | Cursor Team Kit 1.2.0 | `74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12` | 18 | 29 |
 | Tstack | `1a1d7b076a633d31a33b2f3b984b7f9a9351246d` | 10 | 17 |
 | Matt Pocock 1.3.2 | `1fffdf0c54d934d4cde43044cdf7477ec5284dfd` | 40 | 189 |

@@ -922,7 +922,7 @@
         },
         "docs/lintify.md": {
           "mode": "100644",
-          "oid": "c5799a99fd165002131075c456978e5699d1867c"
+          "oid": "a585708cb625e847441808faff20f26cb792a18f"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -3032,7 +3032,7 @@
         },
         "skills/unslop/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "43e26fe03841bc5ca22b9a559b76102e5393c980"
+          "oid": "fc4d479001999aaa7275277132093848e4a45314"
         },
         "skills/unslop/references/execution.md": {
           "mode": "100644",
@@ -3052,7 +3052,7 @@
         },
         "skills/unslop/references/research.md": {
           "mode": "100644",
-          "oid": "11542f75bab0713ff890bfdd4b7c300f6ee216d2"
+          "oid": "726b47cc1a0e9a8c939268660a7133855e89dab8"
         },
         "skills/unslop/references/storage.md": {
           "mode": "100644",
@@ -3092,7 +3092,7 @@
         },
         "skills/unslop/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "e958922f55d5269ae1269c7cd69f54338a306c62"
+          "oid": "4e43a7fd597aa2acc6de5a5a572f30acda17de3e"
         },
         "skills/web-performance/LICENSE": {
           "mode": "100644",
@@ -3179,8 +3179,8 @@
           "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
         }
       },
-      "no_doc_impact": true,
-      "reason": "The Copier example README now says 9.19.1, matching the pin already recorded in docs/reusify.md. The reusify workflow lock snapshot was refreshed to that text."
+      "no_doc_impact": false,
+      "reason": "Recorded the re-synced pstack and impeccable revisions, and kept ESLint at 9.39.5 because 10.x rejects the template RuleTester type property."
     }
   },
   "object_format": "sha1",

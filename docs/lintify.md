@@ -41,6 +41,7 @@ publication, hooks, broad autofixes, and scheduling remain separate operations.
 Ignored receipts live under `.tkstack/evidence/lintify/`:
 
 - Real **ESLint 9.39.5** RuleTester cases and CLI good/bad diagnostics/exits.
+  ESLint 10.x is not pinned: the template's RuleTester errors set a `type` property that 10.x rejects.
   Its sample requires a static literal reason in a direct `auditEvent` call.
   It is a syntactic contract, without binding identity or reason-quality claims.
 - **Lintbook source inspection only.** No compatible binary was available;
