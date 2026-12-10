@@ -482,7 +482,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "14b11acafb18bed6c36df806f7e1b61ceb19f965"
+          "oid": "7780df8296de8bf628ab28f60a8ae9333c1f8598"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -538,7 +538,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened the scratch and web-performance skill indexes. Mapped catalog and skills pages already name those packages and do not quote the shortened descriptions."
+      "reason": "Tightened document, write, investigate, and unslop indexes and refreshed the version-1 locks that snapshot those SKILL.md files. Mapped pages already name the packages and do not quote the shortened descriptions."
     },
     "documentation": {
       "docs": {
@@ -1283,7 +1283,7 @@
         },
         "skills/document/SKILL.md": {
           "mode": "100644",
-          "oid": "d4ef8acc4d3ecec67a2768ed9a255ec3b2fad433"
+          "oid": "b83b224145b363c20287ace697f8552e699f87a0"
         },
         "skills/document/commands/help.md": {
           "mode": "100644",
@@ -1355,7 +1355,7 @@
         },
         "skills/document/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "a5125b8b15698ece241d1296ee9607fd2ea93c7a"
+          "oid": "9baec22b565a72c7cddff3808fa2a415c1593881"
         },
         "skills/hill-climb/LICENSE": {
           "mode": "100644",
@@ -1583,7 +1583,7 @@
         },
         "skills/investigate/SKILL.md": {
           "mode": "100644",
-          "oid": "a7a933723503c099c6fd219260da376913f0fe7f"
+          "oid": "949bfe064faa455a98dca333d09064bcf1380fd1"
         },
         "skills/investigate/commands/help.md": {
           "mode": "100644",
@@ -1655,7 +1655,7 @@
         },
         "skills/investigate/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "96bf016533bf8ebefab67b3007091d7aa604b655"
+          "oid": "870232eb6facc5f444ec0b9ccb4025647c2d9d64"
         },
         "skills/learn/LICENSE": {
           "mode": "100644",
@@ -2803,7 +2803,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "48281dc115b87b57dbcf827fc83a30c16b8b75ee"
+          "oid": "f291a2bdb9c86e08084df526b22229645b203f8f"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -3003,7 +3003,7 @@
         },
         "skills/unslop/SKILL.md": {
           "mode": "100644",
-          "oid": "9b10b4d4777217ec663871a643a54ef72551429b"
+          "oid": "edb7f413edc9ce1784fd024c3802f6e9953e3f01"
         },
         "skills/unslop/catalog/seeds.json": {
           "mode": "100644",
@@ -3103,7 +3103,7 @@
         },
         "skills/unslop/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "4e43a7fd597aa2acc6de5a5a572f30acda17de3e"
+          "oid": "b804b0b33e590a5053ef994d5f566dad2a97f689"
         },
         "skills/web-performance/LICENSE": {
           "mode": "100644",
@@ -3119,7 +3119,7 @@
         },
         "skills/write/SKILL.md": {
           "mode": "100644",
-          "oid": "6224ce00c39e74a84d700fe054d65076d2d2eddd"
+          "oid": "1cd4a47830f7bc94a7d813714deac2aa5965db59"
         },
         "skills/write/commands/help.md": {
           "mode": "100644",
@@ -3187,11 +3187,11 @@
         },
         "skills/write/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
+          "oid": "551de8199f4340ab87153d1824b13c951407e901"
         }
       },
       "no_doc_impact": true,
-      "reason": "Tightened the scratch and web-performance skill indexes. Mapped catalog and skills pages already name those packages and do not quote the shortened descriptions."
+      "reason": "Tightened document, write, investigate, and unslop indexes and refreshed the version-1 locks that snapshot those SKILL.md files. Mapped pages already name the packages and do not quote the shortened descriptions."
     }
   },
   "object_format": "sha1",
