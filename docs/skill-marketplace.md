@@ -12,7 +12,7 @@ installing `learn@tkstack` installs its subskills as `/learn <name>`.
 | Engineering | `tkstack-principles`, `investigate`, `sdlc` |
 | Learning and authoring | `learn`, `skillify`, `codify`, `reusify`, `lintify`, `testify`, `evalify`, `hookify`, `instructify`, `flowify` |
 | Quality and optimization | `unslop`, `hill-climb`, `web-performance`, `constrain` |
-| Knowledge and writing | `document`, `write` |
+| Knowledge and writing | `document`, `write`, `scratch` |
 | Design, media, context | `open-design`, `fal-ai`, `headroom`, `rtk` |
 
 The checkout is also one [Agent Plugins 1.0](https://agent-plugins.org/specification)
@@ -26,7 +26,7 @@ The entrypoint carries purpose, triggers, the execution spine, boundaries, and
 condition-to-reference pointers. Detailed procedures and provenance live under
 `references/`; templates and scripts stay local to the selected package.
 
-Install one published package with the skills CLI. `skills` 1.7.6 `--help`
+Install one published package with the skills CLI. `skills` 1.10.1 `--help`
 shows `add <package>` as `owner/repo` (for example `vercel-labs/agent-skills`)
 and `--skill` as the SKILL.md name:
 
@@ -35,19 +35,21 @@ npx skills add Tyler-R-Kendrick/tkstack --skill investigate
 ```
 
 The `investigate` package's tree path is `skills/investigate`. This command
-names that manifest package and path. `--list` on skills 1.7.6 resolves the
-source to `https://github.com/Tyler-R-Kendrick/tkstack.git`
-(`skills/investigate`) and finds one skill named `investigate`:
+names that manifest package and path. `skills` 1.10.1 `--list` (`-l`) lists
+skills in the repository and does not install them. It resolves the source to
+`https://github.com/Tyler-R-Kendrick/tkstack.git` (`skills/investigate`) and
+finds one skill named `investigate`:
 
 ```sh
-npx skills add Tyler-R-Kendrick/tkstack/skills/investigate
+npx skills add Tyler-R-Kendrick/tkstack/skills/investigate --list
 ```
 
-Other real packages are `document`
+Other real packages are `constrain` (`skills/constrain`), `document`
 (`skills/document`), `write` (`skills/write`), `fal-ai`
 (`.agents/skills/fal-ai`), `headroom` (`.agents/skills/headroom`),
 `hill-climb` (`skills/hill-climb`), `web-performance` (`skills/web-performance`), `learn` (`skills/learn`), `open-design`
-(`.agents/skills/open-design`), `rtk` (`.agents/skills/rtk`), `sdlc`
+(`.agents/skills/open-design`), `rtk` (`.agents/skills/rtk`), `scratch`
+(`skills/scratch`), `sdlc`
 (`skills/sdlc`), `tkstack-principles` (`skills/tkstack-principles`), and
 `unslop` (`skills/unslop`). From a local checkout, replace the GitHub source
 with the same relative path, for example `./skills/investigate`.
@@ -67,10 +69,12 @@ instructions; they do not claim a remote revision contains local uncommitted
 changes.
 
 Use a single installation route for a package to avoid duplicate names.
-The catalog profile installs the full placement. Omit the profile option for the small personal selection:
+Omit `--profile`, or pass `--profile catalog`, for the full placement. Pass
+`--profile personal` for the smaller personal set. `--profile development` and
+`--profile design` select those named sets. A saved explicit profile is retained.
 
 ```sh
-python3 scripts/install.py --target /path/to/project --profile catalog
+python3 scripts/install.py --target /path/to/project --profile personal
 ```
 
 Standalone packages cannot assume sibling skills or vendor trees exist. Guidance is portable; actual helpers, models, native adapters,

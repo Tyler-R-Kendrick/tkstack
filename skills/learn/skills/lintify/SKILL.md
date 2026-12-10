@@ -1,11 +1,11 @@
 ---
 name: lintify
-description: Create, adapt, or configure a rule for a real CLI linter from an explicit standard or correction. Use for /lintify, turn this into a lint rule, enforce this with a linter, or author a Markdown prompt rule. Reuse native checks first, compile Markdown intent into deterministic rules when possible, and use semantic model-based linting only for residual judgment.
+description: Create or adapt a real CLI lint rule from an explicit standard or correction. Use for /learn lintify, turn this into a lint rule, enforce this with a linter, or author a Markdown prompt rule. Reuse native rules first.
 license: MIT
 compatibility: "Harness independent. Python 3.11+ for the optional example scaffolder. Native validation requires the selected CLI/runtime; semantic review stays with the invoking agent. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Lintify
@@ -25,11 +25,7 @@ Tool: `.tkstack/tkstack skills lintify -- <command>`. Omit the command for deter
 `model` reads the explicit contract; `verify` checks retained facts/evidence. Native commands execute existing code. Residual semantic decisions use the focused procedures below; a recorded review is not an independently authenticated judgment.
 <!-- tkstack:execution:end -->
 
-Semantic work stays with the invoking agent in its current conversation, model
-and harness. Do not select another model or provider or launch another agent
-harness. Deterministic local tools may support the current agent's work.
-
-
+Keep semantic work in this conversation, model, and harness. Do not select another model or provider or launch another agent harness. Use deterministic local tools for the current agent's work.
 
 Turn the stated standard into a versioned lint rule, native CLI configuration,
 meaningful fixtures, and a reproducible command. A rule may be executable code,
@@ -65,7 +61,4 @@ belongs in `hookify`; reusable procedures in `skillify`; policy context in
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
 
-When creating or running workflows, use finite default deadlines for supported
-operations and an outer bound; retain elapsed time and timeout outcomes. Test
-timeout recovery where meaningful. A deadline is not a performance SLO, and an
-unsupported host timeout or uncertain remote effect must remain explicit.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time and timeout outcomes. Test timeout recovery where meaningful. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.

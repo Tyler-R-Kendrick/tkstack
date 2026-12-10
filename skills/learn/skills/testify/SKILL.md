@@ -1,18 +1,16 @@
 ---
 name: testify
-description: Create or improve a high-value behavioral test for a concrete regression or boundary contract. Use for /learn testify, author a test, add a failure simulation, or evaluate redundant tests. Prefer static types and existing checks where they enforce the invariant; select the cheapest independent test that can detect the remaining fault.
+description: Add or improve a behavioral test for a concrete regression or boundary. Use for /learn testify, author a test, failure simulation, or redundant-test review. Prefer types and existing checks, then the cheapest test that can catch the remaining fault.
 license: MIT
 compatibility: "Python 3.11+ for the bundled Python CLI test generator. The typed command interface requires tkstack's managed command-schema runtime. Other test types use their native project tooling."
 metadata:
   author: Tyler Kendrick
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Testify
 
-Semantic work stays with the invoking agent in its current conversation, model
-and harness. Do not select another model or provider or launch another agent
-harness. Deterministic local tools may support the current agent's work.
+Keep semantic work in this conversation, model, and harness. Do not select another model or provider or launch another agent harness. Use deterministic local tools for the current agent's work.
 
 
 For `/learn testify`, first read [test selection](references/selection.md). Identify
@@ -45,7 +43,4 @@ A recorded review is not an independently authenticated assessment or proof
 that a test is sensitive to faults. Use Constrain for the repository policy;
 use Lintify for a static artifact rule and Hookify for a precise tool-event gate.
 
-When creating or running workflows, use finite default deadlines for supported
-operations and an outer bound; retain elapsed time and timeout outcomes. Test
-timeout recovery where meaningful. A deadline is not a performance SLO, and an
-unsupported host timeout or uncertain remote effect must remain explicit.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time and timeout outcomes. Test timeout recovery where meaningful. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.

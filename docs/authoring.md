@@ -16,7 +16,7 @@ elapsed-time evidence, timeout and recovery behavior for its supported work.
 Keep deadline ceilings separate from workload-based performance benchmarks;
 report when an MCP host or remote provider cannot enforce cancellation.
 
-Use `/codify <prompt-or-markdown>` to lower a procedure once into native code
+Use `/learn codify <prompt-or-markdown>` to lower a procedure once into native code
 and freeze a verified executable lock. It owns the shared workflow templates,
 and compiler/runner extracted from Skillify.
 Skillify consumes its generated standalone release for skill packaging. Future
@@ -25,7 +25,7 @@ rebuild or interpret prose. See [Codify](codify.md).
 
 ## Skillify
 
-Use `/skillify <workflow>` or `$skillify` to turn an explicit request or
+Use `/learn skillify <workflow>` or `$learn skillify` to turn an explicit request or
 demonstrated procedure into an executable workflow in a portable skill's
 `scripts/`. The skill is an intermediary code-mode prompt and invocation index,
 not the main executable. It also supports adapting a
@@ -57,13 +57,13 @@ launch another model or harness.
 
 ## Reusify
 
-Use `/reusify <pattern>` or `$reusify` for reusable code assets. Look up existing
+Use `/learn reusify <pattern>` or `$learn reusify` for reusable code assets. Look up existing
 assets first. At three verified occurrences, or before a requested third use,
 create/use the smallest appropriate template, snippet, native generator,
 module/library, or component. Preserve real variation and the current scope;
 an audit request does not authorize an unrelated refactor.
 
-Use `/reusify init [scope]` to extract and register actual code-production
+Use `/learn reusify init [scope]` to extract and register actual code-production
 assets across a codebase, including snippets, templates, macros, generators,
 and shared code. Ordinary init implements eligible extractions and applicable
 migrations; explicit preview stays read-only. Later uses invoke native engines
@@ -83,7 +83,7 @@ incremental generation, shared-code boundaries, migration, and proof. See
 
 ## Lintify
 
-Use `/lintify <standard>` or `$lintify` to produce a native CLI rule/config,
+Use `/learn lintify <standard>` or `$learn lintify` to produce a native CLI rule/config,
 scoped diagnostics, meaningful fixtures, and a verified invocation. Reuse the
 project's linter and existing rules first. Markdown can describe deterministic
 compiled checks with lintbook. The invoking agent handles residual semantic review.
@@ -103,7 +103,7 @@ runtime requirements, source versions, and exact evidence boundaries.
 
 ## Hookify
 
-Use `/hookify <explicit rule>` or `$hookify` to turn a confirmed instruction
+Use `/learn hookify <explicit rule>` or `$learn hookify` to turn a confirmed instruction
 into a testable guard. The skill first determines whether a linter, type,
 contract, CI gate, or native permission can enforce the invariant directly.
 The bundled engine supports literal typed predicates, warn/block actions,
@@ -141,7 +141,7 @@ after a working registration exists.
 
 ## Instructify
 
-Use `/instructify <expectation>` or `$instructify` to create, adapt, update,
+Use `/learn instructify <expectation>` or `$learn instructify` to create, adapt, update,
 audit, or remove scoped agent instructions. It places stable working context
 in instruction files, routes procedures to `skillify`, routes mechanical
 enforcement to code/`hookify`, and preserves correction history through `learn`.
@@ -186,7 +186,7 @@ behavior, not native loading or model compliance.
 
 ## Flowify
 
-Use `/flowify <procedure>` or `$flowify` to create a reusable executable workflow
+Use `/learn flowify <procedure>` or `$learn flowify` to create a reusable executable workflow
 using a real DSL and runtime. MAF YAML is the default for tool/code workflows;
 Grok's Rust engine uses Rhai with host-specific functions. The skill preserves
 an existing suitable project engine instead of forcing a new schema.

@@ -1,11 +1,11 @@
 ---
 name: reusify
-description: Turn repeated code into reusable snippets, templates, macros, code generators, modules, libraries, or components. Use /reusify init to bootstrap deterministic code production from an existing codebase, or /reusify for a targeted pattern, repeated boilerplate, T4-style templates, Roslyn incremental generators, or shared components. Find and use existing assets before deriving another implementation; three occurrences or an upcoming third normally trigger extraction.
+description: Extract a snippet, template, or generator. Use /learn reusify for a targeted pattern, boilerplate, or T4/Roslyn. Three verified occurrences or a requested third use normally trigger extraction; explicit init or asset requests can start earlier.
 license: MIT
 compatibility: "Harness independent. Python 3.11+ for optional read-only catalog/evidence helpers. Actual generation, compilation, editor expansion, and package checks require their native engines. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Reusify
@@ -27,11 +27,7 @@ Tool: `.tkstack/tkstack skills reusify -- <command>`. Omit the command for deter
 `model` reads the explicit contract; `verify` checks retained facts/evidence. Native commands execute existing code. Residual semantic decisions use the focused procedures below; a recorded review is not an independently authenticated judgment.
 <!-- tkstack:execution:end -->
 
-Semantic work stays with the invoking agent in its current conversation, model
-and harness. Do not select another model or provider or launch another agent
-harness. Deterministic local tools may support the current agent's work.
-
-
+Keep semantic work in this conversation, model, and harness. Do not select another model or provider or launch another agent harness. Use deterministic local tools for the current agent's work.
 
 Produce future code by invoking canonical assets with explicit inputs. This
 page indexes the optional skill commands and references; load only the branch
@@ -39,8 +35,8 @@ and prerequisites the request needs. An omitted subcommand stays valid.
 
 | Command / topic | Read before acting |
 | --- | --- |
-| `/reusify [request]`: target a pattern or reuse a suitable existing asset | [Reuse procedure](references/authoring.md) |
-| `/reusify init [scope]`: extract and register code-production assets from a codebase | [Init workflow](references/init.md) |
+| `/learn reusify [request]`: target a pattern or reuse a suitable existing asset | [Reuse procedure](references/authoring.md) |
+| `/learn reusify init [scope]`: extract and register code-production assets from a codebase | [Init workflow](references/init.md) |
 | `init` scope, asset kinds, limits, and preview behavior | [Init inputs and parameters](references/init.md#inputs-and-parameters) |
 | T4-style templates or native project generators | [Templates and generators](references/templates.md) |
 | Roslyn compiler-integrated generation | [Incremental generators](references/incremental-generators.md) |
@@ -51,8 +47,8 @@ and prerequisites the request needs. An omitted subcommand stays valid.
 | Attribution and native execution limits | [Sources](references/sources.md) |
 
 Search existing assets first. Three verified occurrences or a requested third
-use trigger the smallest fitting extraction; an explicit `init` or asset request
-can act earlier. Preserve legitimate variation, caller behavior, and user scope.
+use normally trigger the smallest fitting extraction; an explicit `init` or
+asset request can start earlier. Preserve legitimate variation, caller behavior, and user scope.
 Audit/preview stays read-only. Counts do not prove semantic equivalence.
 
 Use native engines and deterministic code for repeated production; reserve
@@ -63,7 +59,4 @@ mechanism routing. Installation alone does not run initialization.
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
 
-When creating or running workflows, use finite default deadlines for supported
-operations and an outer bound; retain elapsed time and timeout outcomes. Test
-timeout recovery where meaningful. A deadline is not a performance SLO, and an
-unsupported host timeout or uncertain remote effect must remain explicit.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time and timeout outcomes. Test timeout recovery where meaningful. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.

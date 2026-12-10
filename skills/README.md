@@ -13,9 +13,10 @@ A package can ship complete subskills at `<name>/skills/<subskill>/`, each with
 its own `SKILL.md`, `commands/`, `scripts/`, `references/`, license, and lock.
 Subskills install and publish only inside their parent, which mounts each one as
 a subcommand: list them in the parent contract's `subskills` map and run
-Skillify normalize to generate `commands/<subskill>.md`. Learn packages the seven
-___ify skills this way (`/learn skillify ...`, or
-`python3 src/tkstack.py skills learn -- skillify ...`).
+Skillify normalize to generate `commands/<subskill>.md`. Learn packages nine
+authoring skills this way (`/learn skillify ...`, or
+`python3 src/tkstack.py skills learn -- skillify ...`): codify, evalify,
+flowify, hookify, instructify, lintify, reusify, skillify, and testify.
 
 Keep upstream edits out of this directory and out of `vendor/`. Configure a
 name collision in `skills/skills.json`; the installer generates the adapted

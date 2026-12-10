@@ -1,6 +1,6 @@
 # Executable workflow authoring
 
-Use `/flowify <procedure>` or `$flowify` to create a reusable executable workflow.
+Use `/learn flowify <procedure>` or `$learn flowify` to create a reusable executable workflow.
 The canonical package is [`skills/learn/skills/flowify`](../skills/learn/skills/flowify/SKILL.md), installed
 with Learn into every selected harness and listed in the root marketplace.
 

@@ -33,13 +33,14 @@ The last command checks the destination, its saved profile, managed paths and st
 
 | Choose | Use |
 | --- | --- |
-| Default catalog | Fresh installs use `--profile catalog`, with current upstream tools. |
-| Smaller personal set | Choose `--profile personal` for Constrain, Investigate, Learn and TKStack Principles. |
-| Authoring and delivery | `--profile development` adds SDLC, writing, documentation, quality review and measured experiments. Invoke Testify, Evalify and other authoring commands through Learn. |
-| Design and media | `--profile design` selects supported design packages for the chosen hosts. |
-| Full inventory | `--profile catalog` applies source-specific upstream placement, agents and Cursor rules. |
+| Default catalog | Omit `--profile`, or pass `--profile catalog`, for current upstream tools, source placement, agents, and Cursor rules. |
+| Smaller personal set | `--profile personal`: Constrain, Investigate, Learn, Scratch, and TKStack Principles. |
+| Authoring and delivery | `--profile development` adds SDLC, writing, documentation, quality review, web performance, and measured experiments. Invoke Testify, Evalify, and the other authoring commands through Learn. |
+| Design and media | `--profile design` selects the supported design packages for the chosen hosts. |
 | One package | Use the [Claude marketplace or skills CLI](docs/skill-marketplace.md). |
 | Optional integrations | See [runtime requirements and probes](docs/integrations.md). |
+
+A later run keeps a saved explicit profile until you pass `--profile` again.
 
 For VS Code dotfiles, set `dotfiles.repository` to `Tyler-R-Kendrick/tkstack`, `dotfiles.targetPath` to `~/.local/share/tkstack` and `dotfiles.installCommand` to `install.sh`. This is a personal installation. A team's devcontainer can call the external checkout's installer with an explicit workspace target. This repository's own devcontainer is a maintainer environment.
 
@@ -56,15 +57,9 @@ experiment arms and paired evaluations. See [measured improvement loops](docs/hi
 for execution and isolation limits.
 
 Constrain's [test-value review](skills/constrain/references/tests.md) ranks
-tests by risk and evidence, checks overlap across the test pyramid, and compares
-fault detection and cost before pruning. Its checker inventories supported tests
-and enforces configured rules. A separate bounded mutation command runs selected
-Python faults against individual unittest cases in isolated Git snapshots. Review
-the resulting failures and costs before deciding whether a test can be pruned;
-neither a checker pass nor a mutation count proves test value.
-The review also incorporates UB Mode's function-risk, mutation and duplication
-signals, with their measurement limits and tool side effects made explicit.
-Executed TKStack operations use a bounded runner and retain local timing records;
+tests by risk and evidence before pruning. A checker pass or a mutation count
+does not prove test value. Follow [Constrain](skills/constrain/SKILL.md).
+Executed TKStack operations use a bounded runner and retain local timing records.
 MCP calls in other hosts need their own deadline and tracing configuration.
 
 ## Maintain TKStack

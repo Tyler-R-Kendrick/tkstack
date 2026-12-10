@@ -1,6 +1,6 @@
 # Lintify
 
-Use `/lintify <standard>` or `$lintify` to create or configure a native CLI lint
+Use `/learn lintify <standard>` or `$learn lintify` to create or configure a native CLI lint
 rule. The portable [package](../skills/learn/skills/lintify/SKILL.md) contains authoring and
 validation procedures, conditional Markdown references, and isolated examples.
 

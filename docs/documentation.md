@@ -16,6 +16,7 @@ python3 src/check_docs.py check
 ```
 
 The policy in `docs/docs-policy.json` maps source paths to documentation owners.
+The catalog area includes `docs/skill-marketplace.md`.
 The error identifies affected areas and pages. Compare the source change to
 those pages, update actual instructions/examples, and verify relevant commands.
 `render` updates only the README's install block from `PYTHON_VERSION` in
@@ -50,14 +51,13 @@ requires reviewing all areas. Saved history remains in normal Git history.
 - Local inline Markdown links in README, glossary, and `docs/` point to files/directories in the same snapshot.
 - New/deleted/renamed matched sources are detected, independent of timestamps.
 
-The installer-owned steering block in root `AGENTS.md` is normalized for both
-worktree and index fingerprints to accommodate legacy checkout-specific paths.
-Self-project setup now emits portable relative pointers and a repository owner
-marker; external project/home targets retain checkout-specific ownership.
-Authored instructions outside that block are checked normally; renderer changes
-are covered by the mapped source scripts. Malformed/duplicate marker blocks are
-not normalized. This keeps fresh installation from creating machine-path drift
-in the reviewed docs ledger.
+The committed steering block in root `AGENTS.md` is the repository copy.
+`CLAUDE.md` imports that file and does not repeat the block. The checker
+normalizes one well-formed block so a legacy absolute checkout path does not
+change the worktree or index fingerprint. Self-project setup preserves both
+files. External project and home targets receive checkout-specific instruction
+sections from the installer. Authored text outside the block is checked
+normally. A malformed or duplicate block is not normalized.
 
 This is a source-drift/review gate, not a proof of semantic completeness. An
 engineer still verifies explanations and examples. The lightweight link check

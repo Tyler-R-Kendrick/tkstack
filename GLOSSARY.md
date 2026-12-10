@@ -11,7 +11,7 @@
 | Inference profile | Explicit provider/model/API or harness configuration for residual inference; separate from deterministic workflow control flow |
 | Alias | An installed skill name used to resolve an upstream name collision. Matt's `tdd` is `matt-tdd`, Pstack's `unslop` is `pstack-unslop`, and Emil Kowalski's `prototype` is `emil-prototype` |
 | View | A generated copy of a source's skill tree with aliases and calls rewritten |
-| Harness | An agent host such as Codex, Claude Code, or Cursor |
+| Harness | An agent host. The installer links Claude, Codex, Cursor, Copilot, Grok, Kimi, Muse, OpenCode, and t3code |
 | Target | A home or project directory receiving the installation links |
 | Pstack baseline | The preferred engineering entry point, `poteto-mode` and its principles |
 | Tkstack principles | Personal deterministic-first and concurrency-by-design standards in `skills/tkstack-principles` |

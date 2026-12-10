@@ -106,26 +106,18 @@ judgment is not a reasoning principle.
 
 ## Harness adapters
 
-The installer links `.agents/steering` back to this checkout's `.tkstack/steering/`.
-It preserves existing instructions and maintains only its marked block:
+The installer links `.agents/steering` to the destination's `.tkstack/steering/`.
+The repository copy of the startup rules is the marked block in `AGENTS.md`.
+`CLAUDE.md` imports that file. Installed projects use
+`.cursor/rules/tkstack-steering.mdc` and the installer's owned instruction
+section. Home installs write `~/.codex/AGENTS.md` and `~/.claude/CLAUDE.md`.
+Self-project setup preserves the committed files. External targets keep
+checkout-specific ownership.
 
-| Installation | Codex | Claude Code | Cursor |
-| --- | --- | --- | --- |
-| Project | `AGENTS.md` | `CLAUDE.md` | `.cursor/rules/tkstack-steering.mdc` |
-| Home | `~/.codex/AGENTS.md` | `~/.claude/CLAUDE.md` | `~/.cursor/rules/tkstack-steering.mdc` |
-
-Project setup targeting the dotfiles checkout itself uses relative pointers and
-a repository owner marker in `AGENTS.md` and `CLAUDE.md`. These committed blocks
-survive a fresh clone without referring to the original machine. Only that
-self-project case can migrate its matching legacy checkout marker. Other
-targets retain absolute pointers and checkout-specific ownership; setup still
-refuses a foreign block and uninstall leaves it alone.
-
-The pointers require reading matching active rules at task start and after a
-correction, then capturing new evidence with `learn`. This is instruction-based
-capture by the active agent, not a claim that a background service can read
-every harness's private transcript database. Current explicit instructions
-and higher-priority rules take precedence over older learned preferences.
+Read matching active rules at task start and after a correction, then capture
+new evidence with `learn`. Capture is done by the active agent. It is not a
+background read of every harness transcript. Current instructions and
+higher-priority rules take precedence over older learned preferences.
 
 Use `--scope home` with a custom home-like target. Otherwise a target equal to
 the actual home is a home installation, and other targets are project installs.
@@ -153,9 +145,9 @@ format across harnesses.
 
 ## Skill improvement and report-only audits
 
-The root `skills/learn` package is now version 0.6.0, with a concise entrypoint
-and conditional operating/structural-learning references. Its original correction
-capture remains automatic when feedback matches. An explicit `/learn improve
+The package version is `metadata.version` in `skills/learn/SKILL.md`. The
+entrypoint stays short and points at the operating and structural-learning
+references. Correction capture remains automatic when feedback matches. An explicit `/learn improve
 <skill>` request adds a procedural review: identify the reusable lesson from
 actual task evidence, choose the smallest owned target, preserve the baseline
 and proposed diff, and validate a reproducing case, transfer case, and boundary.

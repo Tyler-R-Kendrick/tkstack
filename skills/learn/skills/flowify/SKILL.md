@@ -1,11 +1,11 @@
 ---
 name: flowify
-description: Turn a demonstrated procedure or explicit request into a reusable executable workflow using an existing DSL. Use for /flowify, automate this workflow, MAF declarative YAML, or Grok-style Rhai definitions. Prefer deterministic code bindings, explicit dataflow and failure gates, bounded concurrency, real native validation, and reproducible execution evidence.
+description: Turn a demonstrated procedure or explicit request into a workflow in an existing DSL. Use for /learn flowify, automate this workflow, MAF YAML, or Grok-style Rhai. Prefer deterministic bindings, explicit failure gates, and bounded concurrency.
 license: MIT
 compatibility: "Python 3.11+ for the offline authoring helper. MAF inspection needs PyYAML 6.x; native MAF or Grok/Rhai validation/execution requires its actual runtime. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.3.0"
+  version: "0.3.1"
 ---
 
 # Flowify
@@ -27,11 +27,7 @@ Tool: `.tkstack/tkstack skills flowify -- <command>`. Omit the command for deter
 `model` reads the explicit contract; `verify` checks retained facts/evidence. Native commands execute existing code. Residual semantic decisions use the focused procedures below; a recorded review is not an independently authenticated judgment.
 <!-- tkstack:execution:end -->
 
-Semantic work stays with the invoking agent in its current conversation, model
-and harness. Do not select another model or provider or launch another agent
-harness. Deterministic local tools may support the current agent's work.
-
-
+Keep semantic work in this conversation, model, and harness. Do not select another model or provider or launch another agent harness. Use deterministic local tools for the current agent's work.
 
 Create an executable reusable workflow in a suitable existing DSL. Define real
 inputs, outcomes, bindings, dependencies, effects, resource limits, and evidence.
@@ -62,7 +58,4 @@ scope. See [sources](references/sources.md) and [adaptations](references/distill
 
 For session/repository/workspace records, read [local state storage](references/storage.md).
 
-When creating or running workflows, use finite default deadlines for supported
-operations and an outer bound; retain elapsed time and timeout outcomes. Test
-timeout recovery where meaningful. A deadline is not a performance SLO, and an
-unsupported host timeout or uncertain remote effect must remain explicit.
+Give supported operations a finite default deadline and an outer bound. Record elapsed time and timeout outcomes. Test timeout recovery where meaningful. A deadline is not a performance SLO. Record an unsupported host timeout or an uncertain remote effect explicitly.
