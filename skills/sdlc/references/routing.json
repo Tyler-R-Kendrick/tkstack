@@ -26,7 +26,7 @@
     "pstack": {
       "title": "Pstack",
       "best_for": "Deep-first implementation, principles, and explicit TDD",
-      "summary": "poteto's deep-first workflows and engineering principles. poteto-mode is the preferred engineering entry. pstack owns the installed name tdd. Its prose skill is pstack-unslop so the personal unslop skill keeps the short name. Default placement is Cursor; the project catalog also exposes its skills to Codex and Muse. The principles are the discipline layer underneath the workflows."
+      "summary": "poteto's deep-first workflows and engineering principles. poteto-mode is the preferred engineering entry. pstack owns the installed name tdd. Its prose skill is pstack-unslop so the personal unslop skill keeps the short name. no-prose replaces enforceable agent prose with checks. reframe renames the work in expert terms. Default placement is Cursor; the project catalog also exposes its skills to Codex and Muse. The principles are the discipline layer underneath the workflows."
     },
     "cursor-team-kit": {
       "title": "Cursor Team Kit",
@@ -36,17 +36,17 @@
     "tstack": {
       "title": "Tstack",
       "best_for": "Pull-request lifecycle",
-      "summary": "Theo's PR workflows: file, babysit, comment, modernize, and take over. full-stop reaches the human merge gate. full-send merges only when explicitly requested. council and sol-loop need the models they name."
+      "summary": "Theo's PR workflows: file, babysit, comment, modernize, catch up, and take over. catch-up resumes or drops an old thread and does not merge a teammate's pull request. full-stop reaches the human merge gate. full-send merges only when explicitly requested. council and sol-loop need the models they name."
     },
     "matt-pocock": {
       "title": "Matt Pocock",
       "best_for": "Specs, tickets, domain design, and implementation handoffs",
-      "summary": "Engineering, productivity, misc, and beta skills for grilling, specs, tickets, domain modeling, implementation, and review. ask-matt routes inside this set. Matt's TDD skill is installed as matt-tdd. prototype here is a throwaway that answers one design question."
+      "summary": "Engineering, productivity, misc, and beta skills for grilling, specs, tickets, domain modeling, implementation, docs sites, and review. ask-matt routes inside this set. perfect-docs is the library documentation site; software-factory names tasks and services, and only when invoked. Matt's TDD skill is installed as matt-tdd. prototype here is a throwaway that answers one design question."
     },
     "emil-kowalski": {
       "title": "Emil Kowalski",
       "best_for": "Design engineering, UI polish, and animation",
-      "summary": "Interface taste and motion from Emil Kowalski's design-engineering practice: whether to animate, how a group moves, performance, native-feeling web, Swift, and UI library choice. emil-design-eng is the default. The UI variant picker is emil-prototype so Matt's prototype keeps its name. Shared .agents/skills placement. MIT."
+      "summary": "Interface taste and motion from Emil Kowalski's design-engineering practice: whether to animate, how a group moves, gestures, interruptibility, layout shift, performance, native-feeling web, Swift, and UI library choice. ask-emil routes inside this set. emil-design-eng is the default. The UI variant picker is emil-prototype so Matt's prototype keeps its name. Shared .agents/skills placement. MIT."
     },
     "ub-mode": {
       "title": "ub-mode",
@@ -84,9 +84,9 @@
       "summary": "Pinned Headroom source and license. The user skill is the adopted headroom package. The local proxy is an explicit runtime, separate from these files."
     },
     "stitch-design-md": {
-      "title": "Google Stitch design-md",
+      "title": "Google Stitch",
       "best_for": "Semantic design systems",
-      "summary": "The design-md skill from google-labs-code/stitch-skills. It writes DESIGN.md from a Stitch project. Stitch access and STITCH_API_KEY remain host requirements. Only this skill is vendored from that repository."
+      "summary": "Five skills from google-labs-code/stitch-skills. design-md writes DESIGN.md from a Stitch project; taste-design writes a premium anti-generic DESIGN.md; site-md writes the SITE.md constitution; enhance-prompt tightens a generation prompt; stitch-loop iterates the site. Stitch access and STITCH_API_KEY remain host requirements."
     },
     "open-design": {
       "title": "OpenDesign",
@@ -153,6 +153,10 @@
       "phase": "review",
       "strengths": "Choose this to spawn parallel attempts and graft the strongest parts into one base. council and cross-model-review judge one artifact; they do not merge attempts."
     },
+    "ask-emil": {
+      "phase": "discovery/requirements",
+      "strengths": "Choose this to pick an Emil skill or a sequence of them. ask-matt routes Matt's set; the SDLC routing guide is the cross-stack index."
+    },
     "ask-matt": {
       "phase": "discovery/requirements",
       "strengths": "Choose this to pick among Matt's grilling, spec, ticket, and implementation skills. The SDLC routing guide is the cross-stack index; this stays inside Matt's set."
@@ -188,6 +192,10 @@
     "brief": {
       "phase": "discovery/requirements",
       "strengths": "Choose this to turn a short intent into an unattended brief with a done-when and a stop. ask-matt routes to a skill; this writes the brief those skills can run."
+    },
+    "catch-up": {
+      "phase": "release/ops",
+      "strengths": "Choose this to resume or drop an old thread: close this thread's PRs when the work is obsolete, or rebase and explain what is left. It never merges or closes a teammate's pull request. full-stop is the merge gate; babysit-pr watches one open PR."
     },
     "cavecrew": {
       "phase": "implementation",
@@ -317,6 +325,10 @@
       "phase": "design & UI polish",
       "strengths": "Choose this for several live UI variants behind a picker, and only when explicitly invoked. Matt's prototype is one throwaway that answers a single design question."
     },
+    "enhance-prompt": {
+      "phase": "design & UI polish",
+      "strengths": "Choose this to turn a vague UI idea into a Stitch prompt. design-md and taste-design write DESIGN.md; this does not generate the screen."
+    },
     "experiment-arms": {
       "phase": "learning",
       "strengths": "Choose this to measure single-hypothesis pull requests that are not for merge until they clear a bar set in advance. hill-climb is one local hypothesis loop."
@@ -345,6 +357,10 @@
       "phase": "release/ops",
       "strengths": "Choose this when one pull-request check is red and the log should drive a focused fix. loop-on-ci keeps watching until the whole suite is green."
     },
+    "fix-layout-shift": {
+      "phase": "design & UI polish",
+      "strengths": "Choose this when content jumps as fonts, images, or numbers arrive. animation-performance is dropped frames; review-animations judges motion craft."
+    },
     "fix-merge-conflicts": {
       "phase": "release/ops",
       "strengths": "Choose this to resolve conflicts without an interactive mergetool. modernize rebases an old pull request; this is the conflict itself."
@@ -360,6 +376,10 @@
     "full-stop": {
       "phase": "release/ops",
       "strengths": "Choose this to reach the human merge gate and stop. full-send is the path that merges, and only on an explicit ask."
+    },
+    "gestures": {
+      "phase": "design & UI polish",
+      "strengths": "Choose this when a drag, swipe, or sheet must track the finger and stay interruptible. interrupt-ui audits animations that already exist; apple-design is the broader material language."
     },
     "get-pr-comments": {
       "phase": "review",
@@ -469,6 +489,10 @@
       "phase": "review",
       "strengths": "Choose this for an adversarial multi-model stress test. code-review checks a diff against a spec; council is Tstack's named-model panel."
     },
+    "interrupt-ui": {
+      "phase": "design & UI polish",
+      "strengths": "Choose this to catch animations that jump, restart, or block clicks halfway through. gestures builds the drag; review-animations scores easing and duration."
+    },
     "investigate": {
       "phase": "debugging",
       "strengths": "Choose this to explain or diagnose from traces and sources, and stop there. diagnosing-bugs and investigate-first continue into a fix."
@@ -492,6 +516,10 @@
     "learn": {
       "phase": "learning",
       "strengths": "Choose this for a user correction or session lesson that should become steering. skillopt-sleep and the WikiSkill skills are pinned experiments, not this store."
+    },
+    "learn-taste": {
+      "phase": "learning",
+      "strengths": "Choose this to record this session's design corrections in DESIGN.md, a project skill, or a lint, and only when explicitly invoked. learn stores tkstack steering; this writes the project's taste rules."
     },
     "leaving-pr-comments": {
       "phase": "release/ops",
@@ -545,6 +573,10 @@
       "phase": "release/ops",
       "strengths": "Choose this to finish work on a fresh branch and open the pull request in Cursor. file-pr is Tstack's concise opener and assumes the branch already exists."
     },
+    "no-prose": {
+      "phase": "review",
+      "strengths": "Choose this to replace enforceable agent prose with code, types, lints, and tests, and only when explicitly invoked. pstack-unslop grades prose style; constrain owns this repository's test-value gate."
+    },
     "open-design": {
       "phase": "design & UI polish",
       "strengths": "Choose this for a portable UI brief and artifact review. impeccable is the interface-craft pass; emil-design-eng is Emil's taste. Do not claim the OpenDesign app ran unless that runtime is there."
@@ -552,6 +584,10 @@
     "openwiki": {
       "phase": "docs",
       "strengths": "Choose this to search or update a repository wiki through its page-job lifecycle. document is the portable documentation skill when that lifecycle is not selected."
+    },
+    "perfect-docs": {
+      "phase": "docs",
+      "strengths": "Choose this for a library docs site: one home per fact, examples checked against source, and redirects for moved URLs. document maintains this repository's docs; writing-for-agents is agent-facing prose."
     },
     "pick-ui-library": {
       "phase": "design & UI polish",
@@ -701,6 +737,10 @@
       "phase": "learning",
       "strengths": "Choose this to mine the active transcript and edit an existing skill. retro is Matt's session retrospective; learn records a user correction."
     },
+    "reframe": {
+      "phase": "discovery/requirements",
+      "strengths": "Choose this to rename the work with expert and neighboring-field terms, and only when explicitly invoked. in-your-own-words checks understanding; this changes the words."
+    },
     "remove-animations": {
       "phase": "design & UI polish",
       "strengths": "Choose this to delete motion that has no purpose. It does not retune what remains. animation-performance fixes jank; improve-animations plans a broader set of changes."
@@ -781,6 +821,10 @@
       "phase": "review",
       "strengths": "Choose this to keep a TSV decision trail for unattended work. figure-it-out is the playbook that logs through it; progress-contract is Lever's status report."
     },
+    "site-md": {
+      "phase": "design & UI polish",
+      "strengths": "Choose this to write SITE.md, the constitution for a Stitch build. design-md is the visual system; document is the portable repository docs skill."
+    },
     "skillify": {
       "phase": "learning",
       "strengths": "Choose this to package, adapt, or update an owned skill. codify compiles a procedure that is not a skill; learn decides whether a correction should become one."
@@ -788,6 +832,10 @@
     "skillopt-sleep": {
       "phase": "learning",
       "strengths": "Choose this for the pinned offline sleep cycle. It is vendored and not installed as a user skill. learn is the improvement skill people invoke."
+    },
+    "software-factory": {
+      "phase": "architecture",
+      "strengths": "Choose this for the shared vocabulary of tasks and services in a software factory, and only when explicitly invoked. sdlc is this repository's delivery workflow; this names the factory's parts."
     },
     "sol-loop": {
       "phase": "implementation",
@@ -801,6 +849,10 @@
       "phase": "learning",
       "strengths": "Choose this to turn a repeated correction into the cheapest durable layer and re-measure it. learn stores the correction; principle-encode-lessons-in-structure is the Pstack rule. This one opens the pull request."
     },
+    "stitch-loop": {
+      "phase": "implementation",
+      "strengths": "Choose this to iterate a Stitch site with the baton loop after DESIGN.md and SITE.md exist. design-md, taste-design, and site-md prepare those files; this runs the build."
+    },
     "surgical-patch": {
       "phase": "debugging",
       "strengths": "Choose this for a bug or small behavior change at the narrowest layer. safe-refactor moves structure; lean-build is new behavior."
@@ -808,6 +860,10 @@
     "takeover": {
       "phase": "release/ops",
       "strengths": "Choose this to take over an existing pull request, branch, or agent thread. modernize only refreshes an old pull request you already have."
+    },
+    "taste-design": {
+      "phase": "design & UI polish",
+      "strengths": "Choose this to write a premium, anti-generic DESIGN.md for Stitch. design-md derives the system from an existing Stitch project; emil-design-eng polishes an interface in the repo."
     },
     "tdd": {
       "phase": "TDD/clean-code discipline",

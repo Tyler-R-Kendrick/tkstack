@@ -32,7 +32,10 @@ source revision used for each run; the bundled snapshot is an offline reference.
 [`evolve.py`](../skills/learn/scripts/evolve.py) validates and pins the skill,
 case bytes and source revision, then returns readiness for the invoking agent.
 It does not run an optimizer, choose a model, launch a separate agent harness,
-or automatically adopt changes.
+or automatically adopt changes. The current snapshot adds report-only
+`gate_edit_ablation` and Claude replay isolation (`--bare` or `--safe-mode`);
+`evolve.py` does not call them. The recorded trial keeps its original engine
+revision. The bundled snapshot is `3734a6f76efb33c2a4f26c6e0bcdfedde1ddef62`.
 
 ```sh
 python3 skills/learn/scripts/evolve.py learn --dry-run

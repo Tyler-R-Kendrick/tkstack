@@ -7,7 +7,7 @@ or implement a partial MAF/Rhai interpreter and call it the native runtime.
 
 Default for new portable tool/code workflows. The reviewed package exposes
 `WorkflowFactory` from `agent_framework_declarative` (reviewed source version
-1.4.1; published runtime pinned to 1.4.0, verified against PyPI metadata).
+1.4.1; published runtime pinned to 2.0.0, verified against PyPI metadata).
 The source also documents an `agent_framework.declarative` compatibility surface;
 generated code uses the package's direct public export.
 

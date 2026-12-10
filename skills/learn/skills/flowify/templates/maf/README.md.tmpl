@@ -8,8 +8,9 @@ Create a project-local environment and install requirements.lock with hash
 verification. The lock was generated for the tested CPython 3.12/Linux profile;
 regenerate and test a lock for another target platform/Python version. The
 requirements.txt file records direct requirements, not the transitive lock.
-MAF 1.4.0/Power Fx also requires a supported .NET runtime. The example was tested
-with .NET 8; set DOTNET_ROOT to its installation path when it is project-local.
+MAF 2.0.0/Power Fx also requires a supported .NET runtime. Set DOTNET_ROOT to a
+project-local installation when Power Fx expressions must execute. Graph
+construction was checked against this pin; an earlier full run used .NET 8.
 Do not assume installing a Python wheel also provisions the native runtime.
 
 ```sh

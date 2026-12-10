@@ -4,7 +4,7 @@ This is an owned authoring workflow using tkstack's deterministic-first and
 bounded-concurrency principles. It complements skillify's packaging and
 hookify's event enforcement. It is not a fork of an upstream lint engine.
 
-- [ESLint custom-rule API at 9.39.1](https://github.com/eslint/eslint/blob/v9.39.1/docs/src/extend/custom-rules.md)
+- [ESLint custom-rule API at 9.39.5](https://github.com/eslint/eslint/blob/v9.39.5/docs/src/extend/custom-rules.md)
   establishes rule objects, metadata, visitors, and diagnostics. The example
   plugin and fixtures are original project-specific sample code.
 - [Lintbook at b942c1399163ff9934dba1fc1535751aaf40124a](https://github.com/leostera/lintbook/tree/b942c1399163ff9934dba1fc1535751aaf40124a)

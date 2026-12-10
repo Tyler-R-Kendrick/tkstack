@@ -33,10 +33,10 @@ project engines remain valid when they fit better. The skill does not translate
 between these formats with an invented intermediate workflow language.
 
 PyPI's [published package metadata](https://pypi.org/pypi/agent-framework-declarative/json)
-was checked separately: 1.4.0 is available, while the source tree's 1.4.1 is
-not published. Generated requirements use the available 1.4.0 release rather
-than an unsatisfiable source-version pin. Native verification must use the
-installed package's actual API and report that runtime version.
+was checked again when the pin moved. The latest published release is 2.0.0.
+The reviewed source tree advertised 1.4.1, which was not the published pin.
+Generated requirements use 2.0.0. Native verification must use the installed
+package's actual API and report that runtime version.
 
 The source files informed independently written scaffolds and helpers; no
 upstream code snapshot was added or modified. The MAF scaffold includes direct
@@ -48,5 +48,8 @@ with a local .NET 8.0.33 runtime verified against Microsoft's
 [8.0 release metadata](https://builds.dotnet.microsoft.com/dotnet/release-metadata/8.0/releases.json).
 Native graph construction and actual model-free positive/transfer/failure runs
 were performed there. Their receipts are separate from binding unit tests.
+The current 2.0.0 pin was hash-installed on CPython 3.12 and built the example
+YAML graph through `WorkflowFactory.create_workflow_from_yaml`. That check did
+not re-run Power Fx execution or the .NET 8.0.33 receipt.
 Rust/Cargo and Grok remain unavailable here, so native Rhai compilation and
 Grok-host execution are not claimed.

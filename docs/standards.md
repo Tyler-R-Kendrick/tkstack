@@ -120,7 +120,9 @@ See [installation, examples, and boundaries](principles.md).
   ledger. SkillOpt remains the selected custom-skill revision gate. See
   [Lever setup](lever.md).
 - Use Impeccable for interface design, Ponytail for reuse and subtraction, and
-  `design-md` for the requested Stitch design-system workflow. Honor an explicit
+  the Stitch skills for a Stitch build: `design-md` or `taste-design` for
+  DESIGN.md, `site-md` for SITE.md, `enhance-prompt` for the prompt, and
+  `stitch-loop` to iterate the site. Honor an explicit
   media provider choice between fal.ai and Higgsfield.
 
 ## Engineering
@@ -151,6 +153,14 @@ the repository.
 Keep historical upstream snapshots unchanged. Normal dotfiles setup resolves
 current upstream sources and records their observed revisions in `.tkstack/`;
 `sources.lock.json` describes the bundled reference inventory and selection.
+`python3 integrations/vendor_sync.py` replaces selected `vendor/<name>` trees
+from the lock. It rewrites revision, git blob, mode, and the version from the
+same manifest. `--check` compares revisions with upstream `HEAD` and writes
+nothing. `--dry-run` leaves `vendor/` and the lock unchanged and skips
+`update_lock`. A mutating sync holds `update_lock` and rolls back fail-closed.
+The license gate compares full license-file hashes, so a copyright-only edit,
+addition, or removal needs `--accept-license-change NAME`. Unrecognized text
+records `unrecognized:<sha256>`.
 Keep name adaptations in `skills/skills.json`; generated views belong in
 `.tkstack/`. When a skill is
 added or removed, add or remove its phase and strengths in

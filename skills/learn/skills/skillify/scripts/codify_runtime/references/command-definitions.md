@@ -213,7 +213,7 @@ The literal `null` selects JSON null; pass `'"null"'` for the string `null`.
 Explicit JSON-quoted strings are decoded. Other non-string values use JSON
 syntax. API tool arguments retain their declared JSON types without CLI coercion.
 
-PyYAML 6.0.3 and jsonschema 4.26.0 plus their transitive dependencies are pinned
+PyYAML 6.0.4 and jsonschema 4.26.0 plus their transitive dependencies are pinned
 with hashes. Root dotfiles bootstrap installs them privately as `command-schema`.
 Generated packages carry `scripts/requirements-commands.lock`; if needed, from
 that package directory, explicitly initialize an isolated environment:

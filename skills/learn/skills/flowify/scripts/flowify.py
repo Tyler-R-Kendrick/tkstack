@@ -116,7 +116,7 @@ def native_check(backend, path, grok_source=None):
         raise ValueError("Workflow source changed during inspection; retry from a stable revision")
     if backend == "maf":
         if importlib.util.find_spec("agent_framework_declarative") is None:
-            return {**receipt, "status": "runtime-unavailable", "required": "agent-framework-declarative==1.4.0 and its native dependencies"}, 3
+            return {**receipt, "status": "runtime-unavailable", "required": "agent-framework-declarative==2.0.0 and its native dependencies"}, 3
         from agent_framework_declarative import WorkflowFactory
         workflow = WorkflowFactory().create_workflow_from_yaml(raw.decode("utf-8"), base_path=path.parent)
         return {**receipt, "status": "native-graph-built", "name": workflow.name,

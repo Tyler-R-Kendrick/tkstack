@@ -20,7 +20,7 @@ from package_runtime import can_wait_unreaped, reap_owned, wait_unreaped
 from tkstack_state import ensure_state
 
 LIMIT = 1024 * 1024
-FRAMEWORK_VERSION = '0.126.0'
+FRAMEWORK_VERSION = '0.127.0'
 CASE_ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z')
 
 

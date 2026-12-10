@@ -6,6 +6,6 @@ This is independently written synthesis from the installed pinned catalog. Gener
 
 | Installed source | Exact revision/path | Source license |
 | --- | --- | --- |
-| headroom integration | [Pinned source](https://github.com/headroomlabs-ai/headroom/tree/a2d4fe72381e186651466ee94e92ce9d8d1396cc) | Apache-2.0 |
+| headroom integration | [Pinned source](https://github.com/headroomlabs-ai/headroom/tree/af9f752c802aa9f249aa5be89e10f3f6bccb5623) | Apache-2.0 |
 
 Selected by static reuse/portability fit, not a benchmark of quality or usage. Host tools and model names are capability-dependent; missing execution or independence remains explicit. Source defaults never create new user authority, private-history access, model spend, publication, or merge permission.

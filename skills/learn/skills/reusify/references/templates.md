@@ -40,7 +40,7 @@ copier copy --defaults --data display_name=Example --data worker_limit=4 \
   <reusify-directory>/examples/copier <new-output-directory>
 ```
 
-The example uses Copier **9.7.1**, with a bundled hashed transitive
+The example uses Copier **9.19.1**, with a bundled hashed transitive
 [dependency lock](../examples/copier/requirements.lock) resolved and tested on
 CPython 3.12/Linux. Regenerate and validate it for another interpreter/platform.
 Run its native verification command:
