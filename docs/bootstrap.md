@@ -45,8 +45,8 @@ Use Python 3.11+ or `TKSTACK_PYTHON`. Otherwise the bootstrap downloads the curr
 
 ## Automatic updates
 
-Dependabot opens weekly grouped updates for GitHub Actions, Evalify and Lintify npm, and each requirements `.in` or `.txt`. ESLint majors are ignored ([lintify](lintify.md)). Pip ignores `.in` files and hash locks. CI installs the lock, so a manifest-only pip pull request stays green. `.in`-only directories may show no manifest.
+Dependabot groups weekly Actions, Evalify and Lintify npm, and pip only where `requirements.txt` exists (maf, copier). ESLint majors stay ignored ([lintify](lintify.md)). It skips `requirements.in` and hash locks.
 
-`vendor-sync.yml` runs weekly and on dispatch when `vendor_sync.py --check` prints `DRIFT`. A license change exits non-zero and opens nothing. It reruns each lock header's `uv pip compile` (uv 0.13.9). Matching skillify and codify headers are compiled once and copied. A failed routing check is rendered. Aliases stay in ignored `.tkstack/`. Docs drift, a failed render, or a snapshotted lock opens a draft.
+`vendor-sync.yml` runs weekly and on dispatch as a draft. A maintainer marks it ready after CI. A license change exits non-zero and opens nothing. `integrations/refresh_locks.py` relaxes direct `==` pins, runs `uv pip compile --upgrade` (hash-pinned uv 0.13.9), writes those pins, and recompiles with the header and `--generate-hashes`. The shared skillify and codify header is compiled once and copied. Rebuild a snapshotted `workflow.lock.json` first.
 
-Prerequisite: allow GitHub Actions to create and approve pull requests. A `GITHUB_TOKEN` push starts no other workflow, so this run calls reusable `skills.yml` on that commit. Devcontainer updates are off (no Dockerfile; a feature tag drops `@sha256`). Bump those digests. Change the Lean URL, archive name, and `sha256sum --check` pin in `skills.yml` together.
+A `GITHUB_TOKEN` push starts no other workflow. Publish runs `gh workflow run skills.yml --ref automation/vendor-sync`; checks attach to that head. Allow Actions to create pull requests. Devcontainer updates are off (no Dockerfile; a feature tag drops `@sha256`). Change the Lean URL, archive, and `sha256sum --check` pin in `skills.yml` together.

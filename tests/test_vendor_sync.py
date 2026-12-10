@@ -237,46 +237,112 @@ class VendorSyncTests(unittest.TestCase):
     ("packages/a/package.json",'{{"version":"{v}"}}',"{v}"),
     )
     for i,(rel,fmt,recorded) in enumerate(rows):
-      trees=[self.manifest(f"{label}{i}",rel,fmt.format(v=value))for label,value in (("o","1"),("n","2"))]
-      entry={"version":recorded.format(v="1")}
-      self.assertIsNone(sync.refresh_version("demo",entry,*trees))
-      self.assertEq(entry["version"],recorded.format(v="2"))
-    entry={"version":"9.9.9"}
-    warning=sync.refresh_version("demo",entry,self.work / "o0",self.work / "n0")
-    self.assertEq((entry["version"],"9.9.9" in warning),("9.9.9",True))
+      with self.subTest(rel=rel):
+        trees=[self.manifest(f"{label}{i}",rel,fmt.format(v=value))for label,value in (("o","1"),("n","2"))]
+        entry={"version":recorded.format(v="1")}
+        self.assertIsNone(sync.refresh_version("demo",entry,*trees))
+        self.assertEq(entry["version"],recorded.format(v="2"))
+    with self.subTest("kept"):
+      entry={"version":"9.9.9"}
+      warning=sync.refresh_version("demo",entry,self.work / "o0",self.work / "n0")
+      self.assertEq((entry["version"],"9.9.9" in warning),("9.9.9",True))
     import re,yaml
-    dep=yaml.safe_load((ROOT/".github/dependabot.yml").read_text())
-    self.assertEq(dep["version"],2)
-    pip=("skills/constrain/requirements","skills/learn/skills/codify/requirements","skills/learn/skills/skillify/scripts/codify_runtime/requirements","skills/learn/skills/flowify/templates/maf","skills/learn/skills/reusify/examples/copier")
-    npm=("skills/learn/skills/evalify/requirements","skills/learn/skills/lintify/templates/eslint")
-    rows={(u["package-ecosystem"],u["directory"]):u for u in dep["updates"]}
-    self.assertEq(set(rows),{("github-actions","/"),*(("npm","/"+n) for n in npm),*(("pip","/"+n) for n in pip)})
-    for (eco,directory),item in rows.items():
-      self.assertEq(item["schedule"]["interval"],"weekly")
-      self.assertTrue(item["groups"])
-      folder=ROOT/directory.lstrip("/")
-      self.assertTrue(folder.is_dir(),directory)
-      if eco=="pip":
-        self.assertTrue((folder/"requirements.in").is_file() or (folder/"requirements.txt").is_file())
-      elif eco=="npm":
-        self.assertTrue((folder/"package.json").is_file())
-      else:
-        self.assertTrue(any((folder/".github/workflows").glob("*.yml")))
-    hit=rows[("npm","/"+npm[1])]["ignore"]
-    self.assertTrue(any(row.get("dependency-name")=="eslint" and "version-update:semver-major" in row.get("update-types",[]) for row in hit))
+    with self.subTest("dependabot"):
+      dep=yaml.safe_load((ROOT/".github/dependabot.yml").read_text())
+      self.assertEq(dep["version"],2)
+      pip=("skills/learn/skills/flowify/templates/maf","skills/learn/skills/reusify/examples/copier")
+      npm=("skills/learn/skills/evalify/requirements","skills/learn/skills/lintify/templates/eslint")
+      rows={(u["package-ecosystem"],u["directory"]):u for u in dep["updates"]}
+      self.assertEq(set(rows),{("github-actions","/"),*(("npm","/"+n) for n in npm),*(("pip","/"+n) for n in pip)})
+      for gone in ("/skills/constrain/requirements","/skills/learn/skills/codify/requirements","/skills/learn/skills/skillify/scripts/codify_runtime/requirements"):
+        self.assertNotIn(("pip",gone),rows)
+      for (eco,directory),item in rows.items():
+        self.assertEq(item["schedule"]["interval"],"weekly")
+        self.assertTrue(item["groups"])
+        folder=ROOT/directory.lstrip("/")
+        self.assertTrue(folder.is_dir(),directory)
+        if eco=="pip":
+          self.assertTrue((folder/"requirements.txt").is_file(),directory)
+        elif eco=="npm":
+          self.assertTrue((folder/"package.json").is_file())
+        else:
+          self.assertTrue(any((folder/".github/workflows").glob("*.yml")))
+      hit=rows[("npm","/"+npm[1])]["ignore"]
+      self.assertTrue(any(row.get("dependency-name")=="eslint" and "version-update:semver-major" in row.get("update-types",[]) for row in hit))
     flow=(ROOT/".github/workflows/vendor-sync.yml").read_text()
     parsed=yaml.safe_load(flow)
-    self.assertEq(parsed["permissions"],{"contents":"write","pull-requests":"write"})
-    called=[job for job in parsed["jobs"].values() if "uses" in job]
-    self.assertEq([job.get("permissions") for job in parsed["jobs"].values() if "uses" not in job],[None])
-    self.assertEq(called[0]["permissions"],{"contents":"read"})
-    for needle in ('workflow_dispatch:','cron: "17 6 * * 1"','uses: ./.github/workflows/skills.yml'):
-      self.assertIn(needle,flow)
-    skills=(ROOT/".github/workflows/skills.yml").read_text()
-    self.assertIn("workflow_call:",skills)
-    self.assertIn("sha256sum --check",skills)
-    self.assertRegex(skills,r"\b[0-9a-f]{64}\b")
-    for path in (ROOT/".github/workflows").glob("*.yml"):
-      for uses in re.findall(r"(?m)^\s*uses:\s*(\S+)",path.read_text()):
-        local=uses.startswith("./") and ".." not in uses
-        self.assertTrue(local or re.fullmatch(r".+@[0-9a-f]{40}",uses),uses)
+    runs=[step for step in parsed["jobs"]["sync"]["steps"] if "run" in step]
+    with self.subTest("vendor-sync"):
+      self.assertEq(list(parsed["jobs"]),["sync"])
+      self.assertEq(parsed["permissions"],{"actions":"write","contents":"write","pull-requests":"write"})
+      self.assertEq(parsed["jobs"]["sync"]["timeout-minutes"],15)
+      self.assertIs(parsed["jobs"]["sync"]["steps"][0]["with"]["persist-credentials"],False)
+      self.assertNotIn("uses: ./.github/workflows/skills.yml",flow)
+      self.assertIn('cron: "17 6 * * 1"',flow)
+      self.assertIn("workflow_dispatch:",flow)
+      self.assertIn("--require-hashes",flow)
+      self.assertIn("--draft",flow)
+    with self.subTest("credentials"):
+      blanked=0
+      for step in runs:
+        self.assertNotIn("${{",step["run"])
+        lines=[line.strip() for line in step["run"].splitlines()]
+        untrusted=any(line.startswith(("python3 integrations/vendor_sync.py","python3 integrations/refresh_locks.py")) or ("uv-requirements.txt" in line and "pip install" in line) for line in lines)
+        if untrusted:
+          blanked+=1
+          self.assertEq(step["env"].get("GH_TOKEN"),"")
+          self.assertEq(step["env"].get("GITHUB_TOKEN"),"")
+      self.assertEq(blanked,2)
+    with self.subTest("publish"):
+      publish=[step for step in runs if "gh pr create" in step["run"]]
+      self.assertEq(len(publish),1)
+      self.assertEq(publish[0]["env"]["GH_TOKEN"],"${{ github.token }}")
+      self.assertIn("http.extraheader",publish[0]["run"])
+      self.assertIn("gh workflow run skills.yml --ref automation/vendor-sync",publish[0]["run"])
+      self.assertIn("gh pr ready automation/vendor-sync --undo",publish[0]["run"])
+      self.assertNotIn("gh pr ready automation/vendor-sync\n",publish[0]["run"])
+    with self.subTest("skills"):
+      skills=(ROOT/".github/workflows/skills.yml").read_text()
+      parsed=yaml.safe_load(skills)
+      self.assertNotIn("workflow_call",skills)
+      self.assertIn("workflow_dispatch",parsed[True])
+      checkout=next(step for step in parsed["jobs"]["verify"]["steps"] if "checkout" in step.get("uses",""))
+      self.assertIs(checkout["with"]["persist-credentials"],False)
+      for step in parsed["jobs"]["verify"]["steps"]:
+        self.assertNotIn("${{",step.get("run") or "")
+      self.assertIn("sha256sum --check",skills)
+      self.assertRegex(skills,r"\b[0-9a-f]{64}\b")
+    with self.subTest("action pins"):
+      for path in (ROOT/".github/workflows").glob("*.yml"):
+        for uses in re.findall(r"(?m)^\s*uses:\s*(\S+)",path.read_text()):
+          local=uses.startswith("./") and ".." not in uses
+          self.assertTrue(local or re.fullmatch(r".+@[0-9a-f]{40}",uses),uses)
+    with self.subTest("outdated pin"):
+      root=self.work/"pins"
+      rel="req/requirements.lock"
+      src=root/"req/requirements.in"
+      src.parent.mkdir(parents=True)
+      cmd="uv pip compile --generate-hashes --output-file req/requirements.lock req/requirements.in"
+      src.write_text("demo==1.0.0\n")
+      (root/rel).write_text("# This file was autogenerated by uv via the following command:\n#    "+cmd+"\ndemo==1.0.0 \\\n    --hash=sha256:"+"00"*32+"\n")
+      seen=[]
+      def run(argv,cwd):
+        seen.append(list(argv))
+        args=argv[3:]
+        out=args[args.index("--output-file")+1]
+        srcp=Path(cwd)/[a for a in args if not a.startswith("-")][-1]
+        raw=srcp.read_text()
+        name,ver=(raw.split("==",1)+["0"])[:2]
+        name=name.split("#",1)[0].strip()
+        ver="2.0.0" if "--upgrade" in argv else ver.split()[0]
+        extra="" if "--upgrade" not in argv else "trans==9.0.0 \\\n    --hash=sha256:"+"cd"*32+"\n"
+        dest=Path(out if Path(out).is_absolute() else Path(cwd)/out)
+        dest.write_text(name+"=="+ver+" \\\n    --hash=sha256:"+"ab"*32+"\n"+extra)
+      notes=load("refresh_locks_test",ROOT/"integrations/refresh_locks.py").refresh(root,run=run,locks=(rel,))
+      self.assertEq(src.read_text(),"demo==2.0.0\n")
+      self.assertIn("demo==2.0.0",(root/rel).read_text())
+      self.assertNotIn("trans==",src.read_text())
+      self.assertEqual(seen[-1],cmd.split())
+      self.assertIn("--upgrade",seen[0])
+      self.assertEqual(len(seen),2)
+      self.assertIn("advanced req/requirements.in demo 1.0.0 -> 2.0.0",notes)

@@ -150,10 +150,7 @@ class RepoQualityTests(unittest.TestCase):
 
     def test_scripts_loc_lists_reached_skill_scripts_the_skill_mentions(self):
         with tempfile.TemporaryDirectory(prefix="repo-quality-loc-") as temporary:
-            root = Path(temporary)
-            (root / "scripts").mkdir()
-            (root / "src").mkdir()
-            (root / "scripts" / "glue.py").write_text("print('glue')\n", encoding="utf-8")
+            root = write_glue_and_skill_scripts(temporary)
             (root / "src" / "gate.py").write_text(
                 "load('hidden', 'skills/demo/scripts/hidden.py')\n"
                 "load('owned', 'skills/demo/scripts/owned.py')\n"
@@ -161,35 +158,16 @@ class RepoQualityTests(unittest.TestCase):
                 encoding="utf-8",
             )
             skill = root / "skills" / "demo"
-            (skill / "scripts").mkdir(parents=True)
-            (skill / "references").mkdir()
             (skill / "SKILL.md").write_text(
                 "Run scripts/owned.py for the skill's own engine.\n"
                 "scripts/also.py is also part of the skill.\n"
                 "scripts/quiet.py is documented but root code never calls it.\n",
                 encoding="utf-8",
             )
-            (skill / "references" / "guide.md").write_text(
-                "The workflow calls scripts/owned.py.\n",
-                encoding="utf-8",
-            )
-            (skill / "scripts" / "workflow.lock.json").write_text(
-                '{"files": {"scripts/owned.py": {}}}\n',
-                encoding="utf-8",
-            )
-            (skill / "scripts" / "hidden.py").write_text(
-                "".join(f"value_{index} = {index}\n" for index in range(20)),
-                encoding="utf-8",
-            )
-            (skill / "scripts" / "owned.py").write_text(
-                "".join(f"kept_{index} = {index}\n" for index in range(15)),
-                encoding="utf-8",
-            )
             (skill / "scripts" / "also.py").write_text(
                 "".join(f"also_{index} = {index}\n" for index in range(4)),
                 encoding="utf-8",
             )
-            (skill / "scripts" / "engine.py").write_text("print('skill engine')\n", encoding="utf-8")
             (skill / "scripts" / "quiet.py").write_text("print('unreached')\n", encoding="utf-8")
             result = checks.scripts_loc(root)
             excluded = [

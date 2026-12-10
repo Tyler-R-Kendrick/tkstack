@@ -1,11 +1,9 @@
-# Weekly grouped updates. Dependabot's pip ecosystem updates .txt files. It
-# does not treat requirements.in as a manifest and cannot rewrite hash-locked
-# requirements.lock files. CI installs the lock with --require-hashes, so a
-# manifest-only pip pull request stays green and does not change the installed
-# set. .in-only directories are listed because those inputs exist; Dependabot
-# may report no supported file and will not open a pull request for them.
-# vendor-sync.yml reruns the uv pip compile command in each lock header.
-# The uv ecosystem is omitted: these files are requirements.lock, not uv.lock.
+# Weekly grouped updates. Dependabot's pip ecosystem updates requirements.txt.
+# It does not read requirements.in and cannot rewrite hash-locked requirements.lock
+# files. CI installs those locks with --require-hashes. integrations/refresh_locks.py
+# advances the direct pins and recompiles the locks. Pip entries exist only for
+# directories that contain requirements.txt. The uv ecosystem is omitted: these
+# files are requirements.lock, not uv.lock.
 # .devcontainer has no Dockerfile, so the docker ecosystem is not configured.
 # The devcontainers ecosystem rewrites feature pins to floating major tags and
 # would drop the @sha256 digest required by dependencies.container-digest, so
@@ -42,30 +40,6 @@ updates:
           - version-update:semver-major
     groups:
       npm:
-        patterns:
-          - "*"
-  - package-ecosystem: pip
-    directory: /skills/learn/skills/codify/requirements
-    schedule:
-      interval: weekly
-    groups:
-      pip:
-        patterns:
-          - "*"
-  - package-ecosystem: pip
-    directory: /skills/learn/skills/skillify/scripts/codify_runtime/requirements
-    schedule:
-      interval: weekly
-    groups:
-      pip:
-        patterns:
-          - "*"
-  - package-ecosystem: pip
-    directory: /skills/constrain/requirements
-    schedule:
-      interval: weekly
-    groups:
-      pip:
         patterns:
           - "*"
   - package-ecosystem: pip
