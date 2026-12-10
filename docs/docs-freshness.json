@@ -190,7 +190,7 @@
         },
         "skills/learn/skills/codify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "c58e3aae6c2ed28f07dd8b07b1008e28de8c5b26"
+          "oid": "7c9c9fa5d2e5a5df6d081ff5c506627222311dd7"
         },
         "skills/learn/skills/codify/scripts/workflow_authoring.py": {
           "mode": "100644",
@@ -426,7 +426,7 @@
         },
         "skills/learn/skills/skillify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "2fb6a542f2ccf6bc3346cdf292ba96b974a64445"
+          "oid": "32333cd9d0951e687473faf9926de84d95090297"
         },
         "skills/learn/skills/skillify/templates/SKILL.md.tmpl": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Bumped patch versions for every owned and Learn skill whose index changed in this branch, synced marketplace versions, and set the root plugin to 0.8.1 because Scratch was added. Mapped pages do not quote those version numbers."
+      "reason": "Refreshed workflow locks after skill index edits. Mapped pages are unchanged in this commit. v1 locks were replayed with codify.invoke; v3 locks were recompiled, and compile replays workflow.cases.json."
     },
     "catalog": {
       "docs": {
@@ -1275,7 +1275,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "49d083116993605702522da84f5e6eae642f142d"
+          "oid": "5d209edf935a2a578eb39eede5382765db81f87b"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -1355,7 +1355,7 @@
         },
         "skills/document/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "9baec22b565a72c7cddff3808fa2a415c1593881"
+          "oid": "294056135f63da58d3782787f4309b0b6caf0a43"
         },
         "skills/hill-climb/LICENSE": {
           "mode": "100644",
@@ -1567,7 +1567,7 @@
         },
         "skills/hill-climb/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "014f90cc88751ca9e881e37fc2776076bc9c5b6d"
+          "oid": "3824cefc703ba915c7ae79f9a8db8800c034b54a"
         },
         "skills/hill-climb/templates/plan.json": {
           "mode": "100644",
@@ -1655,7 +1655,7 @@
         },
         "skills/investigate/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "870232eb6facc5f444ec0b9ccb4025647c2d9d64"
+          "oid": "223a2d760db2e642afffeb7f05ae1b4daacf7540"
         },
         "skills/learn/LICENSE": {
           "mode": "100644",
@@ -1823,7 +1823,7 @@
         },
         "skills/learn/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "80787c2fabaecd93f8f99242d14e72c9d28b9e25"
+          "oid": "225cbf86ee545894532cf50dc61e1f5e4edaee1a"
         },
         "skills/learn/skills/evalify/LICENSE": {
           "mode": "100644",
@@ -2023,7 +2023,7 @@
         },
         "skills/learn/skills/flowify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "d2ec6bb1a73eaaff990366a9db8783618fd237a0"
+          "oid": "438f053f6dc278c8ceccee013d6e1f55ef453f72"
         },
         "skills/learn/skills/flowify/templates/maf/README.md.tmpl": {
           "mode": "100644",
@@ -2175,7 +2175,7 @@
         },
         "skills/learn/skills/hookify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "74b15d796d32395291277805b959177f6a84d31d"
+          "oid": "58402834492346acf579c34ec8aaf7e5d905f3b2"
         },
         "skills/learn/skills/instructify/LICENSE": {
           "mode": "100644",
@@ -2279,7 +2279,7 @@
         },
         "skills/learn/skills/instructify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "a9e9991dce7fca4ff6067369f5a6911ebed83a44"
+          "oid": "2539bddf4326fdb2517b01e3a4fb9f54fe97b2ea"
         },
         "skills/learn/skills/lintify/LICENSE": {
           "mode": "100644",
@@ -2371,7 +2371,7 @@
         },
         "skills/learn/skills/lintify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "3577e97554af4556eaeb61fae5c2638513eb5b87"
+          "oid": "487f28492bdf1b3a9c06faae2d0db4e3354bf410"
         },
         "skills/learn/skills/lintify/templates/eslint/README.md": {
           "mode": "100644",
@@ -2571,7 +2571,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "480b29c2fe35b8658aeb511c63d4914c6070927a"
+          "oid": "8dadfc15feadb5c4aba7358dd20bbcd98c8e4e17"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -2659,7 +2659,7 @@
         },
         "skills/learn/skills/testify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "ddfd0b2dfd8841e2fa3d0908c8996d58eeddf7a2"
+          "oid": "945916fd605288d85b8849baf7dc76f189a7b08c"
         },
         "skills/learn/templates/improvement.json": {
           "mode": "100644",
@@ -2867,7 +2867,7 @@
         },
         "skills/sdlc/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "05a7f1c8fd534cb0a45a47a6577df30c0013e39c"
+          "oid": "605f832bc860a85100cee99e14f0bc67a4fc4ace"
         },
         "skills/sdlc/templates/evidence-plan.json": {
           "mode": "100644",
@@ -2995,7 +2995,7 @@
         },
         "skills/tkstack-principles/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "0ffed37a4a4486f335407f45ad2ab551e18f64d4"
+          "oid": "38a695fbe297178d943819994832efb48e2d4e24"
         },
         "skills/unslop/LICENSE": {
           "mode": "100644",
@@ -3103,7 +3103,7 @@
         },
         "skills/unslop/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "b804b0b33e590a5053ef994d5f566dad2a97f689"
+          "oid": "758604ea1de3366dcecbfe2f81ff40c895982c13"
         },
         "skills/web-performance/LICENSE": {
           "mode": "100644",
@@ -3187,11 +3187,11 @@
         },
         "skills/write/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "551de8199f4340ab87153d1824b13c951407e901"
+          "oid": "eaab9bf1e2ff6224e4d97662272e7e2e5f4db780"
         }
       },
       "no_doc_impact": true,
-      "reason": "Bumped patch versions for every owned and Learn skill whose index changed in this branch, synced marketplace versions, and set the root plugin to 0.8.1 because Scratch was added. Mapped pages do not quote those version numbers."
+      "reason": "Refreshed workflow locks after skill index edits. Mapped pages are unchanged in this commit. v1 locks were replayed with codify.invoke; v3 locks were recompiled, and compile replays workflow.cases.json."
     }
   },
   "object_format": "sha1",
