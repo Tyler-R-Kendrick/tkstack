@@ -526,11 +526,11 @@
         },
         "sources.lock.json": {
           "mode": "100644",
-          "oid": "382514622098a598732507674a37d4833c51f2f9"
+          "oid": "ea6013d44ea5dccc8dae8af4acd51334f92b2a19"
         }
       },
       "no_doc_impact": true,
-      "reason": "Vendor re-sync restores atomically, compares full license-file hashes, and does not reuse the installer source cache. The documented check, dry-run, and accept-license contract is unchanged."
+      "reason": "Re-synced pstack, impeccable, and open-design to current upstream revisions. Impeccable README text changed; catalog pages do not cite those revisions."
     },
     "documentation": {
       "docs": {
