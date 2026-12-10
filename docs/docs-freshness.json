@@ -270,7 +270,7 @@
         },
         "skills/learn/skills/skillify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "27df099484c97067560cfc1ab011d3f4b3cfe7eb"
+          "oid": "2a66f940942f2f30605b41fc0a2a8b6919c69baf"
         },
         "skills/learn/skills/skillify/references/executable-workflows.md": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Reviewed current compact-lock authoring documentation after recompiling the shared state helper; the authoring interface is unchanged."
+      "reason": "Skillify source-revision links and the Pstack install-file expectation now match the re-synced snapshots. Authoring and documentation pages do not quote those details."
     },
     "catalog": {
       "docs": {
@@ -464,7 +464,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "3671df962e7db389763a27f05492b9b51a9f5580"
+          "oid": "97c97bc158d6ba1490254fe140c2a470bf1f8476"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -472,7 +472,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "9918b04aeb35c6f5cbd93d188f414b70124fe338"
+          "oid": "bcbcd067d136bb5e8cd3c5305de0a3cdab006fd4"
         },
         "docs/t3code.md": {
           "mode": "100644",
@@ -526,11 +526,11 @@
         },
         "sources.lock.json": {
           "mode": "100644",
-          "oid": "c388ab78669494b9e1a5f96b72131d33b450de6d"
+          "oid": "348c0c0d2af394570d47281aa12445fede5e5887"
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed the vendor re-sync command and documented how it rewrites selected vendor trees, lock revisions, and refuses a new LICENSE identity until accepted."
+      "reason": "Routed the new upstream skills, allowlisted installer-view duplicates, and updated inventory counts and pin citations to the re-synced snapshots."
     },
     "documentation": {
       "docs": {
@@ -550,7 +550,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "84b490242df1b50046c271eb080c05e658ee0743"
+          "oid": "99ff9a13db3e392fab90486dc660543ea4ef5922"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -699,7 +699,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "a5939448ae3688661b67ea4992933a662442a2b8"
+          "oid": "2a49ba2847b3c216cd4f0ee9b06afbf2acfa2cd9"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -779,7 +779,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Added the vendor sync unittest and its constrain review. Documentation pages still describe the same review and unittest gates."
+      "reason": "The install-suite review digest matches the 60-file Pstack inventory assertion. README and documentation.md do not quote that count."
     },
     "execution": {
       "docs": {
@@ -822,18 +822,17 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "40d83791a700e5b2c9db50158c62ce5d07d83b80"
+          "oid": "5cb81524e2dabbab2159d979730c897688605473"
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "3671df962e7db389763a27f05492b9b51a9f5580"
+          "oid": "97c97bc158d6ba1490254fe140c2a470bf1f8476"
         },
         "docs/normalization.md": {
           "mode": "100644",
           "oid": "2b4dcde222ae305c40f1dc685651cef3ee3fd3c5"
         }
       },
-      "docs_refresh_reason": "Reviewed the vendor re-sync command and documented how it rewrites selected vendor trees, lock revisions, and refuses a new LICENSE identity until accepted.",
       "inputs": {
         ".devcontainer/devcontainer.json": {
           "mode": "100644",
@@ -885,7 +884,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
+      "reason": "Routed the new upstream skills, allowlisted installer-view duplicates, and updated inventory counts and pin citations to the re-synced snapshots."
     },
     "skills": {
       "docs": {
@@ -915,7 +914,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "3671df962e7db389763a27f05492b9b51a9f5580"
+          "oid": "97c97bc158d6ba1490254fe140c2a470bf1f8476"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -943,7 +942,7 @@
         },
         "docs/skill-distillation.md": {
           "mode": "100644",
-          "oid": "40d4deb08f753cd629bf94be11e51d2418b9d246"
+          "oid": "8ce075277b6643514718d1e85b55a3241c167e32"
         },
         "docs/skill-evolution.md": {
           "mode": "100644",
@@ -951,11 +950,11 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "9918b04aeb35c6f5cbd93d188f414b70124fe338"
+          "oid": "bcbcd067d136bb5e8cd3c5305de0a3cdab006fd4"
         },
         "docs/standards.md": {
           "mode": "100644",
-          "oid": "9086a68e52428aa820a327f661942ecb0bd5db03"
+          "oid": "8b5c5e065121bca37800245696429fd660c85b31"
         },
         "docs/state-layout.md": {
           "mode": "100644",
@@ -966,7 +965,6 @@
           "oid": "fc4cc57bc5680cce10c0203141a54b8bc305704a"
         }
       },
-      "docs_refresh_reason": "Reviewed the vendor re-sync command and documented how it rewrites selected vendor trees, lock revisions, and refuses a new LICENSE identity until accepted.",
       "inputs": {
         "evals/README.md": {
           "mode": "100644",
@@ -1310,7 +1308,7 @@
         },
         "skills/document/references/sources.md": {
           "mode": "100644",
-          "oid": "ac856c0ded23ae8951dbd7d575930655e69d8b60"
+          "oid": "4dbf8b575a4c898cb454ddf7896c7e55498315ba"
         },
         "skills/document/references/storage.md": {
           "mode": "100644",
@@ -1346,7 +1344,7 @@
         },
         "skills/document/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "e1fd2a4cef9e3b7c0c6fa940147a9d6a670df46b"
+          "oid": "81142b4a1ace70474fe468f1564259b279937ad8"
         },
         "skills/hill-climb/LICENSE": {
           "mode": "100644",
@@ -1434,7 +1432,7 @@
         },
         "skills/hill-climb/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "af902bb4a5204584af62a1ce51c99bfe6e3b7e74"
+          "oid": "b10ee11176587e6a2a56d1a709399b7edd1e454d"
         },
         "skills/hill-climb/references/execution.md": {
           "mode": "100644",
@@ -1606,7 +1604,7 @@
         },
         "skills/investigate/references/sources.md": {
           "mode": "100644",
-          "oid": "49f67dc8ff8eace4f9bc1dcfc10205e2fcf02c12"
+          "oid": "c3578fd9e21d57192acff09201e4a5d0b49a2b6b"
         },
         "skills/investigate/references/storage.md": {
           "mode": "100644",
@@ -1646,7 +1644,7 @@
         },
         "skills/investigate/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "aa53d602e230d7a9003ac138ab2d4b05db278921"
+          "oid": "96bf016533bf8ebefab67b3007091d7aa604b655"
         },
         "skills/learn/LICENSE": {
           "mode": "100644",
@@ -1730,7 +1728,7 @@
         },
         "skills/learn/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "a9fa9fd081e859dd37b9670bce697f357b331117"
+          "oid": "6c849c4aba250f7c88cd10901619ead9c6c8f448"
         },
         "skills/learn/references/execution.md": {
           "mode": "100644",
@@ -1814,7 +1812,7 @@
         },
         "skills/learn/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "f5f2ec0adad4fb0ca6a35be3032636d90ad779c9"
+          "oid": "1a9aa23a9695df62f782ca610673b887059bcc80"
         },
         "skills/learn/skills/evalify/LICENSE": {
           "mode": "100644",
@@ -1950,7 +1948,7 @@
         },
         "skills/learn/skills/flowify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "ce74bd462c8bde3436623ee06498ad6cddc5a86b"
+          "oid": "8c75ca7d3b3b888560d64bb3b3ddb45c083e5983"
         },
         "skills/learn/skills/flowify/references/execution.md": {
           "mode": "100644",
@@ -2106,7 +2104,7 @@
         },
         "skills/learn/skills/hookify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "25024cffede0fc188bf38113de100a390ce9c20b"
+          "oid": "279578b1ce3d44fc8f92ecf8a09fbbc1c3fc2743"
         },
         "skills/learn/skills/hookify/references/enforcement-placement.md": {
           "mode": "100644",
@@ -2166,7 +2164,7 @@
         },
         "skills/learn/skills/hookify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "5f3513992d98d0d1aa09f1aba3610df7256d3be8"
+          "oid": "bbd5be1cc8a5ed9a618739a9cc50a02240cfb074"
         },
         "skills/learn/skills/instructify/LICENSE": {
           "mode": "100644",
@@ -2214,7 +2212,7 @@
         },
         "skills/learn/skills/instructify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "a4fcd3579b0e132009f9dc9edd1abbfdf4804c8d"
+          "oid": "bb2b9d5bd21ae4c9594059663940c3eda7835430"
         },
         "skills/learn/skills/instructify/references/execution.md": {
           "mode": "100644",
@@ -2270,7 +2268,7 @@
         },
         "skills/learn/skills/instructify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "5288fa620ae1ccaa55f376ec24aee94a9d746dbc"
+          "oid": "738e775bb905faaefaf180675d6187c1b41ac536"
         },
         "skills/learn/skills/lintify/LICENSE": {
           "mode": "100644",
@@ -2750,7 +2748,7 @@
         },
         "skills/sdlc/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "0dab933a429a31c36eea69d38ecac85be57ab3cb"
+          "oid": "4303aa2c8aaf8832edc91acf381c6f4a4f035603"
         },
         "skills/sdlc/references/durable-task-graph.md": {
           "mode": "100644",
@@ -2790,11 +2788,11 @@
         },
         "skills/sdlc/references/routing.json": {
           "mode": "100644",
-          "oid": "40ef31d25872fd27caa22ef1a023c9c60d0d275f"
+          "oid": "93374491c2c580641e98a9b8632b017b84cbb44f"
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "cd768e2a12f684961a20f35261fc8a10013e2ca3"
+          "oid": "76ed27afbd995a5d87b66ae1e4d6bb7540e84f9d"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -2830,7 +2828,7 @@
         },
         "skills/sdlc/scripts/routing_inventory.py": {
           "mode": "100644",
-          "oid": "b140236c970e1a4af27f774146823c673fee0667"
+          "oid": "84bdf0bb080b0db56dd88e08c95d02d21b065689"
         },
         "skills/sdlc/scripts/run.py": {
           "mode": "100644",
@@ -2930,7 +2928,7 @@
         },
         "skills/tkstack-principles/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "f4a50aeb2a26037b31cec86c0a6ea0850eb6b3d8"
+          "oid": "1a478a4bc687ee59c5a95ce9545ff45405ba4b15"
         },
         "skills/tkstack-principles/references/evidence-and-context.md": {
           "mode": "100644",
@@ -3034,7 +3032,7 @@
         },
         "skills/unslop/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "00726892f118d6ca78270a08a01741ce5f57f79b"
+          "oid": "43e26fe03841bc5ca22b9a559b76102e5393c980"
         },
         "skills/unslop/references/execution.md": {
           "mode": "100644",
@@ -3054,7 +3052,7 @@
         },
         "skills/unslop/references/research.md": {
           "mode": "100644",
-          "oid": "a4a8f20f005687bfacb73071e579f0a13c4efdf0"
+          "oid": "11542f75bab0713ff890bfdd4b7c300f6ee216d2"
         },
         "skills/unslop/references/storage.md": {
           "mode": "100644",
@@ -3094,7 +3092,7 @@
         },
         "skills/unslop/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "1221fd0bed93fa35fb348defc1d6e8eba80ec745"
+          "oid": "e958922f55d5269ae1269c7cd69f54338a306c62"
         },
         "skills/web-performance/LICENSE": {
           "mode": "100644",
@@ -3142,7 +3140,7 @@
         },
         "skills/write/references/sources.md": {
           "mode": "100644",
-          "oid": "fd1995203113b1db01175bb59d2619162a138709"
+          "oid": "182f63f7e28184f8f96b6dbd44f8e19463155c7e"
         },
         "skills/write/references/storage.md": {
           "mode": "100644",
@@ -3178,11 +3176,11 @@
         },
         "skills/write/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "eedb5eeac337b0464b53436c21d9ed340743674c"
+          "oid": "9c2af4f8fc92cec7f02e8d7b865850dba996032a"
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed Landmines 0.4.0 recommended configuration and updated integration guidance"
+      "reason": "Routed the new upstream skills, allowlisted installer-view duplicates, and updated inventory counts and pin citations to the re-synced snapshots."
     }
   },
   "object_format": "sha1",

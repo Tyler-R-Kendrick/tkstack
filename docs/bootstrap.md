@@ -47,7 +47,7 @@ their own configuration.
 
 After installation, start a fresh Codex session and invoke `$poteto-mode`, or
 invoke `$create-formal-verification-skill`, `$maintain-formal-verification-skill`
-and `$statechart` directly. The Pstack 0.15.43 snapshot keeps upstream bytes.
+and `$statechart` directly. The Pstack 0.15.51 snapshot keeps upstream bytes.
 Its `teach` and `unslop` install as `pstack-teach` and `pstack-unslop`; generated
 Pstack caller views use `pstack-teach` while preserving the personal `unslop`.
 

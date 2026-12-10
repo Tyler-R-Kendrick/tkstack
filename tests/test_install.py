@@ -68,7 +68,7 @@ class InstallTests(unittest.TestCase):
 
     def test_pinned_snapshot_is_complete_and_unchanged(self):
         install.verify_vendor(ROOT)
-        self.assertEqual(len(list((ROOT / "vendor/pstack/skills").glob("*/SKILL.md"))), 58)
+        self.assertEqual(len(list((ROOT / "vendor/pstack/skills").glob("*/SKILL.md"))), 60)
         destinations = {destination.parent.relative_to(self.target)
                         for _, destination in self.plan}
         self.assertEqual(destinations, {Path(".agents/skills"), Path(".claude/skills"),

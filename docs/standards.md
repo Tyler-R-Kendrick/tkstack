@@ -120,7 +120,9 @@ See [installation, examples, and boundaries](principles.md).
   ledger. SkillOpt remains the selected custom-skill revision gate. See
   [Lever setup](lever.md).
 - Use Impeccable for interface design, Ponytail for reuse and subtraction, and
-  `design-md` for the requested Stitch design-system workflow. Honor an explicit
+  the Stitch skills for a Stitch build: `design-md` or `taste-design` for
+  DESIGN.md, `site-md` for SITE.md, `enhance-prompt` for the prompt, and
+  `stitch-loop` to iterate the site. Honor an explicit
   media provider choice between fal.ai and Higgsfield.
 
 ## Engineering

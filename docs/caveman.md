@@ -1,15 +1,15 @@
 # Official Caveman plugins
 
 The canonical publisher is [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman).
-The historical **4.0.1** snapshot is recorded at
-`9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4`. Its Claude marketplace contains one
+The pinned **5.1.0** snapshot is recorded at
+`c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97`. Its Claude marketplace contains one
 plugin named `caveman`; the repository also supplies native Cursor and Codex
 plugin layouts. Home dotfiles setup uses the current official sources, rather than a
 third-party skill with the same name.
 
 The selected snapshot includes all 22 root skills, three Cavecrew agents,
 official Claude/Cursor/Codex manifests, commands, Node hook dependencies, and
-Apache-2.0/MIT notices. All 151 selected files are locked byte-for-byte with
+Apache-2.0/MIT notices. All 150 selected files are locked byte-for-byte with
 their upstream Git blob hashes and modes. The separate Codex plugin bundle
 is retained as published; the shared installer exposes the full root skill set
 once, in the harness-independent `.agents/skills/` directory, without loading a

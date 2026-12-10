@@ -6,9 +6,9 @@ This is independently written synthesis from the installed pinned catalog. Gener
 
 | Installed source | Exact revision/path | Source license |
 | --- | --- | --- |
-| codebase-design | [Primary source](https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/codebase-design/SKILL.md) | MIT |
-| ponytail | [Primary source](https://github.com/DietrichGebert/ponytail/blob/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846/skills/ponytail/SKILL.md) | MIT |
-| ponytail-review | [Primary source](https://github.com/DietrichGebert/ponytail/blob/96608e078b2d5ea607c5c3b8b5a54d1c1fba6846/skills/ponytail-review/SKILL.md) | MIT |
+| codebase-design | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/codebase-design/SKILL.md) | MIT |
+| ponytail | [Primary source](https://github.com/DietrichGebert/ponytail/blob/7820327f17ef3995a06f93d0dcf218245f5b350f/skills/ponytail/SKILL.md) | MIT |
+| ponytail-review | [Primary source](https://github.com/DietrichGebert/ponytail/blob/7820327f17ef3995a06f93d0dcf218245f5b350f/skills/ponytail-review/SKILL.md) | MIT |
 | poteto-mode | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/poteto-mode/SKILL.md) | MIT |
 | principle-boundary-discipline | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/principle-boundary-discipline/SKILL.md) | MIT |
 | principle-build-the-lever | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/principle-build-the-lever/SKILL.md) | MIT |
@@ -32,6 +32,6 @@ This is independently written synthesis from the installed pinned catalog. Gener
 | principle-type-system-discipline | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/principle-type-system-discipline/SKILL.md) | MIT |
 | show-me-your-work | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/show-me-your-work/SKILL.md) | MIT |
 | verify-this | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/verify-this/SKILL.md) | MIT |
-| writing-for-agents | [Primary source](https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/writing-for-agents/SKILL.md) | MIT |
+| writing-for-agents | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/productivity/writing-for-agents/SKILL.md) | MIT |
 
 Selected by static reuse/portability fit, not a benchmark of quality or usage. Host tools and model names are capability-dependent; missing execution or independence remains explicit. Source defaults never create new user authority, private-history access, model spend, publication, or merge permission.

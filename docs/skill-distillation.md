@@ -85,5 +85,5 @@ locally under `.tkstack/evidence/distillation/`. The decision inventory and
 package-contained provenance are the shareable source record.
 
 The distillation record describes the source revision reviewed at that time;
-the later Pstack 0.15.43 pin adds native skills without claiming they were
+the later Pstack pins, through 0.15.51, add native skills (including no-prose and reframe) without claiming they were
 part of that earlier distillation.
