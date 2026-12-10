@@ -95,10 +95,11 @@ choices, conditional references, and retained native specialists.
 ## Graphify (1)
 
 The official Graphify Labs skill uses matching native Codex/Claude variants and
-its generic Agent Skills variant for Cursor. All eight reference sidecars are
-bundled in each generated view. This repository does not commit a PyPI lock for
-the host `graphifyy` package. MCP, hooks, state conventions, and native
-validation are described in [Graphify setup](graphify.md).
+its generic Agent Skills variant for Cursor. The pinned snapshot is graphifyy
+0.9.129, with the same eight reference sidecars and unchanged `graphify-mcp`
+entry. This repository does not commit a PyPI lock for the host `graphifyy`
+package. MCP, hooks, state conventions, and native validation are described in
+[Graphify setup](graphify.md).
 
 ## Official Caveman (22)
 
@@ -135,14 +136,16 @@ documented in [Caveman setup](caveman.md).
 
 [`openwiki`](../vendor/openwiki/integrations/openwiki/SKILL.md) is LangChain's
 official skill for repository wiki retrieval, generation, and updates through
-its resumable MCP lifecycle. The local runtime and all three MCP host identities
-are configured; see [installation and evidence](openwiki.md).
+its resumable MCP lifecycle. The vendored copy is the 0.9.0 snapshot. The
+local runtime and all three MCP host identities are configured; see
+[installation and evidence](openwiki.md).
 
 ## GitHub Lever (16)
 
-Lever's native menu exposes `/lever`; the other skills are routed verbs with
-upstream `user-invocable: false` metadata preserved. Menus and Copilot-specific
-capabilities depend on the actual host. See [setup and dials](lever.md).
+Lever's native menu exposes `/lever <verb>` and `/lever <plain words>`. The
+other skills are routed verbs with upstream `user-invocable: false` metadata
+preserved. Menus and Copilot-specific capabilities depend on the actual host.
+See [setup and dials](lever.md).
 
 | Verb | Skill |
 | --- | --- |

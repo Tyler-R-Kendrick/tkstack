@@ -86,4 +86,7 @@ package-contained provenance are the shareable source record.
 
 The distillation record describes the source revision reviewed at that time;
 the later Pstack pins, through 0.15.51, add native skills (including no-prose and reframe) without claiming they were
-part of that earlier distillation.
+part of that earlier distillation. Later tool-backed pins (headroom 0.46.0,
+openwiki 0.9.0, graphify 0.9.129, and the current rtk, open-design, skillopt,
+and lever revisions) are installed snapshots. The JSON inventory stays on the
+reviewed revisions. Live package provenance follows the current pins.

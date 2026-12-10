@@ -9,7 +9,7 @@ This is independently written synthesis from the installed pinned catalog. Gener
 | claude-handoff | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/in-progress/claude-handoff/SKILL.md) | MIT |
 | domain-modeling | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/domain-modeling/SKILL.md) | MIT |
 | handoff | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/productivity/handoff/SKILL.md) | MIT |
-| openwiki | [Primary source](https://github.com/langchain-ai/openwiki/blob/305599f8e44203f9ca6b74bb6b38eebaf0b0405e/integrations/openwiki/SKILL.md) | MIT |
+| openwiki | [Primary source](https://github.com/langchain-ai/openwiki/blob/2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39/integrations/openwiki/SKILL.md) | MIT |
 | weekly-review | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/weekly-review/SKILL.md) | MIT |
 | what-did-i-get-done | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/what-did-i-get-done/SKILL.md) | MIT |
 | writing-for-agents | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/productivity/writing-for-agents/SKILL.md) | MIT |

@@ -8,10 +8,10 @@ This is independently written synthesis from the installed pinned catalog. Gener
 | --- | --- | --- |
 | architect | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/architect/SKILL.md) | MIT |
 | arena | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/arena/SKILL.md) | MIT |
-| autonomous-delivery | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/autonomous-delivery/SKILL.md) | MIT |
-| autonomy-dial | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/autonomy-dial/SKILL.md) | MIT |
+| autonomous-delivery | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/autonomous-delivery/SKILL.md) | MIT |
+| autonomy-dial | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/autonomy-dial/SKILL.md) | MIT |
 | babysit-pr | [Primary source](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/babysit-pr/SKILL.md) | MIT |
-| brief | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/brief/SKILL.md) | MIT |
+| brief | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/brief/SKILL.md) | MIT |
 | check-compiler-errors | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/check-compiler-errors/SKILL.md) | MIT |
 | chief-of-staff | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/in-progress/chief-of-staff/SKILL.md) | MIT |
 | code-review | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/code-review/SKILL.md) | MIT |
@@ -19,7 +19,7 @@ This is independently written synthesis from the installed pinned catalog. Gener
 | control-cli | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/control-cli/SKILL.md) | MIT |
 | control-ui | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/control-ui/SKILL.md) | MIT |
 | council | [Primary source](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/council/SKILL.md) | MIT |
-| cross-model-review | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/cross-model-review/SKILL.md) | MIT |
+| cross-model-review | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/cross-model-review/SKILL.md) | MIT |
 | domain-modeling | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/domain-modeling/SKILL.md) | MIT |
 | figure-it-out | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/figure-it-out/SKILL.md) | MIT |
 | file-pr | [Primary source](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/file-pr/SKILL.md) | MIT |
@@ -35,8 +35,8 @@ This is independently written synthesis from the installed pinned catalog. Gener
 | implement-spec | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/implement-spec/SKILL.md) | MIT |
 | improve-codebase-architecture | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/improve-codebase-architecture/SKILL.md) | MIT |
 | interrogate | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/pstack/skills/interrogate/SKILL.md) | MIT |
-| keep-the-pool-full | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/keep-the-pool-full/SKILL.md) | MIT |
-| landing-plan | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/landing-plan/SKILL.md) | MIT |
+| keep-the-pool-full | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/keep-the-pool-full/SKILL.md) | MIT |
+| landing-plan | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/landing-plan/SKILL.md) | MIT |
 | leaving-pr-comments | [Primary source](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/leaving-pr-comments/SKILL.md) | MIT |
 | loop-on-ci | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/loop-on-ci/SKILL.md) | MIT |
 | make-pr-easy-to-review | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/make-pr-easy-to-review/SKILL.md) | MIT |
@@ -44,10 +44,10 @@ This is independently written synthesis from the installed pinned catalog. Gener
 | modernize | [Primary source](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/modernize/SKILL.md) | MIT |
 | new-branch-and-pr | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/new-branch-and-pr/SKILL.md) | MIT |
 | pr | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/pr/SKILL.md) | MIT |
-| pr-shepherd | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/pr-shepherd/SKILL.md) | MIT |
-| progress-contract | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/progress-contract/SKILL.md) | MIT |
+| pr-shepherd | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/pr-shepherd/SKILL.md) | MIT |
+| progress-contract | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/progress-contract/SKILL.md) | MIT |
 | prototype | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/prototype/SKILL.md) | MIT |
-| refactor-pipeline | [Primary source](https://github.com/github/lever/blob/f859d0aa2be96981157ee0480655c84877e3cd98/skills/refactor-pipeline/SKILL.md) | MIT |
+| refactor-pipeline | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/refactor-pipeline/SKILL.md) | MIT |
 | review-and-ship | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/review-and-ship/SKILL.md) | MIT |
 | run-smoke-tests | [Primary source](https://github.com/poteto/plugins/blob/74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12/cursor-team-kit/skills/run-smoke-tests/SKILL.md) | MIT |
 | setup-ts-deep-modules | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/in-progress/setup-ts-deep-modules/SKILL.md) | MIT |

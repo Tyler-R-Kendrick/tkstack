@@ -56,12 +56,19 @@ symlinked components, so the two installers should not manage the same files.
 
 ## Evidence and sources
 
-The six vendored documentation/skill/metadata files come unchanged from
-[`305599f8e44203f9ca6b74bb6b38eebaf0b0405e`](https://github.com/langchain-ai/openwiki/tree/305599f8e44203f9ca6b74bb6b38eebaf0b0405e).
-Their Git blob identities and modes are in `sources.lock.json`. They document
-the earlier 0.7.2 snapshot; the installed CLI and current skill may be newer.
-Only `integrations/openwiki` is installed as a skill; upstream connector-authoring
-and Mermaid helpers are not added to the global skill catalog.
+The six vendored documentation/skill/metadata files are the 0.9.0 snapshot at
+[`2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39`](https://github.com/langchain-ai/openwiki/tree/2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39).
+Their Git blob identities and modes are in `sources.lock.json`. Home setup
+still installs the latest npm CLI, which can be newer than this pin.
+`openwiki_read` `includeProvenance` locates recorded sources and Claim
+evidence versions; it does not assert freshness. Planning results cap long
+lists (`changedPathCount`, `claimIssueCount`, `changedPathsTruncated`,
+`claimIssuePages`). Recover truncated paths with `git diff` and
+`git ls-files`, excluding `openwiki/` and `.openwikiignore`.
+`deferUnplannedClaimIssues: true` leaves unrelated stale Claim pages for a
+later full update and keeps the completed run interrupted until that debt is
+reconciled. Only `integrations/openwiki` is installed as a skill; upstream
+connector-authoring and Mermaid helpers are not added to the global skill catalog.
 
 Native smoke evidence is stored in ignored
 `.tkstack/evidence/openwiki/native-mcp.json`. It records real MCP initialization,

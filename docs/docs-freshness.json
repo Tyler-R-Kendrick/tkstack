@@ -270,7 +270,7 @@
         },
         "skills/learn/skills/skillify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "2a66f940942f2f30605b41fc0a2a8b6919c69baf"
+          "oid": "6894af74b40137076c43b84557f8ee5e70e2e777"
         },
         "skills/learn/skills/skillify/references/executable-workflows.md": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Skillify source-revision links and the Pstack install-file expectation now match the re-synced snapshots. Authoring and documentation pages do not quote those details."
+      "reason": "Skillify lever provenance now cites the current lever snapshot. Authoring docs do not describe that pin."
     },
     "catalog": {
       "docs": {
@@ -472,7 +472,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "bcbcd067d136bb5e8cd3c5305de0a3cdab006fd4"
+          "oid": "6e8df1f28470e6335367fcc22b255234462601e1"
         },
         "docs/t3code.md": {
           "mode": "100644",
@@ -526,11 +526,11 @@
         },
         "sources.lock.json": {
           "mode": "100644",
-          "oid": "348c0c0d2af394570d47281aa12445fede5e5887"
+          "oid": "382514622098a598732507674a37d4833c51f2f9"
         }
       },
       "no_doc_impact": false,
-      "reason": "Routed the new upstream skills, allowlisted installer-view duplicates, and updated inventory counts and pin citations to the re-synced snapshots."
+      "reason": "Reviewed re-synced rtk, headroom 0.46.0, open-design, skillopt, lever, openwiki 0.9.0, and graphify 0.9.129. Counts, placement, and graphify-mcp are unchanged. Live pins moved; the distillation record and SkillOpt trial did not."
     },
     "documentation": {
       "docs": {
@@ -942,15 +942,15 @@
         },
         "docs/skill-distillation.md": {
           "mode": "100644",
-          "oid": "8ce075277b6643514718d1e85b55a3241c167e32"
+          "oid": "c045e9610c0eb0c963100b69bce7a27edce080fb"
         },
         "docs/skill-evolution.md": {
           "mode": "100644",
-          "oid": "0d8b07b5acca721972f0a87bcd79104a793b7f8e"
+          "oid": "76d4806548d7f566e287d1b28acb51be0938330e"
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "bcbcd067d136bb5e8cd3c5305de0a3cdab006fd4"
+          "oid": "6e8df1f28470e6335367fcc22b255234462601e1"
         },
         "docs/standards.md": {
           "mode": "100644",
@@ -1304,11 +1304,11 @@
         },
         "skills/document/references/openwiki.md": {
           "mode": "100644",
-          "oid": "26c015a579bc80c35d4f634c71db256f664fd187"
+          "oid": "04156b2c10949199704182b0cc1b321a47cc72d1"
         },
         "skills/document/references/sources.md": {
           "mode": "100644",
-          "oid": "4dbf8b575a4c898cb454ddf7896c7e55498315ba"
+          "oid": "dbd2422d69e5924356cae32096d2637af8f07937"
         },
         "skills/document/references/storage.md": {
           "mode": "100644",
@@ -1344,7 +1344,7 @@
         },
         "skills/document/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "81142b4a1ace70474fe468f1564259b279937ad8"
+          "oid": "a5125b8b15698ece241d1296ee9607fd2ea93c7a"
         },
         "skills/hill-climb/LICENSE": {
           "mode": "100644",
@@ -1432,7 +1432,7 @@
         },
         "skills/hill-climb/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "b10ee11176587e6a2a56d1a709399b7edd1e454d"
+          "oid": "bfd7d0dff4f8d465fda6d01c833fada8a3e73302"
         },
         "skills/hill-climb/references/execution.md": {
           "mode": "100644",
@@ -1728,7 +1728,7 @@
         },
         "skills/learn/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "6c849c4aba250f7c88cd10901619ead9c6c8f448"
+          "oid": "6d736ec84d1f7e5cf2f58b38ac72507a0842a819"
         },
         "skills/learn/references/execution.md": {
           "mode": "100644",
@@ -1812,7 +1812,7 @@
         },
         "skills/learn/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "1a9aa23a9695df62f782ca610673b887059bcc80"
+          "oid": "0f9a546a34081359d2892e6104518bbe674d4755"
         },
         "skills/learn/skills/evalify/LICENSE": {
           "mode": "100644",
@@ -1948,7 +1948,7 @@
         },
         "skills/learn/skills/flowify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "8c75ca7d3b3b888560d64bb3b3ddb45c083e5983"
+          "oid": "788cc044566953b5a2826663fea47637e45573d5"
         },
         "skills/learn/skills/flowify/references/execution.md": {
           "mode": "100644",
@@ -2104,7 +2104,7 @@
         },
         "skills/learn/skills/hookify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "279578b1ce3d44fc8f92ecf8a09fbbc1c3fc2743"
+          "oid": "b8c149464b2bb5c36980a388ac1b89f803178bda"
         },
         "skills/learn/skills/hookify/references/enforcement-placement.md": {
           "mode": "100644",
@@ -2164,7 +2164,7 @@
         },
         "skills/learn/skills/hookify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "bbd5be1cc8a5ed9a618739a9cc50a02240cfb074"
+          "oid": "b1adc881727e640c230070245926e7971882e9a3"
         },
         "skills/learn/skills/instructify/LICENSE": {
           "mode": "100644",
@@ -2212,7 +2212,7 @@
         },
         "skills/learn/skills/instructify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "bb2b9d5bd21ae4c9594059663940c3eda7835430"
+          "oid": "8b6d6813ea4d0addeae506a6c452bf79c617d030"
         },
         "skills/learn/skills/instructify/references/execution.md": {
           "mode": "100644",
@@ -2268,7 +2268,7 @@
         },
         "skills/learn/skills/instructify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "738e775bb905faaefaf180675d6187c1b41ac536"
+          "oid": "baf314fed90d4cc15d07b26e7bb8ce802240574f"
         },
         "skills/learn/skills/lintify/LICENSE": {
           "mode": "100644",
@@ -2748,7 +2748,7 @@
         },
         "skills/sdlc/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "4303aa2c8aaf8832edc91acf381c6f4a4f035603"
+          "oid": "3191211158c4cfea7ec0cd1019d71d54c268d577"
         },
         "skills/sdlc/references/durable-task-graph.md": {
           "mode": "100644",
@@ -2792,7 +2792,7 @@
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "76ed27afbd995a5d87b66ae1e4d6bb7540e84f9d"
+          "oid": "54bce8669c3ca6f50043339fdf304cdb2e915867"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -3180,7 +3180,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Routed the new upstream skills, allowlisted installer-view duplicates, and updated inventory counts and pin citations to the re-synced snapshots."
+      "reason": "Reviewed re-synced rtk, headroom 0.46.0, open-design, skillopt, lever, openwiki 0.9.0, and graphify 0.9.129. Counts, placement, and graphify-mcp are unchanged. Live pins moved; the distillation record and SkillOpt trial did not."
     }
   },
   "object_format": "sha1",
