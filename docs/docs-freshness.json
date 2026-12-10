@@ -1283,7 +1283,7 @@
         },
         "skills/document/SKILL.md": {
           "mode": "100644",
-          "oid": "404075b45ff81b037d2ad35829dcbe5e0501c2d2"
+          "oid": "abb7c76528bb42b92b882d117dca8b07f753aa2b"
         },
         "skills/document/commands/help.md": {
           "mode": "100644",
@@ -1363,7 +1363,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "395657b858e77fca507b4acc0277c00ff945a7cb"
+          "oid": "8989281e6cef38547a2c1793c68f7593de757843"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -3119,7 +3119,7 @@
         },
         "skills/write/SKILL.md": {
           "mode": "100644",
-          "oid": "d8ed0139e14687e16c3dfd27df25aeadd9ae24cb"
+          "oid": "ec9e6ec774478e991b47402b4a4e2c2c69090c82"
         },
         "skills/write/commands/help.md": {
           "mode": "100644",
@@ -3191,7 +3191,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Restored the system-tracing requirement to try an alternative explanation and attempt to disprove the leading account. Mapped skills pages do not quote that sentence."
+      "reason": "Restored a short execute and verify sequence in the document, write, and hill-climb entrypoints. Mapped skills pages already require an execution spine and do not quote these steps."
     }
   },
   "object_format": "sha1",

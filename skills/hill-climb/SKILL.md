@@ -40,6 +40,13 @@ Improve an actual outcome through bounded attributable experiments. Installing t
 | Build or improve a task-specific Git experiment harness | [Git-backed experiments](references/git-experiments.md) |
 | Capture a task harness brief | [Task harness template](templates/task-harness.json) |
 
-Follow the stage reference before changing the target. Missing proof stays inconclusive. `scripts/hill_climb.py` checks supported receipts, not experiment truth. In an active `sdlc` workflow, keep its leased worktrees, evidence review, and delivery rules when they do not require another agent or model. See [sources](references/sources.md) and [added synthesis](references/distilled-sources.md).
+Read the stage reference, then:
+
+1. Ground the workload and prove the instrument can distinguish good from bad. Freeze inputs, metric, runner, grader, guardrails, splits, threshold, and budget.
+2. Measure unchanged noise before proposing a win. Separate a failed launcher or an empty trace from model behavior.
+3. Change one hypothesis per round. Compare it with the same incumbent. Keep or revert from evidence and retain rejected attempts.
+4. Confirm a fixed winner on untouched cases. Preserve user targets and stop rules. Missing proof stays inconclusive.
+
+`scripts/hill_climb.py` checks supported receipts, not experiment truth. In an active `sdlc` workflow, keep its leased worktrees, evidence review, and delivery rules when they do not require another agent or model. See [sources](references/sources.md) and [added synthesis](references/distilled-sources.md).
 
 For session/repository/workspace records, read [local state storage](references/storage.md).

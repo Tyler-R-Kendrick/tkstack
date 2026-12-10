@@ -32,7 +32,12 @@ Establish the audience, purpose, factual material, intended voice, and deliverab
 | Explore ideas or collect raw material | [Fragments](references/fragments.md) |
 | Turn material into an argument or article | [Shape and grounding](references/shape-and-grounding.md) |
 
-Follow the matching reference. Separate evidence, examples, and quotes from unsupported claims. Ground a new concept before a later passage depends on it. Do not invent an anecdote, quote, statistic, citation, or stronger conclusion. Name the missing material or narrow the claim. Ask the user to choose between alternatives only in an explicitly interactive session or when a material preference is missing.
+Read the matching reference, then:
+
+1. Read the supplied material. Identify what the reader knows and the change the piece should produce.
+2. Separate evidence, examples, and quotes from unsupported claims. Ground a new concept before a later passage depends on it.
+3. Draft to the requested scope. Ask the user to choose between alternatives only in an explicitly interactive session or when a material preference is missing.
+4. Re-read the draft for continuity, factual support, voice, and purpose. Do not invent an anecdote, quote, statistic, citation, or a stronger conclusion. Name the missing material or narrow the claim.
 
 Keep raw notes distinct from the finished article. Re-read files before updating them and preserve concurrent author edits. Use `unslop` when available; it does not replace the writing task. Publication is a separate authorized effect.
 
