@@ -1,5 +1,9 @@
 # Review requirements and standards independently
 
+Follow [PR evidence](delivery-and-handoff.md#pr-evidence) from draft through
+merge. Inspect the actual report and captures against the current base and head.
+In review-only mode report gaps without publishing or editing the PR.
+
 Pin the base, reviewed head or dirty diff, workload/spec, and repository standards.
 Read surrounding code and reachable callers. Review two independent questions:
 does the change fulfill the intended behavior, and does it preserve the project's

@@ -27,3 +27,16 @@ review. Avoid private transcript mining or fabricated progress.
 to a UI acceptance requirement, and run only the owning package or affected test
 files for a scoped edit. **Boundary:** a documentation-only change needs
 link/content review, not an unrelated browser suite or new measurement program.
+
+## Pull requests
+
+For every PR, including drafts and each stack layer, capture acceptance and
+regression evidence during development. Use relevant before/after screenshots,
+video, sanitized HAR summaries, test output or benchmarks. Remove secrets and
+personal data. When authorized, publish a report tied to the tested commit in
+GitHub's Artifacts tab and link it in the PR body. If unavailable, explain why
+and include sanitized evidence or a reviewer-accessible link in the body.
+Refresh after fixes or restacks. Inspect current evidence before ready, approval,
+auto-merge or merge. Flag missing proof and never waive required checks.
+Record the base and head, steps, expected and observed outcomes, and gaps.
+Never share raw HAR files. Reviewers inspect the actual evidence and rerun risky cases.

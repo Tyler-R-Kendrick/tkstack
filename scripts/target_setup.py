@@ -39,6 +39,17 @@ def instructify(root):
     return load("install_instructions", root / "skills/learn/skills/instructify/scripts/instructify.py")
 
 
+PR_EVIDENCE = """For every PR, including drafts and each stack layer, capture acceptance and
+regression evidence during development. Use relevant before/after screenshots,
+video, sanitized HAR summaries, test output or benchmarks. Remove secrets and
+personal data. When authorized, publish a report tied to the tested commit in
+GitHub's Artifacts tab and link it in the PR body. If unavailable, explain why
+and include sanitized evidence or a reviewer-accessible link in the body.
+Refresh after fixes or restacks. Inspect current evidence before ready, approval,
+auto-merge or merge. Flag missing proof and never waive required checks.
+"""
+
+
 def instruction_changes(root, target, harnesses, scope="project", remove=False, previous=()):
     helper = instructify(root)
     content = (
@@ -50,6 +61,7 @@ def instruction_changes(root, target, harnesses, scope="project", remove=False, 
         'If `.constrain/config.json` exists, run `.tkstack/tkstack skills constrain -- native check --repo .` before completion.\n'
         'Invoke compiled skills with `.tkstack/tkstack skills <name> -- <command>` from the working workspace.\n'
     )
+    content += PR_EVIDENCE
     paths = {} if target == root else {'AGENTS.md': content}
     if target != root and ('claude' in harnesses or 'claude' in previous):
         paths['CLAUDE.md'] = '@AGENTS.md\n' if 'claude' in harnesses else None
@@ -63,6 +75,7 @@ def instruction_changes(root, target, harnesses, scope="project", remove=False, 
                      f"Bundled tool commands are in `{target / '.tkstack/bin'}`. "
                      "Use the scratch skill for task-owned drafts, notes and exploratory evaluations in the active project's ignored .tkstack/.scratch directory. "
                      "Never commit scratch; promote requested durable artifacts and clean up only your own finished task directory.\n")
+        home_body += PR_EVIDENCE
         if "codex" in harnesses or "codex" in previous:
             paths[codex_directory(target, scope) / "AGENTS.md"] = home_body if "codex" in harnesses else None
         if "claude" in harnesses or "claude" in previous:

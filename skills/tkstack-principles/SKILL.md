@@ -35,7 +35,7 @@ Read the full reference whose trigger matches the current decision:
 | Code or executable workflow design | [Concurrency by design](references/concurrency-by-design.md) |
 | Scope, abstraction, dependencies, or refactoring | [Smallest complete change](references/minimal-complete-change.md) |
 | Data shapes, module ownership, or public behavior | [Interfaces and invariants](references/interfaces-and-invariants.md) |
-| Completion claims, verification, or context expansion | [Evidence and context](references/evidence-and-context.md) |
+| Drafting, reviewing or managing PRs, completion claims, verification, or context expansion | [Evidence and context](references/evidence-and-context.md) |
 
 Follow that reference. The first two principles are the user's explicit standing preferences. The other references are curated adaptations from the installed catalog, not invented correction evidence. Preserve source distinctions in [the provenance notes](references/distilled-sources.md).
 

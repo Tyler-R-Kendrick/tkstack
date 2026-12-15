@@ -61,6 +61,10 @@ Invoke `.tkstack/tkstack skills sdlc -- help` for read-only command discovery. U
 
 Follow the matching reference before implementation. Full mode freezes the original and branch workloads, leases an atomic DAG, uses isolated sparse COW worktrees, and reconciles exact-head evidence before stacked delivery. Unsupported strict COW or missing delegation is a blocker unless the task permits a fallback. Persist graph coordination in scoped `.tkstack/sdlc/`, outside temporary sessions. An unexpected requirement, architecture, or cross-owner contract finding pauses the affected branches and returns to the outer loop. Preserve the original workload. Apply an authorized amendment or ADR before resuming.
 
+Capture acceptance and regression [PR evidence](references/delivery-and-handoff.md#pr-evidence)
+during implementation. Publish to the Artifacts tab for authorized drafts and
+open PRs, refresh each affected layer and verify before approval or merge.
+
 Plan, review, and handoff modes do not dispatch the full swarm or publish PRs. The requested effect boundary and existing authorization govern delivery. Babysit authorized PRs, address every concern, keep CI green, and squash stacks root first only inside that boundary. Do not weaken checks or fabricate review independence. Sources and preserved policies are in [the distillation notes](references/distilled-sources.md).
 
 For session/repository/workspace records, read [local state storage](references/storage.md).

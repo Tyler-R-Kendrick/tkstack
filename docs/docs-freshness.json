@@ -4,7 +4,7 @@
       "docs": {
         "README.md": {
           "mode": "100644",
-          "oid": "c8a441bde2e4f059a05647e1fa697bdea96a4b4e"
+          "oid": "99dc8424fd0886d7e595cd601977bf3fe6371844"
         },
         "docs/codify.md": {
           "mode": "100644",
@@ -19,6 +19,7 @@
           "oid": "b426f8d346b4e985685c253aa328fb6c3ae90570"
         }
       },
+      "docs_refresh_reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions.",
       "inputs": {
         "skills/learn/skills/codify/LICENSE": {
           "mode": "100644",
@@ -452,7 +453,7 @@
       "docs": {
         "README.md": {
           "mode": "100644",
-          "oid": "c8a441bde2e4f059a05647e1fa697bdea96a4b4e"
+          "oid": "99dc8424fd0886d7e595cd601977bf3fe6371844"
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
@@ -460,7 +461,7 @@
         },
         "docs/harnesses.md": {
           "mode": "100644",
-          "oid": "1e8bf282bad553d201e5630b63917a4b7bff1d74"
+          "oid": "f74986de0f3c08b85f860b9a354917acb6f4c8b7"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -498,7 +499,7 @@
         },
         ".cursor/rules/tkstack-steering.mdc": {
           "mode": "100644",
-          "oid": "a416971ceda6ebb2ef568f7ff64a816bb000187e"
+          "oid": "d3855bfaa2404657197ec4fbb38047dc0da41bd9"
         },
         ".github/lever.yml": {
           "mode": "100644",
@@ -542,13 +543,13 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Catalog inputs that changed are plugin.json and .claude-plugin/plugin.json (0.8.0 to 0.8.1 because Scratch was added), marketplace plugin descriptions and versions, and .cursor/rules/tkstack-steering.mdc, now the installed copy of the AGENTS.md startup block. skills/skills.json did not change. Mapped docs: README lists Scratch in the personal profile; skills.md inventories 11 developed skills and 9 Learn subskills, including constrain, evalify, and testify, and collapses other placement to the routing guide; harnesses.md says the repository startup block lives in AGENTS.md and the Cursor rule is the copy installed projects load; normalization.md records the AGENTS.md block and the CLAUDE.md import. docs/skill-marketplace.md is now a catalog page. It documents skills CLI 1.10.1 discovery with --list, and the distribution table and package paths include scratch and constrain. no_doc_impact is false because those pages changed."
+      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
     },
     "documentation": {
       "docs": {
         "README.md": {
           "mode": "100644",
-          "oid": "c8a441bde2e4f059a05647e1fa697bdea96a4b4e"
+          "oid": "99dc8424fd0886d7e595cd601977bf3fe6371844"
         },
         "docs/documentation.md": {
           "mode": "100644",
@@ -571,7 +572,7 @@
         "AGENTS.md": {
           "mode": "100644",
           "normalized": "installer-steering-v1",
-          "oid": "4992d8904b5eec36e978678c4df156805c96efb6"
+          "oid": "17d02b0cc1acbc2b4364612c00ea30212505cc49"
         },
         "docs/docs-policy.json": {
           "mode": "100644",
@@ -791,13 +792,13 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "AGENTS.md is the single committed steering source. CLAUDE.md is only @AGENTS.md and no longer repeats the block. documentation.md says the checker normalizes one well-formed block, self-project setup preserves both files, and the catalog area includes docs/skill-marketplace.md. The mapping policy adds that page to catalog. README's profile table and Constrain summary also changed. The docs checker source and the documentation tests were not edited. no_doc_impact is false because README and documentation.md changed."
+      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
     },
     "execution": {
       "docs": {
         "README.md": {
           "mode": "100644",
-          "oid": "c8a441bde2e4f059a05647e1fa697bdea96a4b4e"
+          "oid": "99dc8424fd0886d7e595cd601977bf3fe6371844"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -808,6 +809,7 @@
           "oid": "f37747bd3c5a757eed1106afb9c07ed40eb6a2ff"
         }
       },
+      "docs_refresh_reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions.",
       "inputs": {
         "src/runner.json": {
           "mode": "100644",
@@ -825,7 +827,7 @@
       "docs": {
         "README.md": {
           "mode": "100644",
-          "oid": "c8a441bde2e4f059a05647e1fa697bdea96a4b4e"
+          "oid": "99dc8424fd0886d7e595cd601977bf3fe6371844"
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
@@ -833,7 +835,7 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "1421b3aaa96fd253d45fef9901f8b00946a44db6"
+          "oid": "7eb01f3aa842761f08b8d024403ae088ec9c76ed"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -875,7 +877,7 @@
         },
         "scripts/target_setup.py": {
           "mode": "100644",
-          "oid": "68289522c46825447c4f584c367f8d4bae289dc9"
+          "oid": "e15e5ebbc1c48aaaeb5cb583887b1879cd4e554f"
         },
         "src/README.md": {
           "mode": "100644",
@@ -899,13 +901,13 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Setup inputs are unchanged: install.sh, scripts, src (except the docs checker), workflows, and devcontainer files were not edited. Shared mapped docs did change. README's profile table puts Scratch in the personal set and web performance in development, says omitting --profile selects catalog, and points the Constrain summary at the skill instead of restating the mutation procedure. normalization.md says self-project setup preserves the committed AGENTS.md block and the CLAUDE.md import. no_doc_impact is false because those pages changed."
+      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
     },
     "skills": {
       "docs": {
         "README.md": {
           "mode": "100644",
-          "oid": "c8a441bde2e4f059a05647e1fa697bdea96a4b4e"
+          "oid": "99dc8424fd0886d7e595cd601977bf3fe6371844"
         },
         "docs/agent-plugins.md": {
           "mode": "100644",
@@ -953,7 +955,7 @@
         },
         "docs/sdlc.md": {
           "mode": "100644",
-          "oid": "ae1b1d6d94be37bde2a4054da5d96ba10278574d"
+          "oid": "be9bb0ac4167823f353fa30da33dea5e21aa8164"
         },
         "docs/skill-distillation.md": {
           "mode": "100644",
@@ -2687,7 +2689,7 @@
         },
         "skills/sdlc/SKILL.md": {
           "mode": "100644",
-          "oid": "d25fc6cdb8aa4b7d8604a33046138fcf50ab1e7e"
+          "oid": "dee223e1f8fdb638973ce7e6bec551f5340b9358"
         },
         "skills/sdlc/commands/claim.md": {
           "mode": "100644",
@@ -2759,7 +2761,7 @@
         },
         "skills/sdlc/references/delivery-and-handoff.md": {
           "mode": "100644",
-          "oid": "da66615d20bdd80abbfe64ef8b6e19ef4338d143"
+          "oid": "e1d8753315f3d08306b88d5bc4b4310676c22419"
         },
         "skills/sdlc/references/distilled-sources.md": {
           "mode": "100644",
@@ -2787,7 +2789,7 @@
         },
         "skills/sdlc/references/operating-guide.md": {
           "mode": "100644",
-          "oid": "a1848f6c2c1ffc3ff6c4b98bb3696ad0adbe2e07"
+          "oid": "141ad7d7d091012cd4b6cd2eec438744f95d6f32"
         },
         "skills/sdlc/references/requirements-and-planning.md": {
           "mode": "100644",
@@ -2795,11 +2797,11 @@
         },
         "skills/sdlc/references/review-and-stacks.md": {
           "mode": "100644",
-          "oid": "a637548f9b4c1cbc897b8afac25137784d2f987c"
+          "oid": "6591864010d6040e087f434b663d60daba8f2ced"
         },
         "skills/sdlc/references/review-findings.md": {
           "mode": "100644",
-          "oid": "d3a52f428cda09604f6b75bd38ea6832caba9239"
+          "oid": "940d07e2b4a1b4627f4d107043a70c129217c476"
         },
         "skills/sdlc/references/routing.json": {
           "mode": "100644",
@@ -2871,7 +2873,7 @@
         },
         "skills/sdlc/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "605f832bc860a85100cee99e14f0bc67a4fc4ace"
+          "oid": "b017a869a53da5135b7e545caef8e4d5840d6dac"
         },
         "skills/sdlc/templates/evidence-plan.json": {
           "mode": "100644",
@@ -2915,7 +2917,7 @@
         },
         "skills/tkstack-principles/SKILL.md": {
           "mode": "100644",
-          "oid": "36c49cc8e5750bd003478761d0857c382ea7358c"
+          "oid": "3cb0e7b634752910bdb2c9a8ccf2cfc08702315e"
         },
         "skills/tkstack-principles/commands/help.md": {
           "mode": "100644",
@@ -2947,7 +2949,7 @@
         },
         "skills/tkstack-principles/references/evidence-and-context.md": {
           "mode": "100644",
-          "oid": "734b94e88f2e56b568da1e90d6a41480ba697c12"
+          "oid": "4f97d48bdac3ce35c8661c727f9c929cfa0b7349"
         },
         "skills/tkstack-principles/references/execution.md": {
           "mode": "100644",
@@ -2999,7 +3001,7 @@
         },
         "skills/tkstack-principles/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "38a695fbe297178d943819994832efb48e2d4e24"
+          "oid": "c4df83650ed9a85570847ae8ffbf95fc6db2fd4d"
         },
         "skills/unslop/LICENSE": {
           "mode": "100644",
@@ -3194,8 +3196,8 @@
           "oid": "eaab9bf1e2ff6224e4d97662272e7e2e5f4db780"
         }
       },
-      "no_doc_impact": true,
-      "reason": "v1 locks for investigate, reusify, and instructify were resnapshotted without zlib. Each existing case was replayed with codify.invoke: read-skill-model twice, reject-unknown-operation, and reject-unknown-model-parameter. check() reported current. Mapped skills docs were not edited."
+      "no_doc_impact": false,
+      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
     }
   },
   "object_format": "sha1",

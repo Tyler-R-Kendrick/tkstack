@@ -31,3 +31,12 @@ The installer checks link destinations and owned startup sections. The release s
 | Muse | Unsupported |
 | opencode | Symlink `<clone>/plugin/opencode/tokeneconomizer.ts` to `~/.config/opencode/plugins/tokeneconomizer.ts` |
 | t3code | None. Inherits Claude Code, Codex, Grok, or opencode. |
+
+## PR evidence defaults
+
+Project installs include the [PR evidence procedure](../skills/sdlc/references/delivery-and-handoff.md#pr-evidence)
+in shared AGENTS.md guidance. Claude imports that file. Cursor gets an always-on
+rule. Home installs include the rule in Codex and Claude startup instructions
+and Cursor steering. Skills-only hosts need project instructions or the shared
+[evidence principle](../skills/tkstack-principles/references/evidence-and-context.md#pull-requests) loaded. A t3code delegate uses its own host's instructions. Installation
+does not authorize publication or change account settings.
