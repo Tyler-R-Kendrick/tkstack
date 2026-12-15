@@ -2,6 +2,8 @@
 
 Personal agent dotfiles for working across repositories. The default installation includes the catalog and its bundled tool runtimes, refreshed from current upstream versions. Your project's build, formatting, Git settings, credentials and deployment policy stay with their existing owners.
 
+[PR evidence](docs/harnesses.md#pr-evidence-defaults) starts during development. For authorized draft and open PRs, publish a sanitized verification report in GitHub’s Artifacts tab or include an accessible fallback in the PR body.
+
 ## Install
 
 From a checkout at a revision you trust, run:

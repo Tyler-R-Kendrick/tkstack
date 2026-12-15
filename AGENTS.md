@@ -24,6 +24,18 @@ TKStack manages personal agent dotfiles. The consumer is a developer in another 
 - Run the related unittest modules for changed files first, plus installer preview, skill and routing checks, the constraint gate, and the documentation check. Run the full unittest suite only when asked or when the change is cross-cutting. Use the locked dependencies from CI. Reapply `python3 scripts/install.py --target .` after the suite to restore source views. Asyncio tests need local IPC.
 - Update mapped docs and refresh affected areas with an actual review reason. The optional maintainer pre-commit checks Git's staged snapshot. [Documentation maintenance](docs/documentation.md).
 
+## PR evidence
+
+For every PR, including drafts and each stack layer, capture acceptance and
+regression evidence during development. Use relevant before/after screenshots,
+video, sanitized HAR summaries, test output or benchmarks. Remove secrets and
+personal data. When authorized, publish a report tied to the tested commit in
+GitHub's Artifacts tab and link it in the PR body. If unavailable, explain why
+and include sanitized evidence or a reviewer-accessible link in the body.
+Refresh after fixes or restacks. Inspect current evidence before ready, approval,
+auto-merge or merge. Flag missing proof and never waive required checks.
+See [delivery and handoff](skills/sdlc/references/delivery-and-handoff.md#pr-evidence).
+
 ## Agent skills
 
 - Issue tracker: GitHub Issues in `Tyler-R-Kendrick/tkstack`. [Issue tracker](docs/agents/issue-tracker.md).

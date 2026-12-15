@@ -1,5 +1,9 @@
 # SDLC
 
+Follow [PR evidence](delivery-and-handoff.md#pr-evidence) from draft through
+merge. Inspect the actual report and captures against the current base and head.
+In review-only mode report gaps without publishing or editing the PR.
+
 Own the outer loop from the user's workload to verified delivery. Each worker
 owns a tight inner red/green loop at a public behavior or contract seam.
 

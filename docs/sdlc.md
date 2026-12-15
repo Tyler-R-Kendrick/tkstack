@@ -114,6 +114,10 @@ dependency. [Method and framework selection](../skills/sdlc/references/testing-s
    green. Land accepted code dependencies first using squash merges, restack
    children from saved parent boundaries, and refresh their proof and review.
 
+Follow the [PR evidence procedure](../skills/sdlc/references/delivery-and-handoff.md#pr-evidence)
+for drafts and every stack layer. Link the commit-specific Artifacts report or
+accessible fallback and recheck it after changes before approving or merging.
+
 Installation does not start agents, publish PRs, or merge this repository.
 An implementation invocation follows the task's established publication and
 merge scope without adding redundant permission checkpoints.

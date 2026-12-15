@@ -1,5 +1,9 @@
 # Independent review, evidence, and stacked delivery
 
+Follow [PR evidence](delivery-and-handoff.md#pr-evidence) from draft through
+merge. Inspect the actual report and captures against the current base and head.
+In review-only mode report gaps without publishing or editing the PR.
+
 Read this reference when a task branch reaches review, when a PR needs
 mitigation, or when landing a stack. The coordinator owns the dependency graph,
 PR lifecycle, and final compliance decision. Workers own their assigned changes.

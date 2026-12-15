@@ -4,6 +4,8 @@ Run the trusted checkout's `install.sh` from any directory. With no arguments it
 
 Setup creates an ignored `.tkstack/.scratch/` for task drafts and notes. Use the `scratch` skill to isolate, promote, and clean up. Promote durable artifacts to their tracked path; never commit scratch. Other `.tkstack` namespaces stay with their helpers.
 
+Run setup again to refresh [PR evidence defaults](harnesses.md#pr-evidence-defaults) for existing installations.
+
 ## Lifecycle
 
 1. Preview with `--dry-run`, then run the same command to apply. A home install fetches current upstream sources and provisions tool runtimes before linking the catalog. It needs network and Git. Node.js, uv, and Python use isolated environments, and each Python environment selects an interpreter compatible with those packages.

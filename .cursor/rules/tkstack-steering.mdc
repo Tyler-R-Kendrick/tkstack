@@ -12,3 +12,12 @@ When grading AI outputs, use the unslop skill and `.agents/steering/unslop/patte
 Use the learn tool's `show --all-scopes` for workspace, user, and global steering. The same rule ID uses nearest-scope precedence. Scoped roots come from `tkstack_state.py locations` and `TKSTACK_*_DIR` overrides. Use the scratch skill for drafts, notes, and exploratory evaluations in a task-owned, ignored `.tkstack/.scratch/` directory. Never commit scratch. Promote requested durable artifacts and clean up only your own finished, confirmed task directory. Use state helpers for other managed namespaces. Sessions stay ignored under `.tkstack/sessions/<session>/`. Learn consolidation extracts reusable rules and artifacts through the appropriate ___ify skills. Reports, audits, and automatic captures keep their scope.
 
 Before adding or changing tests, proofs, files, folders, docs, or budgets, use the installed constrain skill and its verification-selection reference. If `.constrain/config.json` exists in the working project, run the installed constrain checker against that project before completion. Preserve its reviewed budgets and suite records. Source checkout edits do not initialize another workspace. Verify the install target with `install.sh --target <absolute-workspace> --check`.
+
+For every PR, including drafts and each stack layer, capture acceptance and
+regression evidence during development. Use relevant before/after screenshots,
+video, sanitized HAR summaries, test output or benchmarks. Remove secrets and
+personal data. When authorized, publish a report tied to the tested commit in
+GitHub's Artifacts tab and link it in the PR body. If unavailable, explain why
+and include sanitized evidence or a reviewer-accessible link in the body.
+Refresh after fixes or restacks. Inspect current evidence before ready, approval,
+auto-merge or merge. Flag missing proof and never waive required checks.
