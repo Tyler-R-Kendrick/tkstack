@@ -2,6 +2,6 @@
   "name": "tkstack-evalify-runtime",
   "private": true,
   "dependencies": {
-    "promptfoo": "0.127.0"
+    "promptfoo": "0.128.0"
   }
 }
