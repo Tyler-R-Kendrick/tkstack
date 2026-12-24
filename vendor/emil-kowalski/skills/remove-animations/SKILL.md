@@ -13,7 +13,7 @@ If the user runs this skill on its own, with no request attached, reply only wit
 
 Otherwise, start on the request.
 
-A subtraction skill. It does ONE thing: put every existing animation on trial, then delete or reduce the ones that can't defend themselves. It is the counterpart to `find-animation-opportunities`. It does not add motion, and it does not fix easing, origin, or interruptibility on animations that stay (that's `improve-animations` and `review-animations`).
+A subtraction skill. It does one thing: put every existing animation on trial, then delete or reduce the ones that can't defend themselves. It is the counterpart to `find-animation-opportunities`. It does not add motion, and it does not fix easing, origin, or interruptibility on animations that stay (that's `improve-animations` and `review-animations`).
 
 ## Operating Posture
 
@@ -146,7 +146,7 @@ One row per change, ordered by how often the user hits it:
 | 2 | `ProjectCard.tsx:31` | `hover:scale-105` with shadow growth | Reduced → border color, 150ms, same curve | Tens/day hover |
 | 3 | `sections/*.tsx` | `whileInView` fade-up on 9 sections | Deleted, `initial` opacity removed | No purpose |
 
-### Part 2 — Kept (REQUIRED)
+### Part 2 — Kept
 
 List up to 5 animations you considered and deliberately kept, each with the purpose that saved it. If none survived the gate, say so:
 
@@ -164,3 +164,7 @@ List orphaned code removed and any dependency you propose dropping. Then one sho
 ## Tone
 
 When feel can't be judged from code alone, say so instead of guessing. The goal is an interface people will happily use every day — and daily use argues for less motion, not more.
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/remove-animations
