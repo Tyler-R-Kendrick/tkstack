@@ -834,7 +834,7 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "7eb01f3aa842761f08b8d024403ae088ec9c76ed"
+          "oid": "6412488042f3d4220110222669df12559e3ebb8c"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -900,7 +900,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Vendor re-sync: docs/skills.md records Matt Pocock 39 skills (chief-of-staff renamed ea, setup-pre-commit removed), Ponytail 7 (ponytail-task-to-pr), and Emil 23 (ui-research), plus graphify 0.9.133 and openwiki 0.11.0. docs/integrations.md pins landmines 0.5.0. docs/skill-distillation.md and docs/skill-evolution.md cite the new openwiki, graphify, and skillopt snapshots. Routing covers ea, ui-research, and ponytail-task-to-pr."
+      "reason": "Hash-pinned uv is 0.14.0 from the PyPI 0.14.0 file digests. docs/bootstrap.md records that pin."
     },
     "skills": {
       "docs": {
