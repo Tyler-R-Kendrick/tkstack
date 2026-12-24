@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "d57104120edb3d254e533e22b09a954b8c5c6778"
+          "oid": "92b6a8e48584d0003d8935cde54df912ef19d55a"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -615,7 +615,7 @@
         },
         "tests/test_evalify.py": {
           "mode": "100644",
-          "oid": "a4d215c613f21b0a775f9c59dc6e74221b265d74"
+          "oid": "1bedf4f36d95c1728a52a507432bc527d2fa736b"
         },
         "tests/test_experiment_agent_arm.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "tests/test_install.py spot-checks ea instead of chief-of-staff, and .constrain/reviews.json records that file hash. README.md and docs/documentation.md were not edited."
+      "reason": "tests/test_evalify.py and its review record follow the Promptfoo 0.128.0 pin. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {
@@ -1864,7 +1864,7 @@
         },
         "skills/learn/skills/evalify/references/evaluation.md": {
           "mode": "100644",
-          "oid": "f29ad0573114e2ea1be3d3388b7aaada6d445872"
+          "oid": "40440e27ce7f795bb510dfb110d88c1d367ace50"
         },
         "skills/learn/skills/evalify/references/execution.md": {
           "mode": "100644",
@@ -1872,11 +1872,11 @@
         },
         "skills/learn/skills/evalify/requirements/package-lock.json": {
           "mode": "100644",
-          "oid": "cf552d8bef406d7b8ee4672562e66d87dffa0ec3"
+          "oid": "718ea13f290ddc994015901f66dca661121453cc"
         },
         "skills/learn/skills/evalify/requirements/package.json": {
           "mode": "100644",
-          "oid": "818bda55c97ef4497f4513a2efb968b1b2a20402"
+          "oid": "53eb3dc71280af5ee32b9551ac81208fd737c2e9"
         },
         "skills/learn/skills/evalify/scripts/calibrate.cjs": {
           "mode": "100644",
@@ -1888,7 +1888,7 @@
         },
         "skills/learn/skills/evalify/scripts/evalify.py": {
           "mode": "100644",
-          "oid": "6dc7eabe94d6bc3cafc47ea93e5eb5aae654deae"
+          "oid": "26e826fe7a787702efc81927ae72b4cf58892af7"
         },
         "skills/learn/skills/evalify/scripts/json_contract.py": {
           "mode": "100644",
@@ -1920,7 +1920,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "7d15e70231d248ef3f63793e1c6dbc568e5a3c31"
+          "oid": "d860df19c07c515a1abf9be78c99cf7e712cb573"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -3195,8 +3195,8 @@
           "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Vendor re-sync: docs/skills.md records Matt Pocock 39 skills (chief-of-staff renamed ea, setup-pre-commit removed), Ponytail 7 (ponytail-task-to-pr), and Emil 23 (ui-research), plus graphify 0.9.133 and openwiki 0.11.0. docs/integrations.md pins landmines 0.5.0. docs/skill-distillation.md and docs/skill-evolution.md cite the new openwiki, graphify, and skillopt snapshots. Routing covers ea, ui-research, and ponytail-task-to-pr."
+      "no_doc_impact": true,
+      "reason": "Promptfoo pin moved from 0.127.0 to 0.128.0 and the lock no longer resolves cross-spawn 7.0.6 or ws 8.21.3. Mapped skill docs were not edited."
     }
   },
   "object_format": "sha1",
