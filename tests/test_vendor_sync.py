@@ -282,6 +282,9 @@ class VendorSyncTests(unittest.TestCase):
       self.assertIn("workflow_dispatch:",flow)
       self.assertIn("--require-hashes",flow)
       self.assertIn("--draft",flow)
+      self.assertNotRegex(flow,r"uv \d+\.\d+\.\d+")
+      self.assertIn("uv_pin=",flow)
+      self.assertIn("integrations/uv-requirements.txt",flow)
     with self.subTest("credentials"):
       blanked=0
       for step in runs:

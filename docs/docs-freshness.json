@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "7a853edadc1dceb617fa3bdda77b1a1c59b3fed4"
+          "oid": "4cf32d37199d7c52ce0edc4308d97478bc27bad2"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -787,11 +787,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "950ed371e5c0f83d0773092121ae09f966acbc0e"
+          "oid": "0b6fc574c1d9c7249a411ce05d3eb8a59d37f30f"
         }
       },
       "no_doc_impact": true,
-      "reason": "tests/test_vendor_sync.py checks the vendor-sync basic auth header. README.md and docs/documentation.md were not edited."
+      "reason": "tests/test_vendor_sync.py rejects a hardcoded uv version in vendor-sync.yml. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {
@@ -860,7 +860,7 @@
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "a92bb8481ac536bfed7552234691bb402c321613"
+          "oid": "ee1b6f6dd8794fd2184271e11cac14a06d8cac3e"
         },
         "install.sh": {
           "mode": "100755",
@@ -900,7 +900,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "vendor-sync.yml authenticates git ls-remote and push with HTTP basic x-access-token. docs/bootstrap.md does not describe that Authorization header."
+      "reason": "vendor-sync.yml reads the uv pin from integrations/uv-requirements.txt for the draft body and no longer names a version in the step. docs/bootstrap.md already records hash-pinned uv 0.14.0."
     },
     "skills": {
       "docs": {
