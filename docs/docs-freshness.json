@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "7b636b10c896cd016375963601b10838670b7f95"
+          "oid": "9c37ff7c83746717898324cafeb6dbde8545e0a8"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -711,7 +711,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "31eb403282cc8c1da9b22acd8d22d5a6bbc8e7c8"
+          "oid": "7b8ce5770efbb47c09ee0aac1e7359c09d517bed"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "tests/test_evalify.py rejects Node 22.22.1 against the Promptfoo engines field in the package lock. README.md and docs/documentation.md were not edited."
+      "reason": "tests/test_install.py names TokenEconomizer dispatch on check, status, and install. The review oracle now says Landmines 0.5.0 and that dispatch. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {

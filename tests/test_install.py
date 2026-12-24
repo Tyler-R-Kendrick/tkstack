@@ -1108,7 +1108,7 @@ class TEInstall(unittest.TestCase):
 			ih,ir=self.pair("v")
 			with patch.object(_tl,"economizer",lambda:SimpleNamespace(sync=spy)),patch.dict(os.environ,{"HOME":str(ih)},clear=1),redirect_stdout(live):
 				with _tl.installation(ir,ih,"home",{},fl(),lambda*a:0,lambda*a:0):0
-		assert seen==[(0,1,0,0),(0,0,1,0),(0,0,0,0)]and"Updating upstream"in live.getvalue()
+		assert seen==[(0,1,0,0),(0,0,1,0),(0,0,0,0)]and"Updating upstream"in live.getvalue(),"TokenEconomizer dispatch on check, status, and install"
 	def test_rm(self):
 		h=self.h;market=cm(h);put(market,"x\n");foreign=h/".config/opencode/plugins/other.ts";put(foreign,"keep\n")
 		self.go();assert(plug(h)/"built").is_file();removed=self.go(uninstall=1);log=self.hl.read_text()
