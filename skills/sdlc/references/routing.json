@@ -46,7 +46,7 @@
     "emil-kowalski": {
       "title": "Emil Kowalski",
       "best_for": "Design engineering, UI polish, and animation",
-      "summary": "Interface taste and motion from Emil Kowalski's design-engineering practice: whether to animate, how a group moves, gestures, interruptibility, layout shift, performance, native-feeling web, Swift, and UI library choice. ask-emil routes inside this set. emil-design-eng is the default. The UI variant picker is emil-prototype so Matt's prototype keeps its name. Shared .agents/skills placement. MIT."
+      "summary": "Interface taste and motion from Emil Kowalski's design-engineering practice: whether to animate, how a group moves, gestures, interruptibility, layout shift, performance, native-feeling web, Swift, UI library choice, and ui-research before a build. ask-emil routes inside this set. emil-design-eng is the default. The UI variant picker is emil-prototype so Matt's prototype keeps its name. Shared .agents/skills placement. MIT."
     },
     "ub-mode": {
       "title": "ub-mode",
@@ -61,7 +61,7 @@
     "ponytail": {
       "title": "Ponytail",
       "best_for": "The smallest change that still solves the task",
-      "summary": "Lazy-senior mode: subtract before adding, keep the diff reviewable, and audit a repo or a change for risk, debt, and lines that do not earn their place."
+      "summary": "Lazy-senior mode: subtract before adding, keep the diff reviewable, and audit a repo or a change for risk, debt, and lines that do not earn their place. ponytail-task-to-pr, only when named, turns one task into a reviewed open PR and does not merge."
     },
     "higgsfield": {
       "title": "Higgsfield",
@@ -257,10 +257,6 @@
       "phase": "debugging",
       "strengths": "Choose this to run the local compile and type-check and report failures. fix-ci reads a red pull-request check; this never leaves the workstation."
     },
-    "chief-of-staff": {
-      "phase": "implementation",
-      "strengths": "Choose this to pursue one long-running goal by coordinating subagents in a single session. wayfinder maps decision tickets across sessions."
-    },
     "choreograph": {
       "phase": "design & UI polish",
       "strengths": "Choose this when several elements must read as one motion. animate builds a single element; find-animation-opportunities only proposes places to move."
@@ -316,6 +312,10 @@
     "domain-modeling": {
       "phase": "architecture",
       "strengths": "Choose this to sharpen glossary and ADR language. document can record them; grill-with-docs interviews and writes those docs as it goes."
+    },
+    "ea": {
+      "phase": "implementation",
+      "strengths": "Choose this to delegate one session's work to fresh subagents and keep a dated wiki. wayfinder maps decision tickets across sessions."
     },
     "emil-design-eng": {
       "phase": "design & UI polish",
@@ -617,6 +617,10 @@
       "phase": "review",
       "strengths": "Choose this for a plain-language review of one change, including code the diff calls. code-review checks spec and standards; ponytail-audit covers the whole repository."
     },
+    "ponytail-task-to-pr": {
+      "phase": "implementation",
+      "strengths": "Choose this only when the user names it, to carry one task through code, an open PR, and review rounds. file-pr and new-branch-and-pr stop at the pull request; this does not merge."
+    },
     "poteto-mode": {
       "phase": "implementation",
       "strengths": "Choose this as Pstack's deep-first working style. ub-mode is Uncle Bob's reduced sequence; ponytail is the smallest diff."
@@ -805,10 +809,6 @@
       "phase": "release/ops",
       "strengths": "Choose this once, to set the issue tracker, triage labels, and domain-doc layout. setup-pstack sets models; triage runs after this layout exists."
     },
-    "setup-pre-commit": {
-      "phase": "release/ops",
-      "strengths": "Choose this to add Husky, lint-staged, typecheck, and tests at commit time. Installing the skill does not add Husky by itself. git-guardrails-claude-code blocks dangerous git commands."
-    },
     "setup-pstack": {
       "phase": "release/ops",
       "strengths": "Choose this to choose Pstack's per-role models. setup-matt-pocock-skills sets the issue tracker and domain docs, not model slugs."
@@ -909,6 +909,10 @@
       "phase": "TDD/clean-code discipline",
       "strengths": "Choose this for make-it-work, then make-it-right, then practice, with a failing test first. Do not follow its upstream commit-often and push-to-main Practice; tkstack commits only when asked and delivers stacked PRs. Pstack's tdd keeps that name."
     },
+    "ui-research": {
+      "phase": "discovery/requirements",
+      "strengths": "Choose this to measure a few real interfaces and leave one buildable recommendation. research is a general primary-source note; emil-prototype builds versions when the choice is still open."
+    },
     "ultracave": {
       "phase": "implementation",
       "strengths": "Choose this only for /ultracave. megacave is Classical Chinese; caveman is the default terse voice. Each fact is said once."
@@ -935,7 +939,7 @@
     },
     "wayfinder": {
       "phase": "discovery/requirements",
-      "strengths": "Choose this for a shared map of decision tickets when the work will not fit in one session. to-tickets breaks one spec; chief-of-staff coordinates inside one session."
+      "strengths": "Choose this for a shared map of decision tickets when the work will not fit in one session. to-tickets breaks one spec; ea coordinates inside one session."
     },
     "weekly-review": {
       "phase": "learning",
@@ -963,7 +967,7 @@
     },
     "wizard": {
       "phase": "implementation",
-      "strengths": "Choose this for steps only a human can perform, as an interactive bash wizard. Do not use it for work the agent can do. setup-pre-commit and the git guardrails are specific setups, not a general walkthrough."
+      "strengths": "Choose this for steps only a human can perform, as an interactive bash wizard. Do not use it for work the agent can do. git-guardrails-claude-code blocks dangerous git; this is the walkthrough."
     },
     "workflow-from-chats": {
       "phase": "learning",

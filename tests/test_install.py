@@ -454,7 +454,7 @@ elif action == 'find':
 			declared=re.search(r"^name:\s*(.*)$",text,re.M).group(1)
 			self.assertEqual(declared.strip().strip('\"\''),name)
 		self.assertEqual(skills["tdd"],ROOT/"vendor/pstack/skills/tdd")
-		for name in("full-send","full-stop","ask-matt","matt-tdd","deslop","chief-of-staff","git-guardrails-claude-code","learn","ub-mode","emil-design-eng","emil-prototype"):
+		for name in("full-send","full-stop","ask-matt","matt-tdd","deslop","ea","git-guardrails-claude-code","learn","ub-mode","emil-design-eng","emil-prototype"):
 			self.assertIn(name,skills)
 		self.assertEqual(skills["emil-prototype"],(ROOT/".tkstack/emil-kowalski/skills/prototype").resolve())
 		self.assertEqual(skills["prototype"],(ROOT/".tkstack/matt-pocock/skills/engineering/prototype").resolve())

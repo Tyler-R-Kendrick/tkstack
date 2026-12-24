@@ -88,7 +88,7 @@ choices, conditional references, and retained native specialists.
 
 The official Graphify Labs skill uses matching native Codex/Claude variants and
 its generic Agent Skills variant for Cursor. The pinned snapshot is graphifyy
-0.9.129, with the same eight reference sidecars and unchanged `graphify-mcp`
+0.9.133, with the same eight reference sidecars and unchanged `graphify-mcp`
 entry. This repository does not commit a PyPI lock for the host `graphifyy`
 package. MCP, hooks, state conventions, and native validation are described in
 [Graphify setup](graphify.md).
@@ -128,7 +128,7 @@ documented in [Caveman setup](caveman.md).
 
 [`openwiki`](../vendor/openwiki/integrations/openwiki/SKILL.md) is LangChain's
 official skill for repository wiki retrieval, generation, and updates through
-its resumable MCP lifecycle. The vendored copy is the 0.9.0 snapshot. The
+its resumable MCP lifecycle. The vendored copy is the 0.11.0 snapshot. The
 local runtime and all three MCP host identities are configured; see
 [installation and evidence](openwiki.md).
 
@@ -261,17 +261,17 @@ See [setup and dials](lever.md).
 | [`sol-loop`](../vendor/tstack/skills/sol-loop/SKILL.md) | main | User or model |
 | [`takeover`](../vendor/tstack/skills/takeover/SKILL.md) | main | User or model |
 
-## Matt Pocock (40)
+## Matt Pocock (39)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
 | [`ask-matt`](../vendor/matt-pocock/skills/engineering/ask-matt/SKILL.md) | engineering | User only |
-| [`chief-of-staff`](../vendor/matt-pocock/skills/in-progress/chief-of-staff/SKILL.md) | beta | User only |
 | [`claude-handoff`](../vendor/matt-pocock/skills/in-progress/claude-handoff/SKILL.md) | beta | User only |
 | [`code-review`](../vendor/matt-pocock/skills/engineering/code-review/SKILL.md) | engineering | User or model |
 | [`codebase-design`](../vendor/matt-pocock/skills/engineering/codebase-design/SKILL.md) | engineering | User or model |
 | [`diagnosing-bugs`](../vendor/matt-pocock/skills/engineering/diagnosing-bugs/SKILL.md) | engineering | User or model |
 | [`domain-modeling`](../vendor/matt-pocock/skills/engineering/domain-modeling/SKILL.md) | engineering | User or model |
+| [`ea`](../vendor/matt-pocock/skills/in-progress/ea/SKILL.md) | beta | User only |
 | [`git-guardrails-claude-code`](../vendor/matt-pocock/skills/misc/git-guardrails-claude-code/SKILL.md) | misc | User or model |
 | [`grill-me`](../vendor/matt-pocock/skills/productivity/grill-me/SKILL.md) | productivity | User only |
 | [`grill-with-docs`](../vendor/matt-pocock/skills/engineering/grill-with-docs/SKILL.md) | engineering | User only |
@@ -290,7 +290,6 @@ See [setup and dials](lever.md).
 | [`retro`](../vendor/matt-pocock/skills/engineering/retro/SKILL.md) | engineering | User only |
 | [`scaffold-exercises`](../vendor/matt-pocock/skills/misc/scaffold-exercises/SKILL.md) | misc | User or model |
 | [`setup-matt-pocock-skills`](../vendor/matt-pocock/skills/engineering/setup-matt-pocock-skills/SKILL.md) | engineering | User only |
-| [`setup-pre-commit`](../vendor/matt-pocock/skills/misc/setup-pre-commit/SKILL.md) | misc | User or model |
 | [`setup-ts-deep-modules`](../vendor/matt-pocock/skills/in-progress/setup-ts-deep-modules/SKILL.md) | beta | User only |
 | [`software-factory`](../vendor/matt-pocock/skills/in-progress/software-factory/SKILL.md) | beta | User only |
 | [`teach`](../vendor/matt-pocock/skills/productivity/teach/SKILL.md) | productivity | User only |
@@ -312,7 +311,7 @@ See [setup and dials](lever.md).
 | --- | --- | --- |
 | [`impeccable`](../vendor/impeccable/.agents/skills/impeccable/SKILL.md) | main | User or model |
 
-## Ponytail (6)
+## Ponytail (7)
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
@@ -322,6 +321,7 @@ See [setup and dials](lever.md).
 | [`ponytail-gain`](../vendor/ponytail/skills/ponytail-gain/SKILL.md) | main | User or model |
 | [`ponytail-help`](../vendor/ponytail/skills/ponytail-help/SKILL.md) | main | User or model |
 | [`ponytail-review`](../vendor/ponytail/skills/ponytail-review/SKILL.md) | main | User or model |
+| [`ponytail-task-to-pr`](../vendor/ponytail/skills/ponytail-task-to-pr/SKILL.md) | main | User only |
 
 ## Higgsfield (9)
 
@@ -360,7 +360,7 @@ See [setup and dials](lever.md).
 | [`stitch-loop`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/stitch-loop/SKILL.md) | main | User or model |
 | [`taste-design`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/taste-design/SKILL.md) | main | User or model |
 
-## Emil Kowalski (22)
+## Emil Kowalski (23)
 
 Design engineering, UI polish, and animation from `emilkowalski/skills`. The
 snapshot is the complete upstream tree at the pinned revision, including the
@@ -393,6 +393,7 @@ installs as `emil-prototype` so Matt's `prototype` keeps its name.
 | [`pick-ui-library`](../vendor/emil-kowalski/skills/pick-ui-library/SKILL.md) | main | User only |
 | [`remove-animations`](../vendor/emil-kowalski/skills/remove-animations/SKILL.md) | main | User or model |
 | [`review-animations`](../vendor/emil-kowalski/skills/review-animations/SKILL.md) | main | User only |
+| [`ui-research`](../vendor/emil-kowalski/skills/ui-research/SKILL.md) | main | User or model |
 | [`write-swift`](../vendor/emil-kowalski/skills/write-swift/SKILL.md) | main | User or model |
 
 ## ub-mode (1)

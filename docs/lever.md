@@ -1,8 +1,8 @@
 # Lever setup
 
 [GitHub Lever](https://github.com/github/lever) is a Copilot plugin for measured
-feedback loops and delivery playbooks. This repository pins version 0.1.0 at
-`a0acf31d730d90248c30237225442bdd991f17b2` in `sources.lock.json`.
+feedback loops and delivery playbooks. This repository pins version 0.1.1 at
+`cdee04ac3de6aa4e46eaaeaf1ee2bb9e83da909c` in `sources.lock.json`.
 
 The selected snapshot contains all 16 skills and their scripts, text guides,
 templates, configuration examples, automation recipes, official plugin manifest,

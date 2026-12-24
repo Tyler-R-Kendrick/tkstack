@@ -79,8 +79,8 @@ the host's configuration route.
 
 ## Verification and limits
 
-The pinned source snapshot is graphify 0.9.129: **32 files** from
-[`10e7522ede1b4ddd1421bdc6c710988dfe9bc35a`](https://github.com/Graphify-Labs/graphify/tree/10e7522ede1b4ddd1421bdc6c710988dfe9bc35a),
+The pinned source snapshot is graphify 0.9.133: **32 files** from
+[`93060102f482ff4c757344187fe51b0192bdc3ad`](https://github.com/Graphify-Labs/graphify/tree/93060102f482ff4c757344187fe51b0192bdc3ad),
 including the native skill variants, all their sidecars, metadata, Apache 2.0
 license, original MIT license, and NOTICE. Git blob identities and file modes
 are recorded in `sources.lock.json`. A separate PyPI hash lock is not committed.

@@ -6,9 +6,9 @@ This is independently written synthesis from the installed pinned catalog. Gener
 
 | Installed source | Exact revision/path | Source license |
 | --- | --- | --- |
-| automate-it | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/automate-it/SKILL.md) | MIT |
-| refactor-pipeline | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/refactor-pipeline/SKILL.md) | MIT |
-| run-health-review | [Primary source](https://github.com/github/lever/blob/a0acf31d730d90248c30237225442bdd991f17b2/skills/run-health-review/SKILL.md) | MIT |
-| wizard | [Primary source](https://github.com/mattpocock/skills/blob/1fffdf0c54d934d4cde43044cdf7477ec5284dfd/skills/engineering/wizard/SKILL.md) | MIT |
+| automate-it | [Primary source](https://github.com/github/lever/blob/cdee04ac3de6aa4e46eaaeaf1ee2bb9e83da909c/skills/automate-it/SKILL.md) | MIT |
+| refactor-pipeline | [Primary source](https://github.com/github/lever/blob/cdee04ac3de6aa4e46eaaeaf1ee2bb9e83da909c/skills/refactor-pipeline/SKILL.md) | MIT |
+| run-health-review | [Primary source](https://github.com/github/lever/blob/cdee04ac3de6aa4e46eaaeaf1ee2bb9e83da909c/skills/run-health-review/SKILL.md) | MIT |
+| wizard | [Primary source](https://github.com/mattpocock/skills/blob/688f28b1fffc493a91d0d92f4a41ec1a8a853194/skills/engineering/wizard/SKILL.md) | MIT |
 
 Selected by static reuse/portability fit, not a benchmark of quality or usage. Host tools and model names are capability-dependent; missing execution or independence remains explicit. Source defaults never create new user authority, private-history access, model spend, publication, or merge permission.

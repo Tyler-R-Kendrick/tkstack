@@ -56,8 +56,8 @@ symlinked components, so the two installers should not manage the same files.
 
 ## Evidence and sources
 
-The six vendored documentation/skill/metadata files are the 0.9.0 snapshot at
-[`2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39`](https://github.com/langchain-ai/openwiki/tree/2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39).
+The six vendored documentation/skill/metadata files are the 0.11.0 snapshot at
+[`a4c3d673659239fa8a77f7022b3bd153d7e712b5`](https://github.com/langchain-ai/openwiki/tree/a4c3d673659239fa8a77f7022b3bd153d7e712b5).
 Their Git blob identities and modes are in `sources.lock.json`. Home setup
 still installs the latest npm CLI, which can be newer than this pin.
 `openwiki_read` `includeProvenance` locates recorded sources and Claim

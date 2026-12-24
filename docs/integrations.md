@@ -31,7 +31,7 @@ On November 18, 2026, local stdio probes listed 25 Playwright, 28 Firecrawl, and
 
 ## Landmines
 
-Home setup installs the latest `@interfere/landmines` and Oxlint packages. The [bundled source](../vendor/landmines/README.md) is pinned at 0.4.0; refresh it with `python3 integrations/vendor_sync.py`. The lock keeps the previous license until that change is accepted. Setup also provisions the current Node runtime.
+Home setup installs the latest `@interfere/landmines` and Oxlint packages. The [bundled source](../vendor/landmines/README.md) is pinned at 0.5.0; refresh it with `python3 integrations/vendor_sync.py`. The lock keeps the previous license until that change is accepted. Setup also provisions the current Node runtime.
 
 Run the recommended rules as a separate pass from the target project, replacing
 `src` with the files to inspect:
