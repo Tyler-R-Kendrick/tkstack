@@ -102,7 +102,7 @@
         },
         "skills/learn/skills/codify/references/command-definitions.md": {
           "mode": "100644",
-          "oid": "ddda9bece2b9c894206f122f55456eb2b3e0cda3"
+          "oid": "392e89adce8d4a5d6fad4f7ace9094df6e2b4c0e"
         },
         "skills/learn/skills/codify/references/commands.md": {
           "mode": "100644",
@@ -134,11 +134,11 @@
         },
         "skills/learn/skills/codify/requirements/requirements.in": {
           "mode": "100644",
-          "oid": "e05e128d229764f46a1ae8deda81dd5d98388542"
+          "oid": "04f48036e7184fd974285425ba8a91d02cc1a50b"
         },
         "skills/learn/skills/codify/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "a35a6f47eb0f620e18d3c0aed0f3c2dca1efe29a"
+          "oid": "fa2e3eb540f008d5e5297264f909f948f1f20d8a"
         },
         "skills/learn/skills/codify/scripts/codify.py": {
           "mode": "100644",
@@ -190,7 +190,7 @@
         },
         "skills/learn/skills/codify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "7c9c9fa5d2e5a5df6d081ff5c506627222311dd7"
+          "oid": "639a18d8d2cda6ccb33b0e701d54a63303eeb042"
         },
         "skills/learn/skills/codify/scripts/workflow_authoring.py": {
           "mode": "100644",
@@ -314,15 +314,15 @@
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/references/command-definitions.md": {
           "mode": "100644",
-          "oid": "ddda9bece2b9c894206f122f55456eb2b3e0cda3"
+          "oid": "392e89adce8d4a5d6fad4f7ace9094df6e2b4c0e"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.in": {
           "mode": "100644",
-          "oid": "e05e128d229764f46a1ae8deda81dd5d98388542"
+          "oid": "04f48036e7184fd974285425ba8a91d02cc1a50b"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "a35a6f47eb0f620e18d3c0aed0f3c2dca1efe29a"
+          "oid": "fa2e3eb540f008d5e5297264f909f948f1f20d8a"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/scripts/codify.py": {
           "mode": "100644",
@@ -426,7 +426,7 @@
         },
         "skills/learn/skills/skillify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "32333cd9d0951e687473faf9926de84d95090297"
+          "oid": "d93ac4afec96481b43faa94ff3ee945724841f98"
         },
         "skills/learn/skills/skillify/templates/SKILL.md.tmpl": {
           "mode": "100644",
@@ -446,7 +446,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "skillify references/distilled-sources.md blob pins follow the vendor re-sync. docs/codify.md and docs/skillify.md were not edited."
+      "reason": "Codify and skillify requirement pins now say PyYAML 6.0.5. docs/codify.md and docs/skillify.md were not edited."
     },
     "catalog": {
       "docs": {
@@ -950,7 +950,7 @@
         },
         "docs/reusify.md": {
           "mode": "100644",
-          "oid": "75e89057fe70d2d3057d9fdfc4f3a5222f9e2861"
+          "oid": "55a512164f2215f29efe02c5af200838717cbd1e"
         },
         "docs/sdlc.md": {
           "mode": "100644",
@@ -1228,7 +1228,7 @@
         },
         "skills/constrain/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "6776032df6faf0ec0469d1535ce6d28d85bfff64"
+          "oid": "beded784ae9480af6a95efbf08707b32f7f6ee48"
         },
         "skills/constrain/scripts/boundaries.py": {
           "mode": "100644",
@@ -1280,7 +1280,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "5d209edf935a2a578eb39eede5382765db81f87b"
+          "oid": "c86d5166b3b2c6864f6c7ae437b85f7286aa3a99"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -2028,7 +2028,7 @@
         },
         "skills/learn/skills/flowify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "438f053f6dc278c8ceccee013d6e1f55ef453f72"
+          "oid": "72e41303cd300d928f4b679e751fb28d95f34b95"
         },
         "skills/learn/skills/flowify/templates/maf/README.md.tmpl": {
           "mode": "100644",
@@ -2044,11 +2044,11 @@
         },
         "skills/learn/skills/flowify/templates/maf/requirements.lock": {
           "mode": "100644",
-          "oid": "71b3ace8929d7f8ec68a9c1fbed106e4039ae0c9"
+          "oid": "24f60ce8005ca771faa7b07e03e687545ff7b698"
         },
         "skills/learn/skills/flowify/templates/maf/requirements.txt": {
           "mode": "100644",
-          "oid": "4d0d81ddfa3bc0f0ac713ea791c02af1980f8185"
+          "oid": "ae0347fe394423cbfeffe89fa9b90aa09f812d95"
         },
         "skills/learn/skills/flowify/templates/maf/run.py": {
           "mode": "100644",
@@ -2472,19 +2472,19 @@
         },
         "skills/learn/skills/reusify/examples/copier/copier.yml": {
           "mode": "100644",
-          "oid": "fa1626a56b35a90b2a99cca1d7cfe066bae35b8d"
+          "oid": "b6ac20c587a943bde71bf71f48d52d2d704233d9"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.lock": {
           "mode": "100644",
-          "oid": "6bfde37f7bf4ff322280d39023545581f6c142b9"
+          "oid": "a2b605500d798dc359c3efc1f90ea71c7b766022"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.txt": {
           "mode": "100644",
-          "oid": "08212e7f7d4c81a3d7ab88e7c2b1c4aafe5b4cf0"
+          "oid": "200e6a13861ff92126548f8a5a6a6f2a50a956bc"
         },
         "skills/learn/skills/reusify/examples/copier/template/README.md.jinja": {
           "mode": "100644",
-          "oid": "63219112884b5f653a92b6f12022284f41700346"
+          "oid": "c437e31c7901046a75663057cf1c0ac7ceb8a5d4"
         },
         "skills/learn/skills/reusify/examples/copier/template/project_info.py.jinja": {
           "mode": "100644",
@@ -2532,7 +2532,7 @@
         },
         "skills/learn/skills/reusify/references/sources.md": {
           "mode": "100644",
-          "oid": "037a6cb15a6c9f3387bb87f26ac8068990453925"
+          "oid": "98affd0a09cfb30421ff54a4a02da75911ce6ee9"
         },
         "skills/learn/skills/reusify/references/storage.md": {
           "mode": "100644",
@@ -2540,7 +2540,7 @@
         },
         "skills/learn/skills/reusify/references/templates.md": {
           "mode": "100644",
-          "oid": "2a6971269b40e2e7556727f67cdc35f4b24217f9"
+          "oid": "ddc55c39f87a18b28954032ab7bfd521901b9ab2"
         },
         "skills/learn/skills/reusify/scripts/contract.json": {
           "mode": "100644",
@@ -2576,7 +2576,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "e96eafa8f5a2dfdc282d2ac20a253a4962c7cfd0"
+          "oid": "48a14719d51e61e36ce3a6f1a83057f0a366ee28"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -3195,8 +3195,8 @@
           "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Promptfoo pin moved from 0.127.0 to 0.128.0 and the lock no longer resolves cross-spawn 7.0.6 or ws 8.21.3. Mapped skill docs were not edited."
+      "no_doc_impact": false,
+      "reason": "Pip hash locks now pin PyYAML 6.0.5 and Copier 9.19.2. docs/reusify.md records the Copier 9.19.2 example. Transitive pins moved with the same header compile, including agent-framework-core 1.29.0."
     }
   },
   "object_format": "sha1",
