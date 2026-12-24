@@ -35,13 +35,13 @@ jobs:
           timeout 30s python -m venv .tkstack/runtime/mutation
           timeout 180s .tkstack/runtime/mutation/bin/python -m pip install --require-hashes -r skills/constrain/requirements/requirements.lock
       # Change the release URL, the archive name, and this sha256 together.
-      - name: Install checksum-pinned Lean 4.36.0
+      - name: Install checksum-pinned Lean 4.37.1
         run: |
-          curl -fSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
-          echo '2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  '"$RUNNER_TEMP/lean.tar.zst" | sha256sum --check
-          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP" --wildcards 'lean-4.36.0-linux/bin/lean' 'lean-4.36.0-linux/lib/lean/*'
+          curl -fSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  '"$RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP" --wildcards 'lean-4.37.1-linux/bin/lean' 'lean-4.37.1-linux/lib/lean/*'
       - name: Check Lean proof and bridge to SQLite
-        run: LEAN_BIN="$RUNNER_TEMP/lean-4.36.0-linux/bin/lean" python -B -m unittest discover -s tests -p test_experiment_lean.py -v
+        run: LEAN_BIN="$RUNNER_TEMP/lean-4.37.1-linux/bin/lean" python -B -m unittest discover -s tests -p test_experiment_lean.py -v
       - name: Check every owned skill and executable artifact
         run: .tkstack/runtime/command-schema/bin/python -B src/check_skills.py
       - name: Check reviewed documentation

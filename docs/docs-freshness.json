@@ -856,7 +856,7 @@
         },
         ".github/workflows/skills.yml": {
           "mode": "100644",
-          "oid": "1d888fdda8be10875c25516c18b48292ec81033a"
+          "oid": "93de3a75d04ba50b7b53e05834896ab37abac81b"
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
@@ -899,8 +899,8 @@
           "oid": "7cf7a807db4722209d13d6707a6126584c123cb1"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Hash-pinned uv is 0.14.0 from the PyPI 0.14.0 file digests. docs/bootstrap.md records that pin."
+      "no_doc_impact": true,
+      "reason": "CI Lean pin moved from 4.36.0 to 4.37.1 with the sha256 of the downloaded linux asset. Mapped setup docs were not edited."
     },
     "skills": {
       "docs": {
@@ -1428,11 +1428,11 @@
         },
         "skills/hill-climb/formal/README.md": {
           "mode": "100644",
-          "oid": "2ebf8fa53d619402f32853fac81fcc92340153ff"
+          "oid": "c3868cd628a56935d60bc9f6296fc2e4d0f4f2dd"
         },
         "skills/hill-climb/formal/lean_bridge.py": {
           "mode": "100644",
-          "oid": "5b40c05018dbb3f2b29b3d8a97b392549acb3f56"
+          "oid": "419da4bee23948da0121e729c97c9ba824d4eb4a"
         },
         "skills/hill-climb/formal/model_check.py": {
           "mode": "100644",
@@ -3195,8 +3195,8 @@
           "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Pip hash locks now pin PyYAML 6.0.5 and Copier 9.19.2. docs/reusify.md records the Copier 9.19.2 example. Transitive pins moved with the same header compile, including agent-framework-core 1.29.0."
+      "no_doc_impact": true,
+      "reason": "The hill-climb Lean bridge now requires the 4.37.1 release, commit 6be762c4573d. Mapped skill docs were not edited."
     }
   },
   "object_format": "sha1",
