@@ -105,6 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           basic="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$basic"
           hdr="AUTHORIZATION: basic ${basic}"
           remote="$(git -c "http.extraheader=$hdr" ls-remote --heads origin automation/vendor-sync | cut -f1)"
           if [ -n "$remote" ]; then

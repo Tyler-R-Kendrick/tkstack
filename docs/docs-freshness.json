@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "4cf32d37199d7c52ce0edc4308d97478bc27bad2"
+          "oid": "9d2bc0a172927b8588608f80ba4388b35298a760"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -787,11 +787,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "0b6fc574c1d9c7249a411ce05d3eb8a59d37f30f"
+          "oid": "83f61ed47135b177e59d738c48c92b85dc3527a9"
         }
       },
       "no_doc_impact": true,
-      "reason": "tests/test_vendor_sync.py rejects a hardcoded uv version in vendor-sync.yml. README.md and docs/documentation.md were not edited."
+      "reason": "tests/test_vendor_sync.py requires the publish step to mask the base64 basic credential and to echo nothing else. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {
@@ -860,7 +860,7 @@
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "ee1b6f6dd8794fd2184271e11cac14a06d8cac3e"
+          "oid": "85e4d838d539d34f0866150d91762b719ac4fe3d"
         },
         "install.sh": {
           "mode": "100755",
@@ -900,7 +900,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "vendor-sync.yml reads the uv pin from integrations/uv-requirements.txt for the draft body and no longer names a version in the step. docs/bootstrap.md already records hash-pinned uv 0.14.0."
+      "reason": "The vendor-sync publish step registers ::add-mask:: for the base64 basic credential. docs/bootstrap.md does not describe that header."
     },
     "skills": {
       "docs": {
