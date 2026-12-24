@@ -2804,11 +2804,11 @@
         },
         "skills/sdlc/references/routing.json": {
           "mode": "100644",
-          "oid": "98362862cbc97cf4e49b9e3de8d0920962ab1d0b"
+          "oid": "0d823bd8d6de4095d8b114999ca9bb0a97ab7134"
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "a3150e61ad95e46185744263559cbe5d34d8fd1b"
+          "oid": "93f74cd6ed0cce5c43cc277c86072418386ea1cc"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -3196,7 +3196,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "evalify.py rejects Node outside the engines range the installed Promptfoo package declares. references/evaluation.md already requires ^22.22.2, ^24.15.0, or >=26, and the workflow lock was recompiled. Mapped skill docs were not edited."
+      "reason": "The ea routing strength no longer calls the wiki dated. skill-routing.md was regenerated from routing.json. Mapped skill docs were not edited."
     }
   },
   "object_format": "sha1",

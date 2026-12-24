@@ -315,7 +315,7 @@
     },
     "ea": {
       "phase": "implementation",
-      "strengths": "Choose this to delegate one session's work to fresh subagents and keep a dated wiki. wayfinder maps decision tickets across sessions."
+      "strengths": "Choose this to delegate one session's work to fresh subagents and keep a wiki. wayfinder maps decision tickets across sessions."
     },
     "emil-design-eng": {
       "phase": "design & UI polish",
