@@ -30,6 +30,45 @@ class AnalysisInterrupted(Exception):
         super().__init__(f'Analysis interrupted by signal {signum}')
 
 
+class UnsupportedNode(ValueError):
+    def __init__(self, detail):
+        super().__init__('UnsupportedNode: ' + detail)
+
+
+def node_tuple(text):
+    match = re.fullmatch(r'v?(\d+)(?:\.(\d+))?(?:\.(\d+))?', text.strip())
+    if not match:
+        raise UnsupportedNode('unreadable Node.js version ' + text.strip())
+    return tuple(int(part or 0) for part in match.groups())
+
+
+def node_satisfies(version, requirement):
+    def clause(text):
+        text = text.strip()
+        if text.startswith('>='):
+            return version >= node_tuple(text[2:])
+        if text.startswith('^'):
+            base = node_tuple(text[1:])
+            return version[0] == base[0] and version >= base
+        return False
+    return any(clause(part) for part in requirement.split('||'))
+
+
+def require_promptfoo_node(node, manifest):
+    engines = manifest.get('engines') if isinstance(manifest, dict) else None
+    requirement = engines.get('node') if isinstance(engines, dict) else None
+    if not isinstance(requirement, str) or not requirement.strip():
+        raise UnsupportedNode('Promptfoo does not declare engines.node')
+    requirement = requirement.strip()
+    try:
+        probe = subprocess.run([node, '-p', 'process.versions.node'], capture_output=True, text=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise UnsupportedNode('cannot read the Node.js version') from error
+    version = (probe.stdout or '').strip()
+    if probe.returncode != 0 or not node_satisfies(node_tuple(version), requirement):
+        raise UnsupportedNode('Node.js ' + (version or 'unavailable') + ' does not satisfy Promptfoo engines ' + requirement)
+
+
 def pairs(items):
     result = {}
     for key, value in items:
@@ -125,11 +164,15 @@ def main():
                 raise ValueError('Use distinct JSON result and receipt paths')
             modules = root / '.tkstack/runtime/evalify/node_modules'
             manifest = modules / 'promptfoo/package.json'
-            if not manifest.is_file() or json.loads(manifest.read_text()).get('version') != FRAMEWORK_VERSION:
+            if not manifest.is_file():
+                raise ValueError('Install the packaged Promptfoo lock in .tkstack/runtime/evalify')
+            manifest_data = json.loads(manifest.read_text())
+            if manifest_data.get('version') != FRAMEWORK_VERSION:
                 raise ValueError('Install the packaged Promptfoo lock in .tkstack/runtime/evalify')
             node = shutil.which('node')
             if node is None:
                 raise ValueError('Node.js is required for offline framework scoring')
+            require_promptfoo_node(node, manifest_data)
         else:
             if args.output:
                 raise ValueError('Validate does not take an output path')

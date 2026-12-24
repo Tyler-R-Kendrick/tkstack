@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "9d2bc0a172927b8588608f80ba4388b35298a760"
+          "oid": "7b636b10c896cd016375963601b10838670b7f95"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -615,7 +615,7 @@
         },
         "tests/test_evalify.py": {
           "mode": "100644",
-          "oid": "1bedf4f36d95c1728a52a507432bc527d2fa736b"
+          "oid": "0457044e84647eb0e6ac691ae35295c02e265dc8"
         },
         "tests/test_experiment_agent_arm.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "tests/test_vendor_sync.py requires the publish step to mask the base64 basic credential and to echo nothing else. README.md and docs/documentation.md were not edited."
+      "reason": "tests/test_evalify.py rejects Node 22.22.1 against the Promptfoo engines field in the package lock. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {
@@ -1888,7 +1888,7 @@
         },
         "skills/learn/skills/evalify/scripts/evalify.py": {
           "mode": "100644",
-          "oid": "26e826fe7a787702efc81927ae72b4cf58892af7"
+          "oid": "865428013f6fb082b539e32b4e083e6b7c921a39"
         },
         "skills/learn/skills/evalify/scripts/json_contract.py": {
           "mode": "100644",
@@ -1920,7 +1920,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "d860df19c07c515a1abf9be78c99cf7e712cb573"
+          "oid": "7b40f559cdbae2e105de174fe7f91fcc516fdfd5"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -3196,7 +3196,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "The hill-climb Lean bridge now requires the 4.37.1 release, commit 6be762c4573d. Mapped skill docs were not edited."
+      "reason": "evalify.py rejects Node outside the engines range the installed Promptfoo package declares. references/evaluation.md already requires ^22.22.2, ^24.15.0, or >=26, and the workflow lock was recompiled. Mapped skill docs were not edited."
     }
   },
   "object_format": "sha1",
