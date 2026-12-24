@@ -12,6 +12,7 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 HELPER = ROOT / 'skills/learn/skills/evalify/scripts/evalify.py'
 PROMPTFOO = os.environ.get('TKSTACK_PROMPTFOO_BIN')
+PROMPTFOO_ENGINES = json.loads((ROOT / 'skills/learn/skills/evalify/requirements/package-lock.json').read_text())['packages']['node_modules/promptfoo']['engines']
 
 
 class EvalifyTests(unittest.TestCase):
@@ -21,7 +22,8 @@ class EvalifyTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         package = self.root / '.tkstack/runtime/evalify/node_modules/promptfoo'
         package.mkdir(parents=True)
-        (package / 'package.json').write_text(json.dumps({'version': '0.127.0'}))
+        self.pkg = package / 'package.json'
+        self.pkg.write_text(json.dumps({'version': '0.128.0', 'engines': PROMPTFOO_ENGINES}))
         (package / 'index.js').write_text('''
 const fs = require('fs'), cp = require('child_process');
 module.exports = {assertions: {runAssertion: async ({assertion, providerResponse}) => {
@@ -130,7 +132,29 @@ module.exports = {assertions: {runAssertion: async ({assertion, providerResponse
                 result = self.cli('validate', receipt)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertFalse((self.root / receipt).exists())
+        self.save()
+        fake = self.root / 'bin'
+        fake.mkdir()
+        node = fake / 'node'
+        node.write_text("#!/bin/sh\nprintf '%s\\n' 22.22.1\n")
+        node.chmod(0o755)
+        env = os.environ.copy()
+        env['PATH'] = str(fake) + os.pathsep + env.get('PATH', '')
+        rejected = subprocess.run([sys.executable, str(HELPER), 'run', '--project', str(self.root),
+            '--cases', 'cases.json', '--receipt', 'old-node.json', '--output', 'old-node-result.json'],
+            env=env, capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn('UnsupportedNode', rejected.stderr)
+        self.assertIn('22.22.1', rejected.stderr)
+        self.assertFalse((self.root / 'old-node.json').exists())
         self.assertFalse((self.root / 'calls').exists())
+        self.assertFalse(subprocess.run([sys.executable,'-c',"import sys;sys.path[:0]=[sys.argv[1]];from evalify import node_satisfies as c;assert c((22,0,0),'>=22 <26') and not c((26,0,0),'>=22 <26') and c((22,5,1),'>=22.0.0 <23') and not c((23,0,0),'>=22.0.0 <23')",str(HELPER.parent)],timeout=30).returncode)
+        data = json.loads(self.pkg.read_text())
+        data['engines'] = {'node': '>=1'}
+        self.pkg.write_text(json.dumps(data))
+        bad = self.cli('run', 'r.json', ['--output', 'x.json'])
+        self.assertNotEqual(bad.returncode,0)
+        self.assertIn('packaged Promptfoo', bad.stderr)
 
     def test_extreme_host_duration_fails_cleanly_before_dispatch(self):
         self.data['cases'][0]['elapsed_ms'] = 10 ** 1000

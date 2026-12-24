@@ -133,7 +133,7 @@
     },
     "tstack": {
       "repository": "https://github.com/t3dotgg/tstack",
-      "revision": "1a1d7b076a633d31a33b2f3b984b7f9a9351246d",
+      "revision": "b4260d887cf22bd26617cdf86847138577d46414",
       "path": ".",
       "license": "MIT",
       "evaluation": "reviewed-static-and-smoke-tested",
@@ -148,7 +148,7 @@
           "mode": "100644"
         },
         "skills/babysit-pr/SKILL.md": {
-          "git_blob": "f22b14ae0a0e7b5470f88eebb47d70431d52156b",
+          "git_blob": "aea38bfc21a0efbd2ae11acb17d92c15b2b987ff",
           "mode": "100644"
         },
         "skills/babysit-pr/scripts/pr-wait": {
@@ -160,7 +160,7 @@
           "mode": "100644"
         },
         "skills/council/SKILL.md": {
-          "git_blob": "16ca915a50160da9beaffd2184ac2b7e0929e5c6",
+          "git_blob": "26d80974f18b3c53580511f9d3667816add23f4f",
           "mode": "100644"
         },
         "skills/file-pr/SKILL.md": {
@@ -168,7 +168,7 @@
           "mode": "100644"
         },
         "skills/full-send/SKILL.md": {
-          "git_blob": "a985e1c58cf20b55fae0a283fc6412489cdc7895",
+          "git_blob": "c32425ecb968ebc86a6d7c2b67246aa7b3039cfe",
           "mode": "100644"
         },
         "skills/full-send/agents/openai.yaml": {
@@ -176,7 +176,7 @@
           "mode": "100644"
         },
         "skills/full-stop/SKILL.md": {
-          "git_blob": "9ea773794a5667e83343fba1002ae5abf94c1878",
+          "git_blob": "ebe11e3a256535b96f381fc6d6786f3d64ec1e59",
           "mode": "100644"
         },
         "skills/full-stop/agents/openai.yaml": {
@@ -192,7 +192,7 @@
           "mode": "100644"
         },
         "skills/modernize/SKILL.md": {
-          "git_blob": "3ace16d4629f936a83a2ec359ac5dc7b0bf318c0",
+          "git_blob": "529f2f2a47d045ac1d316d756ee4ce63cf9a5065",
           "mode": "100644"
         },
         "skills/modernize/agents/openai.yaml": {
@@ -200,7 +200,7 @@
           "mode": "100644"
         },
         "skills/sol-loop/SKILL.md": {
-          "git_blob": "dd77915ae8845e3313a09d66d79ad8161a0a9049",
+          "git_blob": "834303a1024f372c14df5cceb50938ab609a4068",
           "mode": "100644"
         },
         "skills/takeover/SKILL.md": {
@@ -211,7 +211,7 @@
     },
     "matt-pocock": {
       "repository": "https://github.com/mattpocock/skills",
-      "revision": "1fffdf0c54d934d4cde43044cdf7477ec5284dfd",
+      "revision": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
       "path": ".",
       "version": "1.3.2",
       "license": "MIT",
@@ -287,7 +287,7 @@
           "mode": "100644"
         },
         ".out-of-scope/frozen-misc-skills.md": {
-          "git_blob": "18569548173d51dcad2bf9c1ebf3c614428313ff",
+          "git_blob": "3301de27ec14f86a60fdefe5b156a04105933eb4",
           "mode": "100644"
         },
         ".out-of-scope/harness-name-collisions.md": {
@@ -323,15 +323,11 @@
           "mode": "100644"
         },
         "AGENTS.md": {
-          "git_blob": "681311eb9cf453d0faddf3aacaec7357e97ba8e9",
-          "mode": "120000"
+          "git_blob": "cc3dbb34289bc045a896675bc71cca7bd8613c5b",
+          "mode": "100644"
         },
         "CHANGELOG.md": {
           "git_blob": "9b5f3e1d011ec22c7039d20ffd33422b5acc0656",
-          "mode": "100644"
-        },
-        "CLAUDE.md": {
-          "git_blob": "cc3dbb34289bc045a896675bc71cca7bd8613c5b",
           "mode": "100644"
         },
         "CONTRIBUTING.md": {
@@ -347,7 +343,7 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "f7038f139299985eea6c3e18398dbafb379a0010",
+          "git_blob": "ec29f5a0ef61c31fd2314f48378877b97708087a",
           "mode": "100644"
         },
         "SCOPE.md": {
@@ -411,7 +407,7 @@
           "mode": "100644"
         },
         "docs/engineering/retro.md": {
-          "git_blob": "442599e9c42cc5fd86ea474eb800e9664eb902fd",
+          "git_blob": "8acb4d0712edc3fcb3dbd04b754bd4dd29ff8d69",
           "mode": "100644"
         },
         "docs/engineering/setup-matt-pocock-skills.md": {
@@ -419,15 +415,15 @@
           "mode": "100644"
         },
         "docs/engineering/tdd.md": {
-          "git_blob": "6fd8a5c722c75de1207b30d66874e969b65b5a30",
+          "git_blob": "50c38afed979eeb46b173bfb1280bd6a9b338966",
           "mode": "100644"
         },
         "docs/engineering/to-spec.md": {
-          "git_blob": "824cd18204f4a39c50ada128c27675b35bc59b7e",
+          "git_blob": "73ddb50987cc510d7c3b25a8724f629b47ec96cd",
           "mode": "100644"
         },
         "docs/engineering/to-tickets.md": {
-          "git_blob": "8b93a6d4c56e4c398e6ab3defd6da1552c784599",
+          "git_blob": "6aeb14d90d85ca4e19000956757de0ea7d8e3803",
           "mode": "100644"
         },
         "docs/engineering/triage.md": {
@@ -443,7 +439,7 @@
           "mode": "100644"
         },
         "docs/productivity/grill-me.md": {
-          "git_blob": "65aec2448e4c27187455965336bd3b767b8ffa47",
+          "git_blob": "beb316aab9b433664341ac4e517f61e1a9dbf18e",
           "mode": "100644"
         },
         "docs/productivity/grilling.md": {
@@ -467,7 +463,7 @@
           "mode": "100644"
         },
         "docs/productivity/writing-for-agents.md": {
-          "git_blob": "b8604e71aea05be04590690e46af13c620432437",
+          "git_blob": "e722308fa58f2c18d7387bc31c55fdf2c0a0dda0",
           "mode": "100644"
         },
         "package-lock.json": {
@@ -503,7 +499,7 @@
           "mode": "100644"
         },
         "skills/engineering/ask-matt/SKILL.md": {
-          "git_blob": "8d6256be93d5ab480a61351c63ea23d3261dfd8a",
+          "git_blob": "91909d289505502c7a1ab9d0738be651a9897f54",
           "mode": "100644"
         },
         "skills/engineering/ask-matt/agents/openai.yaml": {
@@ -511,7 +507,7 @@
           "mode": "100644"
         },
         "skills/engineering/code-review/SKILL.md": {
-          "git_blob": "6a5906e2d1592602aee7f72e4d36f9f52e5ad6d0",
+          "git_blob": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
           "mode": "100644"
         },
         "skills/engineering/code-review/agents/openai.yaml": {
@@ -555,7 +551,7 @@
           "mode": "100644"
         },
         "skills/engineering/domain-modeling/SKILL.md": {
-          "git_blob": "310b16e0b7147a1f566921273829574c11e02b39",
+          "git_blob": "bf06c98006c3f43b739b7ae0a16f7a427e789392",
           "mode": "100644"
         },
         "skills/engineering/domain-modeling/agents/openai.yaml": {
@@ -579,7 +575,7 @@
           "mode": "100644"
         },
         "skills/engineering/implement/SKILL.md": {
-          "git_blob": "0bdad7612a70fdf6f6dbd7be50eac9f6969a2318",
+          "git_blob": "b67dbe22d62b6cf90d74315d176c4d42db2cc099",
           "mode": "100644"
         },
         "skills/engineering/implement/agents/openai.yaml": {
@@ -587,11 +583,11 @@
           "mode": "100644"
         },
         "skills/engineering/improve-codebase-architecture/HTML-REPORT.md": {
-          "git_blob": "e39e8255b8797cf8257d014fb6658fb533f3a399",
+          "git_blob": "882a20d568e07e01c09f487a7fc58708f1b7fa60",
           "mode": "100644"
         },
         "skills/engineering/improve-codebase-architecture/SKILL.md": {
-          "git_blob": "db3607813c0ed43f546253376f7389a091f39ca7",
+          "git_blob": "a639f12dd5978f3323f81161df96e80c209dc0fd",
           "mode": "100644"
         },
         "skills/engineering/improve-codebase-architecture/agents/openai.yaml": {
@@ -643,7 +639,7 @@
           "mode": "100644"
         },
         "skills/engineering/setup-matt-pocock-skills/SKILL.md": {
-          "git_blob": "200b2da1d7b759971d3c2fa9a2f4aabfe671c9e0",
+          "git_blob": "13895e3e466d750c350a666ed24097c7ffd74bdd",
           "mode": "100644"
         },
         "skills/engineering/setup-matt-pocock-skills/agents/openai.yaml": {
@@ -655,15 +651,15 @@
           "mode": "100644"
         },
         "skills/engineering/setup-matt-pocock-skills/issue-tracker-github.md": {
-          "git_blob": "b23302054118ffad6000140da3980ad6c1e0c4d7",
+          "git_blob": "46a25ac868f7d8e645022ac473ddb66cd82ddb77",
           "mode": "100644"
         },
         "skills/engineering/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
-          "git_blob": "1aeb5d04fadd9b7240e3f70dff20a758a1c729ea",
+          "git_blob": "123519a61fd9ad278f899e8837aeb34618364ec1",
           "mode": "100644"
         },
         "skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md": {
-          "git_blob": "0209a19af92c9c485cf3acc3d9e253171517ea17",
+          "git_blob": "8b26afbb7579a0cb7c63a84b21747b55e240a09b",
           "mode": "100644"
         },
         "skills/engineering/setup-matt-pocock-skills/triage-labels.md": {
@@ -671,7 +667,7 @@
           "mode": "100644"
         },
         "skills/engineering/tdd/SKILL.md": {
-          "git_blob": "01eadaa34e7c9a63a67d6dc3cce1cc81b0e49985",
+          "git_blob": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
           "mode": "100644"
         },
         "skills/engineering/tdd/agents/openai.yaml": {
@@ -719,7 +715,7 @@
           "mode": "100644"
         },
         "skills/engineering/wayfinder/SKILL.md": {
-          "git_blob": "ae9a3a3884a978e7661e65bf3b08c30699659e27",
+          "git_blob": "86c3ccac5f012d064e195a169c8d4995c8d8adaf",
           "mode": "100644"
         },
         "skills/engineering/wayfinder/agents/openai.yaml": {
@@ -735,19 +731,11 @@
           "mode": "100644"
         },
         "skills/engineering/wizard/template.sh": {
-          "git_blob": "3373dc8f7d7b178381d58ce4b2fb48f00e2ff3e0",
+          "git_blob": "e24d766d52376d3693a4978a4182a3af305f4e8e",
           "mode": "100644"
         },
         "skills/in-progress/README.md": {
-          "git_blob": "58652a7267e425b4d0e780e7a8692762af75be91",
-          "mode": "100644"
-        },
-        "skills/in-progress/chief-of-staff/SKILL.md": {
-          "git_blob": "d823bf86956c570f74545e93b77b25338b437671",
-          "mode": "100644"
-        },
-        "skills/in-progress/chief-of-staff/agents/openai.yaml": {
-          "git_blob": "d9358ad457d46f6ee33d9bbc6897216a24b25d25",
+          "git_blob": "481e9b2cc621f01174aa10f87afb2e8252411771",
           "mode": "100644"
         },
         "skills/in-progress/claude-handoff/SKILL.md": {
@@ -756,6 +744,14 @@
         },
         "skills/in-progress/claude-handoff/agents/openai.yaml": {
           "git_blob": "0a7aa5da50d0e73248fc17fb8fe82409ec071eaf",
+          "mode": "100644"
+        },
+        "skills/in-progress/ea/SKILL.md": {
+          "git_blob": "b71e11233f802f452732cc88b2c96202ffaabaaf",
+          "mode": "100644"
+        },
+        "skills/in-progress/ea/agents/openai.yaml": {
+          "git_blob": "bf15bf89a371260b13b2246c57e39b052d5ee6ef",
           "mode": "100644"
         },
         "skills/in-progress/loop-me/SKILL.md": {
@@ -859,7 +855,7 @@
           "mode": "100644"
         },
         "skills/misc/README.md": {
-          "git_blob": "6b169d22be12c078f1e70763d367fe693de342e2",
+          "git_blob": "dc9a27f55b5d4011a25bc5ea68b2ff1621b7c3e9",
           "mode": "100644"
         },
         "skills/misc/git-guardrails-claude-code/SKILL.md": {
@@ -888,14 +884,6 @@
         },
         "skills/misc/scaffold-exercises/agents/openai.yaml": {
           "git_blob": "963723a58973effa256cbfe0f23a7bcc03a374b8",
-          "mode": "100644"
-        },
-        "skills/misc/setup-pre-commit/SKILL.md": {
-          "git_blob": "1b9708168263067adb4684d06ebb8f4ccfe9682c",
-          "mode": "100644"
-        },
-        "skills/misc/setup-pre-commit/agents/openai.yaml": {
-          "git_blob": "e5a1c63df9e0703893cdad799bd5e2a6b5e6939d",
           "mode": "100644"
         },
         "skills/productivity/README.md": {
@@ -939,7 +927,7 @@
           "mode": "100644"
         },
         "skills/productivity/teach/SKILL.md": {
-          "git_blob": "493fa3bae0dada971c4dfb965790e56920b1dced",
+          "git_blob": "f99a4833485b8d9137aa0c85123e65b4aa1c583a",
           "mode": "100644"
         },
         "skills/productivity/teach/agents/openai.yaml": {
@@ -978,7 +966,7 @@
     },
     "pstack": {
       "repository": "https://github.com/cursor/plugins",
-      "revision": "86f7cdeff476dad1196e2edc7137488e68b97788",
+      "revision": "3f7f415a493a0d5d42c8a178469f0146e8e7f6a1",
       "path": "pstack",
       "version": "0.15.51",
       "license": "MIT",
@@ -3561,9 +3549,9 @@
     },
     "impeccable": {
       "repository": "https://github.com/pbakaus/impeccable",
-      "revision": "765eaf150c11e7460129e1d30643678d6eae55b2",
+      "revision": "58fa66eaad7bd67fb51aa1dc0ad2161d1e4d1f4c",
       "path": ".",
-      "version": "4.13.1",
+      "version": "4.13.20",
       "license": "Apache-2.0",
       "paths": {
         "skills": ".agents/skills",
@@ -3582,7 +3570,7 @@
       "evaluation_report": "docs/integrations.md",
       "files": {
         ".agents/skills/impeccable/SKILL.md": {
-          "git_blob": "082a05163636913a90babf6d3570075bcb0431a7",
+          "git_blob": "40d096c69c53f3fdfbf72b3960cc47e883a8c033",
           "mode": "100644"
         },
         ".agents/skills/impeccable/agents/impeccable_asset_producer.toml": {
@@ -3598,7 +3586,7 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/agents/impeccable_manual_edit_applier.toml": {
-          "git_blob": "ae18e0742b1d0a2ca0d950407e53c36294ce2af2",
+          "git_blob": "439101c790eed31524e7fd6fe968907bc83a9d32",
           "mode": "100644"
         },
         ".agents/skills/impeccable/agents/impeccable_motion_reviewer.toml": {
@@ -3622,19 +3610,19 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/animate.md": {
-          "git_blob": "67b29b17ec283febad6d0f2930c180844072c4fe",
+          "git_blob": "b5dac35810208a22d13f2c1e3f570e31e38ca820",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/audit.md": {
-          "git_blob": "7907745231b60dceadeac838761787a69d5f0008",
+          "git_blob": "3fd969311c7809065e23da844b150bb69d401cea",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/audit.native.md": {
-          "git_blob": "ae5aaed56aac81219bdd82a3a61b67f798017245",
+          "git_blob": "ec8ef382a30107613774206e8965fd97a51cd429",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/bolder.md": {
-          "git_blob": "c11a146b502cb46f6d5ad3f11ba0f6ff75c0e4d7",
+          "git_blob": "ac77544b02edf613fdfabcad353eb2404d6167b5",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/clarify.md": {
@@ -3650,7 +3638,7 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/craft-floor.md": {
-          "git_blob": "53e42cc76b6c7d7df7a524f550802296294c669e",
+          "git_blob": "74dc8a88ab02eb2fa55e70636f4839ae1568b2bd",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/craft.md": {
@@ -3662,7 +3650,7 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/critique.md": {
-          "git_blob": "df8d33192130e11e2abfe627861912950a6d102d",
+          "git_blob": "61b9d40160fc1c6c7f15d0f10a99202b3e4e321a",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/degraded/asset-producer.md": {
@@ -3678,7 +3666,7 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/degraded/manual-edit-applier.md": {
-          "git_blob": "7f2bdb65d1c708e32c56b6dd3c2695208692a901",
+          "git_blob": "ce5f0d88926f43dff9e86b88500740cc50630d24",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/degraded/motion-reviewer.md": {
@@ -3694,35 +3682,31 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/doctor.md": {
-          "git_blob": "79e00980ec015e1bea282eb51e75ace75f1d7842",
+          "git_blob": "807108782d5eaea953e3e5abb85b052a5693ec00",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/document.md": {
-          "git_blob": "d9300bf2934eeb5197ed7532320664b738617d26",
+          "git_blob": "334e57d086b6e8a281d8e742e7cb7cd47ca804da",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/extract.md": {
           "git_blob": "7c9d009c5a573dd15332b4431f6f0044374d25b7",
           "mode": "100644"
         },
-        ".agents/skills/impeccable/reference/foundations.md": {
-          "git_blob": "16d609e95b4556be96347413f68124d46628bc93",
-          "mode": "100644"
-        },
         ".agents/skills/impeccable/reference/generate.md": {
-          "git_blob": "c8e4625fd46ee25dbe9f9c4d4e485cb8fddfe35f",
+          "git_blob": "221daa9be63ebddb711e8889572426c5f360396c",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/harden.md": {
-          "git_blob": "894f06127525ae2d802e4d73c345031e6076a68f",
+          "git_blob": "5eca91b0eac0c9feacf3647049c767c3c4fe4f6c",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/hooks.md": {
-          "git_blob": "bd2f43f510f944bddc71b61848d4292a352181e9",
+          "git_blob": "315ae376930fdbfd3ac3e9013270c45791652e08",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/init.md": {
-          "git_blob": "4ea4b2980591a308ab53a533b3b3b29b7ae615ff",
+          "git_blob": "6b7f72f64a2042396b083656fc0537612093ddae",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/ios.md": {
@@ -3730,15 +3714,15 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/layout.md": {
-          "git_blob": "aa547c742fc373bc459bdbb7977683441aa48ec0",
+          "git_blob": "054b82583611d68c77f433a76aafb13f6ed05583",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/live-setup.md": {
-          "git_blob": "24620f869c77e14f25015a056f6c439749f8a4bb",
+          "git_blob": "d7f656116187b6f211473524af1c3004bc5d5d6c",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/live.md": {
-          "git_blob": "2007b012510408ec920738ddc1a86de3e21f5131",
+          "git_blob": "240e52119a24c4181950fa0a082243943babc274",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/mode-operate.md": {
@@ -3754,15 +3738,15 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/new-work-comp.md": {
-          "git_blob": "7d485498321d27c8097f56b340a7ada3bf54dae9",
+          "git_blob": "ac069bff3f67c06ecce8a1a0bb4d984b2a18a587",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/new-work-world.md": {
-          "git_blob": "40196d4a8cb89f3026b27e7a834c5cf8fd34c393",
+          "git_blob": "d5519643c17259f1576a586d0f5580b5880eeabb",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/new-work.md": {
-          "git_blob": "fe0a8183d00a8ff8861593b66117a6d68f002699",
+          "git_blob": "69cf1f7918eb82a7c55fbfc697c702573c2f4986",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/onboard.md": {
@@ -3770,7 +3754,7 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/operate.md": {
-          "git_blob": "524f2c3ae9fa497284e9699f3ca5320cce5d05cf",
+          "git_blob": "4e9fdabcc80be647348ecb658be61ca57f589f9a",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/optimize.md": {
@@ -3782,7 +3766,7 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/polish.md": {
-          "git_blob": "febfa398009edcc39cbda80d4aad8ba8d008795b",
+          "git_blob": "f414c2f0fca68abfe038975420b89a8feb0f6359",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/quieter.md": {
@@ -3794,23 +3778,23 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/routing.md": {
-          "git_blob": "21c12a626e7ef084fa6ed5d03b93b91e3eb122ce",
+          "git_blob": "f336c0963c005115761905d7052df84985928450",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/shape.md": {
-          "git_blob": "90a74ae813331cbce8fff6beb498ced77970fadf",
+          "git_blob": "8405a069338ee74c10941d5058ba8e94e8a74727",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/typeset.md": {
-          "git_blob": "9f3dd3edca415dfe64dbfca841543dfb527bbdd2",
+          "git_blob": "e9fa5d8fe3be7899b16301708246782fbc0b54e0",
           "mode": "100644"
         },
         ".agents/skills/impeccable/reference/visualize.md": {
-          "git_blob": "3c84a93878e6150ef409501552acc83bfb13ceca",
+          "git_blob": "80c261a89ac4cf7ba8d69ee62f669e60178a33e0",
           "mode": "100644"
         },
         ".agents/skills/impeccable/scripts/VERSION": {
-          "git_blob": "a52e041663fd7fe897029a3c7badb9274660f1b8",
+          "git_blob": "8893a8e1414befd37bba1297bb4e5d212ac85e8e",
           "mode": "100644"
         },
         ".agents/skills/impeccable/scripts/command-metadata.json": {
@@ -3826,15 +3810,15 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/scripts/engine-checksums.txt": {
-          "git_blob": "fc750339d23aca3c06e7b5ce3cd7f474a298e68f",
+          "git_blob": "61b8aa8df12fa25f257a862d8184ee86db7d1218",
           "mode": "100644"
         },
         ".agents/skills/impeccable/scripts/impeccable": {
-          "git_blob": "5e6217e90ecf4ebabd2ec69c80a80493a863c9fa",
+          "git_blob": "81d0ed2d00767a18240911d8902ba4b9bc91866e",
           "mode": "100755"
         },
         ".agents/skills/impeccable/scripts/impeccable.cmd": {
-          "git_blob": "ad1f899f693e794909297096bfde39b68e9fc9ff",
+          "git_blob": "b09f7aaab659daee66baa387be65faf34f9f36b0",
           "mode": "100644"
         },
         ".agents/skills/impeccable/scripts/live-browser-dom.js": {
@@ -3850,7 +3834,7 @@
           "mode": "100644"
         },
         ".agents/skills/impeccable/scripts/live-browser.js": {
-          "git_blob": "fe1a0133ec455ba8613ff3115df45a7d65c51c4d",
+          "git_blob": "84e9016af653a2388a057f7cfb52b09f9306334c",
           "mode": "100644"
         },
         ".agents/skills/impeccable/scripts/modern-screenshot.umd.js": {
@@ -3870,7 +3854,7 @@
           "mode": "100644"
         },
         ".claude/agents/impeccable-manual-edit-applier.md": {
-          "git_blob": "df52b426e932025109aa548f230805014ddbafbb",
+          "git_blob": "342cd3fcf2761906f5662e62334a2621e4f839b7",
           "mode": "100644"
         },
         ".claude/agents/impeccable-motion-reviewer.md": {
@@ -3878,7 +3862,7 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/SKILL.md": {
-          "git_blob": "245a0363958ea48321f099156f1fa1f41ac38683",
+          "git_blob": "27a5ea431392f4950d6abf2309589aa446dd7c5e",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/adapt.md": {
@@ -3894,19 +3878,19 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/animate.md": {
-          "git_blob": "d32826591bb5c12c5a666b64243702b648483ee4",
+          "git_blob": "8a8350cad3d58f218245c6a776c8b8bc70784106",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/audit.md": {
-          "git_blob": "57d157d6e2e874bba90c2fba8b80d47011b9690b",
+          "git_blob": "9c5495d4f6862028adc789ff33e7f93c7f7c3ae0",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/audit.native.md": {
-          "git_blob": "bbbc3bdac8f05418e8731e6d9aae87d32129b905",
+          "git_blob": "d7b805d3e3276ad60b764e744227da38b17f1128",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/bolder.md": {
-          "git_blob": "d90e62d0d90f6872b5895158017ac25644e15cb9",
+          "git_blob": "cba6e9a8536c8c4bd9e482df5f2dfcf24edb750a",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/clarify.md": {
@@ -3922,7 +3906,7 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/craft-floor.md": {
-          "git_blob": "0a67b110fb8b561c2b7f311ecbbf3a458eb43454",
+          "git_blob": "53aabc7a78097dc547d112de719f8243ec149988",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/craft.md": {
@@ -3934,7 +3918,7 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/critique.md": {
-          "git_blob": "40193652e509df7cab80e6d7bd3e35ca6af1abd4",
+          "git_blob": "3dc5d9d04e373d720f3008ee7a2c838fea0da772",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/degraded/asset-producer.md": {
@@ -3950,7 +3934,7 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/degraded/manual-edit-applier.md": {
-          "git_blob": "7f2bdb65d1c708e32c56b6dd3c2695208692a901",
+          "git_blob": "ce5f0d88926f43dff9e86b88500740cc50630d24",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/degraded/motion-reviewer.md": {
@@ -3966,35 +3950,31 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/doctor.md": {
-          "git_blob": "96707adc53cb4249efa6e6d1607535f470055d13",
+          "git_blob": "770d63ca3d57f84254abc3d8298d8646a91834f3",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/document.md": {
-          "git_blob": "94c66de7d2cb212c6502a6d6897388c14937ad30",
+          "git_blob": "ea88b5c4ef2b03369a346b8682dcf6cb87d54afe",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/extract.md": {
           "git_blob": "4c6255cf2430048b90391ade163ebd2dce88492a",
           "mode": "100644"
         },
-        ".claude/skills/impeccable/reference/foundations.md": {
-          "git_blob": "fd8a6e61c1aebaf42ac7fcfe9c5d20529c07315f",
-          "mode": "100644"
-        },
         ".claude/skills/impeccable/reference/generate.md": {
-          "git_blob": "7242978b1476ee0dded6bb906008b6778d43d927",
+          "git_blob": "5e46118c93266e6cedf812bcc28755d7062e3c71",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/harden.md": {
-          "git_blob": "e7183cfab285807bfad71dfbf6409e00b6ce5da1",
+          "git_blob": "7ab0ae26056e590a8104fcbddddbbe99943a041a",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/hooks.md": {
-          "git_blob": "5bba2f0effb0bb5f98ffc954fe93596ac8f3757b",
+          "git_blob": "f6330ab26d3dfa85d8d1ac08712dce79b055899d",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/init.md": {
-          "git_blob": "372c892f24a1c8cc3dcc2727db58779cdf661dba",
+          "git_blob": "d6245e9360d1ac6ebec98481c95c676b9708a350",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/ios.md": {
@@ -4002,15 +3982,15 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/layout.md": {
-          "git_blob": "7f3b30d80964a21776ec9dd7bb2a9d5db0075003",
+          "git_blob": "5cc40c8bf86b1cfb2bec3fd203941e6d52e53d2e",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/live-setup.md": {
-          "git_blob": "a7e589389f816f147cefeef87b6bc73309988d51",
+          "git_blob": "5c171a94199bcf147ced0eca8d20e3f84c944c8c",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/live.md": {
-          "git_blob": "1df39aab29aff95ce8dc0572326b3cff65ed0082",
+          "git_blob": "87c06ffd2d4e8e83b448609d8b53eea981d9060e",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/mode-operate.md": {
@@ -4026,15 +4006,15 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/new-work-comp.md": {
-          "git_blob": "65129b643b0c003fcdefa13775aa7a1be78594d7",
+          "git_blob": "f8a8efb8253110d544e643ea9f440031533db478",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/new-work-world.md": {
-          "git_blob": "a169c7d1df57a9f3a8798a72e0f88fa991674d9d",
+          "git_blob": "d9aeeaa39ea6f705f3b9a789eaaed8e8766ed844",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/new-work.md": {
-          "git_blob": "7096bd99ab1fde17fd347d2de47bbf06f0c98937",
+          "git_blob": "0538a38f46ab2f48c8a0c151419d85932cbae1d2",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/onboard.md": {
@@ -4042,7 +4022,7 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/operate.md": {
-          "git_blob": "524f2c3ae9fa497284e9699f3ca5320cce5d05cf",
+          "git_blob": "4e9fdabcc80be647348ecb658be61ca57f589f9a",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/optimize.md": {
@@ -4054,7 +4034,7 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/polish.md": {
-          "git_blob": "473db6a77c2df79ca41b15ba0e91bca0db05a517",
+          "git_blob": "fd7060e37be3f75edd956cc56f644af56c9ac8cf",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/quieter.md": {
@@ -4066,23 +4046,23 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/routing.md": {
-          "git_blob": "e41a143fdab06e4545640896a3f9b7516e6d1b2f",
+          "git_blob": "0f0612a7dfeb0dc12e78598854526600e7f5f407",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/shape.md": {
-          "git_blob": "90a74ae813331cbce8fff6beb498ced77970fadf",
+          "git_blob": "8405a069338ee74c10941d5058ba8e94e8a74727",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/typeset.md": {
-          "git_blob": "7d913c3090647cdf3e6abfb8bf4fc7d471d85951",
+          "git_blob": "7d08b36e563145cd1495aa08ca79113b3c2df915",
           "mode": "100644"
         },
         ".claude/skills/impeccable/reference/visualize.md": {
-          "git_blob": "fd02fb3c7efe1967f9349657f07b8033a61d76ea",
+          "git_blob": "a2770a75c07600dd7ad057a886b289affb40e59a",
           "mode": "100644"
         },
         ".claude/skills/impeccable/scripts/VERSION": {
-          "git_blob": "a52e041663fd7fe897029a3c7badb9274660f1b8",
+          "git_blob": "8893a8e1414befd37bba1297bb4e5d212ac85e8e",
           "mode": "100644"
         },
         ".claude/skills/impeccable/scripts/command-metadata.json": {
@@ -4098,15 +4078,15 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/scripts/engine-checksums.txt": {
-          "git_blob": "fc750339d23aca3c06e7b5ce3cd7f474a298e68f",
+          "git_blob": "61b8aa8df12fa25f257a862d8184ee86db7d1218",
           "mode": "100644"
         },
         ".claude/skills/impeccable/scripts/impeccable": {
-          "git_blob": "5e6217e90ecf4ebabd2ec69c80a80493a863c9fa",
+          "git_blob": "81d0ed2d00767a18240911d8902ba4b9bc91866e",
           "mode": "100755"
         },
         ".claude/skills/impeccable/scripts/impeccable.cmd": {
-          "git_blob": "ad1f899f693e794909297096bfde39b68e9fc9ff",
+          "git_blob": "b09f7aaab659daee66baa387be65faf34f9f36b0",
           "mode": "100644"
         },
         ".claude/skills/impeccable/scripts/live-browser-dom.js": {
@@ -4122,7 +4102,7 @@
           "mode": "100644"
         },
         ".claude/skills/impeccable/scripts/live-browser.js": {
-          "git_blob": "fe1a0133ec455ba8613ff3115df45a7d65c51c4d",
+          "git_blob": "84e9016af653a2388a057f7cfb52b09f9306334c",
           "mode": "100644"
         },
         ".claude/skills/impeccable/scripts/modern-screenshot.umd.js": {
@@ -4146,7 +4126,7 @@
           "mode": "100644"
         },
         ".cursor/agents/impeccable-manual-edit-applier.md": {
-          "git_blob": "b857b133fd656aed9817ecb3fb40c6e989bcaf05",
+          "git_blob": "52f20180b5e43437c683a33b68b8a14b80fb3e1e",
           "mode": "100644"
         },
         ".cursor/agents/impeccable-motion-reviewer.md": {
@@ -4158,7 +4138,7 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/SKILL.md": {
-          "git_blob": "ddf8ef241db1bbdfa42f6980fd2bc306d767a798",
+          "git_blob": "626147b031ee9fb717e20decf6997e1bd90d8081",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/adapt.md": {
@@ -4174,19 +4154,19 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/animate.md": {
-          "git_blob": "371b48000e3a2f42e1bd8f58531802299842bf13",
+          "git_blob": "4fb386561ba8b9e30ddc408ae70be4dbc088cf5f",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/audit.md": {
-          "git_blob": "2b204fc953018662828ce8e91cb98f921b1c8e01",
+          "git_blob": "3561bbd8fd50412765e7a6990dcc81851f16bf77",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/audit.native.md": {
-          "git_blob": "c21837bae59896b5f671287658d5fdae3fb651c8",
+          "git_blob": "a00880caaad9f3bfb04695beb46aa0e6025cbbe1",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/bolder.md": {
-          "git_blob": "78ceb8dfd8c8c5c636052d553f46d8942ec6aa76",
+          "git_blob": "5c4ccbc94a84c1fded698677509bfd43ba6f7dec",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/clarify.md": {
@@ -4202,7 +4182,7 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/craft-floor.md": {
-          "git_blob": "665bc31af41e79014fd1a2fc0cbbf0bed737ed20",
+          "git_blob": "e9db124477e8dba67f522d2e1109267e00ba8a99",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/craft.md": {
@@ -4214,7 +4194,7 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/critique.md": {
-          "git_blob": "610c2cb3a4e87171c22deae07cdb33ef38491ebc",
+          "git_blob": "69f973a91743b9329269823882c215957be982bc",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/degraded/asset-producer.md": {
@@ -4230,7 +4210,7 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/degraded/manual-edit-applier.md": {
-          "git_blob": "7f2bdb65d1c708e32c56b6dd3c2695208692a901",
+          "git_blob": "ce5f0d88926f43dff9e86b88500740cc50630d24",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/degraded/motion-reviewer.md": {
@@ -4246,35 +4226,31 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/doctor.md": {
-          "git_blob": "53334d18b8a87aef123afd1cacf708e63296a40a",
+          "git_blob": "d2f846603fa0406ed5a6dc252dccdbe4ef70ea19",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/document.md": {
-          "git_blob": "36af4ea623d5dfc63ba116be3cd78cb3eeb183a0",
+          "git_blob": "072c25793dc249e51b60b629015cd1add68d613b",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/extract.md": {
           "git_blob": "24718bc6f6651d4daac02d3ffc4218cc6f216f45",
           "mode": "100644"
         },
-        ".cursor/skills/impeccable/reference/foundations.md": {
-          "git_blob": "428cb430fcbf197ec1f65c07bab3cb29e07b0659",
-          "mode": "100644"
-        },
         ".cursor/skills/impeccable/reference/generate.md": {
-          "git_blob": "540d51b3f8ca0a07369fb7cb9780be06bdbb044a",
+          "git_blob": "1eb39710fadda4f185344f5edb4480240cca7773",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/harden.md": {
-          "git_blob": "e7183cfab285807bfad71dfbf6409e00b6ce5da1",
+          "git_blob": "7ab0ae26056e590a8104fcbddddbbe99943a041a",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/hooks.md": {
-          "git_blob": "e4ca380eb0547b86acd84c0834625980ac6b41d2",
+          "git_blob": "1ef0de9c92b22659a3114b40623ba25c430ed0c8",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/init.md": {
-          "git_blob": "d375e8a15449d30d4e228d56fcd7c0d0256242ae",
+          "git_blob": "08e2975e66af032e980417f1295efa26caedc6c5",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/ios.md": {
@@ -4282,15 +4258,15 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/layout.md": {
-          "git_blob": "6662c40006e0304144dc048ae8d6e401d2f99529",
+          "git_blob": "73b58abf4e6ac29e47f1fdb4443a8b38e988d687",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/live-setup.md": {
-          "git_blob": "72bb9faadb7f864d909000372eabc4a5557698e5",
+          "git_blob": "4010d2da198b3d038ae8efc495c408f81d391dd2",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/live.md": {
-          "git_blob": "d77f6ca23d870d0592fad2c2a6fb08de4010e7ee",
+          "git_blob": "771a5cb8cf644566a169a3885a47531318fa7178",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/mode-operate.md": {
@@ -4306,15 +4282,15 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/new-work-comp.md": {
-          "git_blob": "f800876be1a1aeef42c881dfa6567c2092c5d4b4",
+          "git_blob": "38bc3b029036f9dc2c8e1472a9815cb3fe9f9bf7",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/new-work-world.md": {
-          "git_blob": "839d75006fa624eddd6bc4193afa3dc83f3a3caf",
+          "git_blob": "aa34269fca9eaf2e9d745bfcec1040bcd1ebd3db",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/new-work.md": {
-          "git_blob": "54df049c903866247cd5b4f7424057b5ad0d00f5",
+          "git_blob": "85654443c0830e459438c01d549cbd56f233f878",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/onboard.md": {
@@ -4322,7 +4298,7 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/operate.md": {
-          "git_blob": "524f2c3ae9fa497284e9699f3ca5320cce5d05cf",
+          "git_blob": "4e9fdabcc80be647348ecb658be61ca57f589f9a",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/optimize.md": {
@@ -4334,7 +4310,7 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/polish.md": {
-          "git_blob": "ddd8d3d616151ba6e89ce8ba7796aee708eaff7f",
+          "git_blob": "012d347e85522bf98c40fe9d2741b9889501bff1",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/quieter.md": {
@@ -4346,23 +4322,23 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/routing.md": {
-          "git_blob": "1d52cb6fd7d63c40216f940fe4ab82dede947a1e",
+          "git_blob": "ca1899ec9a36fcd6ef683353e832f3e9ae1edcda",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/shape.md": {
-          "git_blob": "90a74ae813331cbce8fff6beb498ced77970fadf",
+          "git_blob": "8405a069338ee74c10941d5058ba8e94e8a74727",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/typeset.md": {
-          "git_blob": "8a8d6917f4150c24805bbfcc8b1949f3d3bab5ae",
+          "git_blob": "d7bf98498a138f8ed321d089d0856395762bbc57",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/reference/visualize.md": {
-          "git_blob": "5c1555ffb45752e3c84da55484a71850d2ff86cd",
+          "git_blob": "885552d81addea1a3c39f0875a4a731e66280a63",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/scripts/VERSION": {
-          "git_blob": "a52e041663fd7fe897029a3c7badb9274660f1b8",
+          "git_blob": "8893a8e1414befd37bba1297bb4e5d212ac85e8e",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/scripts/command-metadata.json": {
@@ -4378,15 +4354,15 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/scripts/engine-checksums.txt": {
-          "git_blob": "fc750339d23aca3c06e7b5ce3cd7f474a298e68f",
+          "git_blob": "61b8aa8df12fa25f257a862d8184ee86db7d1218",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/scripts/impeccable": {
-          "git_blob": "5e6217e90ecf4ebabd2ec69c80a80493a863c9fa",
+          "git_blob": "81d0ed2d00767a18240911d8902ba4b9bc91866e",
           "mode": "100755"
         },
         ".cursor/skills/impeccable/scripts/impeccable.cmd": {
-          "git_blob": "ad1f899f693e794909297096bfde39b68e9fc9ff",
+          "git_blob": "b09f7aaab659daee66baa387be65faf34f9f36b0",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/scripts/live-browser-dom.js": {
@@ -4402,7 +4378,7 @@
           "mode": "100644"
         },
         ".cursor/skills/impeccable/scripts/live-browser.js": {
-          "git_blob": "fe1a0133ec455ba8613ff3115df45a7d65c51c4d",
+          "git_blob": "84e9016af653a2388a057f7cfb52b09f9306334c",
           "mode": "100644"
         },
         ".cursor/skills/impeccable/scripts/modern-screenshot.umd.js": {
@@ -4414,24 +4390,24 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "dc81f5a2bab888cc1c917ada86f675f4d1245c09",
+          "git_blob": "ac4dedf50913431ee412e0ded8a2aeda0d05c11c",
           "mode": "100644"
         },
         "package.json": {
-          "git_blob": "6ed2b9fae3548b8e5eb2ae2536ffd90d37b101d2",
+          "git_blob": "58013e4e36fd5ed411f5cad53fc57dcf4dc7e583",
           "mode": "100644"
         },
         "plugin/hooks/hooks.json": {
-          "git_blob": "34329a1a6704249f059c1d428a08722f41f17474",
+          "git_blob": "53e6b0c4ce842639dcd44081ff5d4b0c58faba50",
           "mode": "100644"
         }
       }
     },
     "ponytail": {
       "repository": "https://github.com/DietrichGebert/ponytail",
-      "revision": "7820327f17ef3995a06f93d0dcf218245f5b350f",
+      "revision": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
       "path": ".",
-      "version": "5.3.3",
+      "version": "5.4.0",
       "license": "MIT",
       "evaluation": "source-reviewed",
       "evaluation_report": "docs/integrations.md",
@@ -4441,7 +4417,7 @@
           "mode": "100644"
         },
         "INSTALL.md": {
-          "git_blob": "efb0deba75dbe947ebeab1a7bf480772e1c997bd",
+          "git_blob": "edb1877f49924a2510230a2e4e0b9b4b1a6304e8",
           "mode": "100644"
         },
         "LICENSE": {
@@ -4449,11 +4425,11 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "a7cedde0f1e3898cd498046fb2695b0989a65f52",
+          "git_blob": "4df5632b4a071f1148c5967deb75a5d722584f5f",
           "mode": "100644"
         },
         "after-install.md": {
-          "git_blob": "d58644eca947b23d89547b8258e94cebade92618",
+          "git_blob": "745d702cea9d4db21de63107bc208c12958c523e",
           "mode": "100644"
         },
         "commands/ponytail-audit.toml": {
@@ -4473,7 +4449,7 @@
           "mode": "100644"
         },
         "commands/ponytail-review.toml": {
-          "git_blob": "834a5f3af707f16913c090cc1fef3167d1b2c3b6",
+          "git_blob": "5331fdb0317e2c961f28440646e0703510a12d18",
           "mode": "100644"
         },
         "commands/ponytail.toml": {
@@ -4481,7 +4457,7 @@
           "mode": "100644"
         },
         "docs/agent-portability.md": {
-          "git_blob": "8437f1cc4d7fecba8d0de7bde73f55906b4b591b",
+          "git_blob": "c7833bd5feaa7251109bd3fda89990a450f1149f",
           "mode": "100644"
         },
         "docs/cursor-hooks.md": {
@@ -4489,7 +4465,7 @@
           "mode": "100644"
         },
         "hooks/band/board.ts": {
-          "git_blob": "737c0965662be55c992aab50b1b9085c1630dc62",
+          "git_blob": "a55051e6799fd0d11aee1a4167c86ac248e1a361",
           "mode": "100644"
         },
         "hooks/band/logo.ts": {
@@ -4497,15 +4473,15 @@
           "mode": "100644"
         },
         "hooks/band/metrics.ts": {
-          "git_blob": "3b37de466a82dfc135f56fb38f83ac210407b516",
+          "git_blob": "666d9461b07348dd1e15d903306091bf1a4248fc",
           "mode": "100644"
         },
         "hooks/band/register.tsx": {
-          "git_blob": "47bbbe74bb09723ee5b16d00c679cf9862fa775c",
+          "git_blob": "ba7de60295e648a058cef014734bc5a531942f0d",
           "mode": "100644"
         },
         "hooks/band/types.d.ts": {
-          "git_blob": "8583c48fd6a91b29f4882407424668432b963f3e",
+          "git_blob": "12eae299c89efda87caefd74b729c80ea9ff09e6",
           "mode": "100644"
         },
         "hooks/claude-band.json": {
@@ -4513,11 +4489,11 @@
           "mode": "100644"
         },
         "hooks/claude-codex-hooks.json": {
-          "git_blob": "4acacf0b01fb899f3130a55e87bc73ad8b03d52c",
+          "git_blob": "3526d9939a28bc493a4457e77ee6dbdcfa5310b6",
           "mode": "100644"
         },
         "hooks/copilot-hooks.json": {
-          "git_blob": "6e09e4182abb1b701642b65b46eb1625f239aaa4",
+          "git_blob": "ad1a4960f23e65b8028811fcc217906e0e2b06fb",
           "mode": "100644"
         },
         "hooks/cursor-hooks.json": {
@@ -4529,11 +4505,11 @@
           "mode": "100644"
         },
         "hooks/ponytail-band-import.js": {
-          "git_blob": "bc52b723caf753bb957344271c37e6d6f737a996",
+          "git_blob": "901512a6196e399a81e4afb960fc59b206024d13",
           "mode": "100644"
         },
         "hooks/ponytail-config.js": {
-          "git_blob": "c2864e500e5aaf7ab522e1e37897a9f736efa754",
+          "git_blob": "91217ee3805d28e87cdd40fbf848dd0c84405526",
           "mode": "100644"
         },
         "hooks/ponytail-instructions.js": {
@@ -4545,11 +4521,11 @@
           "mode": "100644"
         },
         "hooks/ponytail-mode-tracker.js": {
-          "git_blob": "769e98a7e76beb4e8d663369b464bb34298d0ed7",
+          "git_blob": "20a8588311c80b45678957a4f69f0f9dcba585f2",
           "mode": "100644"
         },
         "hooks/ponytail-runtime.js": {
-          "git_blob": "27e9ceee8e77a59dbd89a37efa64d73d546a9e25",
+          "git_blob": "c8c31b7908c2dbd2be93a60a412d994bf24ba73a",
           "mode": "100644"
         },
         "hooks/ponytail-statusline.ps1": {
@@ -4569,7 +4545,7 @@
           "mode": "100644"
         },
         "package.json": {
-          "git_blob": "5988fcafab928f81d1ac973c24c33d05f248b0a2",
+          "git_blob": "36c82c4df365f710e5732f5c7ea9be92a375ce28",
           "mode": "100644"
         },
         "plugin.json": {
@@ -4593,11 +4569,15 @@
           "mode": "100644"
         },
         "skills/ponytail-help/SKILL.md": {
-          "git_blob": "34fccb3ff542b3b8d4d131e6120a1812c9c4617a",
+          "git_blob": "33042ac3a2c2c8779b33b9d4a9a96ca97e39e078",
           "mode": "100644"
         },
         "skills/ponytail-review/SKILL.md": {
-          "git_blob": "a50e3ac6ded6fccc9edae34ce37877bbce11e3fa",
+          "git_blob": "5e48062dbf559a65a71d1fdcb98b58fac5d3e35d",
+          "mode": "100644"
+        },
+        "skills/ponytail-task-to-pr/SKILL.md": {
+          "git_blob": "624df1d3a1343090d5ad3c24a4502776ddbaafa2",
           "mode": "100644"
         },
         "skills/ponytail/SKILL.md": {
@@ -5349,7 +5329,7 @@
     },
     "rtk": {
       "repository": "https://github.com/rtk-ai/rtk",
-      "revision": "0b2392dace1dfe6dd3e6250b10ed16bea91af568",
+      "revision": "a73d9bb7546d175c1fcf2cf3bc9a0dd3e1bd6caa",
       "path": ".",
       "version": "0.49.0-source",
       "license": "Apache-2.0 and BUSL-1.1",
@@ -5362,7 +5342,7 @@
       "evaluation_report": "docs/integrations.md",
       "files": {
         "Cargo.toml": {
-          "git_blob": "dc8e2be8ce8d15f8910f5764b188329b0c801cbd",
+          "git_blob": "71f734d4faeeb689e45fc4a8d1b4659b0b22a86f",
           "mode": "100644"
         },
         "LICENSE": {
@@ -5370,23 +5350,23 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "2d5bca0ac3a219051d3c21ae3997f49ec2dba11b",
+          "git_blob": "af54e5573684f7a3f24e69db1fa70b661af190eb",
           "mode": "100644"
         },
         "docs/guide/getting-started/configuration.md": {
-          "git_blob": "4566c5f47246878f5b8fff2144077cb77b9d4e03",
+          "git_blob": "c49be44d41073919d9c78021a26f237e0c42a94c",
           "mode": "100644"
         },
         "docs/guide/getting-started/installation.md": {
-          "git_blob": "28d0ca47200df9496b40988b2161b9eab4d376f9",
+          "git_blob": "f2e9ecb8048d1665a587a45fee0a123b1da6f26b",
           "mode": "100644"
         },
         "docs/guide/getting-started/quick-start.md": {
-          "git_blob": "ec050d4e818e8866230d1710b879d6a353127f91",
+          "git_blob": "41c62d2e60804fbb3f67cc5e433eb46f303f957d",
           "mode": "100644"
         },
         "docs/guide/getting-started/supported-agents.md": {
-          "git_blob": "94ae53efd5c7babf6eb3752a22f36513b3ac69ba",
+          "git_blob": "57825108af3f6d89bc9314f64fb898f0709637e3",
           "mode": "100644"
         },
         "engine/LICENSE": {
@@ -5417,7 +5397,7 @@
     },
     "headroom": {
       "repository": "https://github.com/headroomlabs-ai/headroom",
-      "revision": "af9f752c802aa9f249aa5be89e10f3f6bccb5623",
+      "revision": "43cfe556b3717d78876c742ef6a031c52b29ff55",
       "path": ".",
       "version": "0.46.0",
       "license": "Apache-2.0",
@@ -5442,7 +5422,7 @@
           "mode": "100644"
         },
         "docs/content/docs/proxy.mdx": {
-          "git_blob": "d855d7c09f14577c3c63b22a8dbe2f58cf262f4c",
+          "git_blob": "fe1cd1df649de303aa6a03b6332b1e8f02fd92ed",
           "mode": "100644"
         },
         "docs/content/docs/quickstart.mdx": {
@@ -5462,14 +5442,14 @@
           "mode": "100644"
         },
         "pyproject.toml": {
-          "git_blob": "de0fda3677d3fce166837394ecfa46421489bcaf",
+          "git_blob": "d4a31a5f149437bda1a87c7ce9444c6a78254d76",
           "mode": "100644"
         }
       }
     },
     "stitch-design-md": {
       "repository": "https://github.com/google-labs-code/stitch-skills",
-      "revision": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "revision": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
       "path": ".",
       "license": "Apache-2.0",
       "paths": {
@@ -5491,7 +5471,7 @@
           "mode": "100644"
         },
         "plugins/stitch-utilities/skills/design-md/SKILL.md": {
-          "git_blob": "851658d855d2c7c141841e64cc121c71b998b9fb",
+          "git_blob": "10907e5ec7cb50278c2994dc700b2a4b1d9c9e2b",
           "mode": "100644"
         },
         "plugins/stitch-utilities/skills/design-md/examples/DESIGN.md": {
@@ -5519,7 +5499,7 @@
           "mode": "100644"
         },
         "plugins/stitch-utilities/skills/stitch-loop/SKILL.md": {
-          "git_blob": "da76a80bd7d1b77161a8994d5843c4e178533148",
+          "git_blob": "03fbb4b8f78d8d7d2db617ff6b182a3a8b2ed685",
           "mode": "100644"
         },
         "plugins/stitch-utilities/skills/stitch-loop/examples/SITE.md": {
@@ -5550,7 +5530,7 @@
     },
     "open-design": {
       "repository": "https://github.com/nexu-io/open-design",
-      "revision": "5898d2fe6b4fe3696dac5b813a52a2ddeabbff45",
+      "revision": "d135716440d37817a35256debba056e291543eff",
       "path": ".",
       "version": "1.0.0-plugin",
       "license": "Apache-2.0",
@@ -5571,7 +5551,7 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "79f3134d8e6b30506cc10cc2a97f558e94f66026",
+          "git_blob": "597ed413d96a283173d60260dd855bc387f5c2f6",
           "mode": "100644"
         },
         "plugins/open-design/.claude-plugin/plugin.json": {
@@ -5586,7 +5566,7 @@
     },
     "skillopt": {
       "repository": "https://github.com/microsoft/SkillOpt",
-      "revision": "3734a6f76efb33c2a4f26c6e0bcdfedde1ddef62",
+      "revision": "884255fc1508f760718f1f3fb9e5f8ed1e98cfcc",
       "path": ".",
       "version": "post-0.2.0-source",
       "license": "MIT",
@@ -5604,7 +5584,7 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "66ea3f5b9a6e2b3ab6c0104eb67bd6c333d1d259",
+          "git_blob": "f52755786b10ce143b1095e948a0d323b9e2470f",
           "mode": "100644"
         },
         "docs/sleep/README.md": {
@@ -5632,7 +5612,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/__main__.py": {
-          "git_blob": "7c02f70cc31bf1289d32ee0c14fe9ce4f960d020",
+          "git_blob": "d959d50b4101c6afac6e2f16665fc388ef2657f2",
           "mode": "100644"
         },
         "skillopt_sleep/adapters/__init__.py": {
@@ -5656,15 +5636,15 @@
           "mode": "100644"
         },
         "skillopt_sleep/consolidate.py": {
-          "git_blob": "01d4971af72477aae072d4354b13c0e4a4c425b3",
+          "git_blob": "df1f2f9dc9214c2d5d1179437df103d26ee2d5d2",
           "mode": "100644"
         },
         "skillopt_sleep/cycle.py": {
-          "git_blob": "030a3701147dd457733da27c12f35fa38e3f9749",
+          "git_blob": "2e813aece51d9055b977134310dc00089a3719b1",
           "mode": "100644"
         },
         "skillopt_sleep/dream.py": {
-          "git_blob": "6d9d1c04939e72bf62bad7e578e387996c890425",
+          "git_blob": "11b93c9a8e5b7301070839c46d82291e5c6ca0ff",
           "mode": "100644"
         },
         "skillopt_sleep/evalkit.py": {
@@ -5716,7 +5696,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/harvest.py": {
-          "git_blob": "ef8cc4344102feb40e381cf2525d247064ed98f3",
+          "git_blob": "a6c2d2423856e15a199a49dc77eaf1180962da2e",
           "mode": "100644"
         },
         "skillopt_sleep/harvest_codex.py": {
@@ -5752,7 +5732,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/llm_miner.py": {
-          "git_blob": "e52028a2a89eb8cd6be2fdcb9e54e9c96d35557d",
+          "git_blob": "55496f9f67770b4d90bab2fe1909cbbeae956d7b",
           "mode": "100644"
         },
         "skillopt_sleep/memory.py": {
@@ -5760,7 +5740,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/mine.py": {
-          "git_blob": "069d35f4f13e634669c8ac839c58a02ed4c1b6d5",
+          "git_blob": "3126bab9c95c6a886eeeab9096fc5cf1aaa7ba1b",
           "mode": "100644"
         },
         "skillopt_sleep/multi_skill.py": {
@@ -5780,7 +5760,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/scheduler.py": {
-          "git_blob": "e51e7417b3eb8bd96e8d9fb90b5f55bb495b6699",
+          "git_blob": "453d095aded302cf94e3a3c7be13205d49b7f8cf",
           "mode": "100644"
         },
         "skillopt_sleep/skill_resolver.py": {
@@ -5792,7 +5772,7 @@
           "mode": "100644"
         },
         "skillopt_sleep/staging.py": {
-          "git_blob": "541cdfa22acd739fd6a79a96cb1ee1264ebd40cc",
+          "git_blob": "55959dbc0873528a17d9bf936e3e7a329e235b45",
           "mode": "100644"
         },
         "skillopt_sleep/state.py": {
@@ -5800,27 +5780,27 @@
           "mode": "100644"
         },
         "skillopt_sleep/tasks_file.py": {
-          "git_blob": "5f25f92976b64440874c15bca82fb167fbc908a9",
+          "git_blob": "65c128c61d3d96a474bd644d32e76e40988df6f1",
           "mode": "100644"
         },
         "skillopt_sleep/types.py": {
-          "git_blob": "d5c053d5ab71c606f3a5e9455351590236e44e89",
+          "git_blob": "8fabcfbf88c3f2e4984aca8560feb7db8874780a",
           "mode": "100644"
         }
       }
     },
     "lever": {
       "repository": "https://github.com/github/lever",
-      "revision": "a0acf31d730d90248c30237225442bdd991f17b2",
+      "revision": "cdee04ac3de6aa4e46eaaeaf1ee2bb9e83da909c",
       "path": ".",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "MIT",
       "selection": "All 16 skills and scripts, automation recipes, templates, config examples, text documentation, plugin and marketplace manifests; talk slides and gallery rendering/image assets omitted.",
       "evaluation": "installed-and-helper-smoke-tested",
       "evaluation_report": "docs/lever.md",
       "files": {
         ".github/plugin/marketplace.json": {
-          "git_blob": "37e7d660f40c3de76b7e1d353cfadcb07762b9bb",
+          "git_blob": "975aebb259e3141c88ec4e18ed44cdd1c6ff2dfe",
           "mode": "100644"
         },
         "LICENSE": {
@@ -5952,7 +5932,7 @@
           "mode": "100644"
         },
         "plugin.json": {
-          "git_blob": "a604e52d15dd1b17b34174bcdfd6704ded2dbc10",
+          "git_blob": "d3b91d2b53e0e754ff739b67b0b51a3fb508059d",
           "mode": "100644"
         },
         "skills/automate-it/SKILL.md": {
@@ -6083,9 +6063,9 @@
     },
     "openwiki": {
       "repository": "https://github.com/langchain-ai/openwiki",
-      "revision": "2fa8776fdb2e96a8d0b7f7b2fb3f38306ee5af39",
+      "revision": "a4c3d673659239fa8a77f7022b3bd153d7e712b5",
       "path": ".",
-      "version": "0.9.0",
+      "version": "0.11.0",
       "license": "MIT",
       "paths": {
         "skills": "integrations",
@@ -6100,11 +6080,11 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "c23bac0a8fd219ac1c34f9b67ba7a2dcd8f1fdc5",
+          "git_blob": "e02fdfb5db42a0060f5ab528e9fe970b2f6d703b",
           "mode": "100644"
         },
         "integrations/openwiki/SKILL.md": {
-          "git_blob": "8b90e594a633d2c8214be9afcc3c527fe768e4df",
+          "git_blob": "5ebb712873744f09b6ac338ee4b6557beb1d7577",
           "mode": "100644"
         },
         "integrations/openwiki/agents/bob.yaml": {
@@ -6116,14 +6096,14 @@
           "mode": "100644"
         },
         "package.json": {
-          "git_blob": "3ebaf168a2e1f7e79f90bd095c8aeeb40eaef07d",
+          "git_blob": "01e5ed63a4b6af6147004b305cff0c6f9633da13",
           "mode": "100644"
         }
       }
     },
     "caveman": {
       "repository": "https://github.com/JuliusBrussee/caveman",
-      "revision": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "revision": "95227c7c981aa64e97c2398cb3d704e2612fe4b7",
       "path": ".",
       "version": "5.1.0",
       "license": "Apache-2.0",
@@ -6184,7 +6164,7 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "d4a620ab75fc1bb64e36695a7fc7c3b8109017b3",
+          "git_blob": "e0af15fd9a13bd685dba716d1993f84d2e9cacf5",
           "mode": "100644"
         },
         "agents/agents.json": {
@@ -6739,9 +6719,9 @@
     },
     "graphify": {
       "repository": "https://github.com/Graphify-Labs/graphify",
-      "revision": "10e7522ede1b4ddd1421bdc6c710988dfe9bc35a",
+      "revision": "93060102f482ff4c757344187fe51b0192bdc3ad",
       "path": ".",
-      "version": "0.9.129",
+      "version": "0.9.133",
       "license": "Apache-2.0 with retained MIT notices",
       "paths": {
         "skills": null,
@@ -6782,7 +6762,7 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "c4ff173c91421d2f38a4cbf859de3cc9a2c4991d",
+          "git_blob": "fc104e63ef7b8dc0dca1a8f428597af0265fb10e",
           "mode": "100644"
         },
         "graphify/skill-agents.md": {
@@ -6894,14 +6874,14 @@
           "mode": "100644"
         },
         "pyproject.toml": {
-          "git_blob": "017d75b0bd25a09f276206d116ec1dfe16071570",
+          "git_blob": "8cd19af8cdcda22f259b94eaa27b5aef92028623",
           "mode": "100644"
         }
       }
     },
     "emil-kowalski": {
       "repository": "https://github.com/emilkowalski/skills",
-      "revision": "5feb47473c2b4f0b160c7d82f5361e0669e6864f",
+      "revision": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "path": ".",
       "license": "MIT",
       "evaluation": "source-reviewed",
@@ -6920,7 +6900,7 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "dfbbd72936a85c029e9811ada0330a4580bb07d6",
+          "git_blob": "a6d0202d23cc26edf5e3060351196fb0425b141d",
           "mode": "100644"
         },
         "performance-cheatsheet.md": {
@@ -6932,7 +6912,7 @@
           "mode": "100644"
         },
         "skills/animate-expo/SKILL.md": {
-          "git_blob": "fc41aa4f19f8a3b1b25dc642ccf600bd801707dd",
+          "git_blob": "146345f42031842f0472d7739e7bc32169341459",
           "mode": "100644"
         },
         "skills/animate/RECIPES.md": {
@@ -6940,23 +6920,23 @@
           "mode": "100644"
         },
         "skills/animate/SKILL.md": {
-          "git_blob": "0c3c94a832fa7d303f1128883a10cc7fdc53145c",
+          "git_blob": "79647a4431bb2e8eadc34be91568fd895755374f",
           "mode": "100644"
         },
         "skills/animation-performance/SKILL.md": {
-          "git_blob": "b0cc1921f971868945534cf2296e6d3cbb29fdcb",
+          "git_blob": "98fa68a0e2b0066247109bb2de42773ffbe686fc",
           "mode": "100644"
         },
         "skills/animation-vocabulary/SKILL.md": {
-          "git_blob": "ea385e179699450daefaf9898e9713888e09fe23",
+          "git_blob": "b661b28428a5edce9ad23d97e3fcf26210f8f5f2",
           "mode": "100644"
         },
         "skills/apple-design/SKILL.md": {
-          "git_blob": "c3340ffca67aecb2bfa681c4caf9bf71bd59c746",
+          "git_blob": "01ef389f3c0b7c437598873d268ccde3654a1494",
           "mode": "100644"
         },
         "skills/ask-emil/SKILL.md": {
-          "git_blob": "617bbcebde39ec7e283166886a23c3d04b619565",
+          "git_blob": "beb829e1022d31769da8e6403958a5e4934fcdcc",
           "mode": "100644"
         },
         "skills/ask-sonner/API.md": {
@@ -6964,15 +6944,15 @@
           "mode": "100644"
         },
         "skills/ask-sonner/SKILL.md": {
-          "git_blob": "c9c3bcf6c9e41ac24320e97c869e9fadb8256155",
+          "git_blob": "53d70df1b8c7071f83996e95d980781372b474ae",
           "mode": "100644"
         },
         "skills/break-ui/CATALOG.md": {
-          "git_blob": "40e348ba2c469cb8e36768223e4b1c0dd135e4fd",
+          "git_blob": "798d277365172c9bef3748337e40ad48e91dfa23",
           "mode": "100644"
         },
         "skills/break-ui/SKILL.md": {
-          "git_blob": "a047a56606bad26a1d07a99b2ccec88c4dcf8f21",
+          "git_blob": "71b60826b42f34d7d07901649da04c8569d73f17",
           "mode": "100644"
         },
         "skills/choreograph/RECIPES.md": {
@@ -6980,15 +6960,15 @@
           "mode": "100644"
         },
         "skills/choreograph/SKILL.md": {
-          "git_blob": "76eb062897e46fa1e3241ae46552fee9a1d43d97",
+          "git_blob": "7035e18a6dd8c766a97a09ef6809ed2749014b9a",
           "mode": "100644"
         },
         "skills/emil-design-eng/SKILL.md": {
-          "git_blob": "ed3d6242da33f6e766e886c44c9de88b78adc471",
+          "git_blob": "72bc823051dfdb7905adfa94a257c23bd21bdd95",
           "mode": "100644"
         },
         "skills/find-animation-opportunities/SKILL.md": {
-          "git_blob": "765002415d4fe3942cd760af30879323310a1d96",
+          "git_blob": "5a78cca74385d4e89b93c1f224b4fa9576ec4d00",
           "mode": "100644"
         },
         "skills/fix-layout-shift/CATALOG.md": {
@@ -6996,11 +6976,11 @@
           "mode": "100644"
         },
         "skills/fix-layout-shift/SKILL.md": {
-          "git_blob": "2d7c6437fd9db38898c17e4eb167c00f40ed1643",
+          "git_blob": "dba7b740ad1e2049343ea1d0cfcd6e9bfd2b2a2f",
           "mode": "100644"
         },
         "skills/gestures/SKILL.md": {
-          "git_blob": "94c0e891ff6dc4479eca3c5582b34b6d591d76dd",
+          "git_blob": "07181ab84e125aa111a8fb12b5771edd3f71ef06",
           "mode": "100644"
         },
         "skills/improve-animations/AUDIT.md": {
@@ -7008,27 +6988,27 @@
           "mode": "100644"
         },
         "skills/improve-animations/PLAN-TEMPLATE.md": {
-          "git_blob": "53fb58d5f17b3a5505a0110942a883db65c87ec3",
+          "git_blob": "36f57674f3c3ed615e94150f67e0ab57b6ccf116",
           "mode": "100644"
         },
         "skills/improve-animations/SKILL.md": {
-          "git_blob": "cfd3c635a9dda47970c0d0dce7111c7bb6f07a05",
+          "git_blob": "6df7877bf2f56c9533a8dfaa4a2d75a0f49004ff",
           "mode": "100644"
         },
         "skills/interrupt-ui/SKILL.md": {
-          "git_blob": "69a01bee3d56d650bd1b2866eb876c5d4d97649c",
+          "git_blob": "73f66c569ad8f1ff52940cbba3cdfac103f4d318",
           "mode": "100644"
         },
         "skills/learn-taste/SKILL.md": {
-          "git_blob": "9ea9da36bf557e063723df8641ce6b56594170d4",
+          "git_blob": "cb56740877a0242aa7c8e5d42f6ff8160d3a47cd",
           "mode": "100644"
         },
         "skills/mobile-native/SKILL.md": {
-          "git_blob": "7b05dbf94fd10f2b82a3586768c8a5c6859d285d",
+          "git_blob": "2a4216bbd83784e928ebb646ba88deeec3c7cbfa",
           "mode": "100644"
         },
         "skills/pick-ui-library/SKILL.md": {
-          "git_blob": "0daa705dd8e988bebedbb9f5383667c421273c7e",
+          "git_blob": "a71fadf2e9b21008c6b03623405b72cdd06ec69a",
           "mode": "100644"
         },
         "skills/prototype/PICKER.md": {
@@ -7036,19 +7016,23 @@
           "mode": "100644"
         },
         "skills/prototype/SKILL.md": {
-          "git_blob": "56a648d217a8665f2acdf9d6f6a21bbfb5a325f3",
+          "git_blob": "f379aee8fe488ed823650f4dc8705d4cc166c3ce",
           "mode": "100644"
         },
         "skills/remove-animations/SKILL.md": {
-          "git_blob": "4a0ea26d09d6de046b01d59f8177469a651dfc3a",
+          "git_blob": "23912fddbc20c72477ce73e17565cef1280150e0",
           "mode": "100644"
         },
         "skills/review-animations/SKILL.md": {
-          "git_blob": "70bb73c016d0dafc28c03272a205cd97ece9f06d",
+          "git_blob": "58d6c2da30397d12ea3220acc7183765492a4b58",
           "mode": "100644"
         },
         "skills/review-animations/STANDARDS.md": {
           "git_blob": "065db58d4331a93c8efe4ea4e9b5f62b599527dc",
+          "mode": "100644"
+        },
+        "skills/ui-research/SKILL.md": {
+          "git_blob": "ee9cc4a64f24a5483612857d3a10127826e0987f",
           "mode": "100644"
         },
         "skills/write-swift/SKILL.md": {
@@ -7088,9 +7072,9 @@
     },
     "landmines": {
       "repository": "https://github.com/interfere-inc/landmines",
-      "revision": "abe23a5898f9823eebf57d63a323a5af8883e69b",
+      "revision": "7bd057272d453548928ffb876549e74eab329c71",
       "path": ".",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "license": "MIT",
       "paths": {
         "skills": null,
@@ -7142,7 +7126,7 @@
           "mode": "100644"
         },
         "README.md": {
-          "git_blob": "a8f07438855c517ae5490b6a50ad0aa9a1b14f3a",
+          "git_blob": "a4d7f1cf65e28f8254aabda41d836f9aab5ac8b2",
           "mode": "100644"
         },
         "bun.lock": {
@@ -7158,7 +7142,7 @@
           "mode": "100644"
         },
         "packages/landmines/CHANGELOG.md": {
-          "git_blob": "a7d5f1df134da5dfbd9304768e6d6d8e8f7e5fd0",
+          "git_blob": "a030d2db5cdb62b1f069685508b574f1292522a3",
           "mode": "100644"
         },
         "packages/landmines/LICENSE": {
@@ -7166,7 +7150,7 @@
           "mode": "100644"
         },
         "packages/landmines/README.md": {
-          "git_blob": "af97f52451452a393a2d9b832f1853253b486a2c",
+          "git_blob": "aba965ece3164dc510bc6b180e1970cddd84a57e",
           "mode": "100644"
         },
         "packages/landmines/configs/recommended.json": {
@@ -7174,7 +7158,7 @@
           "mode": "100644"
         },
         "packages/landmines/package.json": {
-          "git_blob": "7b2aea5c28fae6c7bf213fd6ee88c873fafba782",
+          "git_blob": "417384940128115a801b64dfe407292736e02a21",
           "mode": "100644"
         },
         "packages/landmines/src/lib/allowlist.ts": {
@@ -7182,63 +7166,63 @@
           "mode": "100644"
         },
         "packages/landmines/src/lib/test-owner.ts": {
-          "git_blob": "74de37b81299b495d2f284d85f250b48ee278647",
+          "git_blob": "21b040219934714eba053ca6b2775b4b98d344db",
           "mode": "100644"
         },
         "packages/landmines/src/rules/colocated-tests.test.ts": {
-          "git_blob": "1090acf30da06241b920b17308f2c30815900827",
+          "git_blob": "461bb394630f537cfc6a46ae7b06843d5989874b",
           "mode": "100644"
         },
         "packages/landmines/src/rules/colocated-tests.ts": {
-          "git_blob": "d7935a24ee61cfe6cfc0cffdd52e0c44dcae6711",
+          "git_blob": "930e863719d28cc19b6833f169deee1adaea6f31",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-comments.test.ts": {
-          "git_blob": "fb216cbb225e6d1a0d2ed688d3701ea62824cef8",
+          "git_blob": "ffbc4b19791b42ec80273d6a05a6841b99b874b2",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-comments.ts": {
-          "git_blob": "56cd086baa98d65664472e87d6bed7fc472eb7fb",
+          "git_blob": "43464870efb040b9148c43d15659a7cf6c0b1781",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-explicit-return-types.test.ts": {
-          "git_blob": "7241fc05f079b4700ff4767db93f3492fb5d733b",
+          "git_blob": "07ad2fcd12aaf080e543dc74c3ee735eebcab9a1",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-explicit-return-types.ts": {
-          "git_blob": "35eeaf5f50a417a98973dcf735dc8e67d7f9caea",
+          "git_blob": "03ddb9b422413b96393c847e5821ba05dd0d33fd",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-fixed-sleep.test.ts": {
-          "git_blob": "c515e2a5634b4b49ae7616984dff924ef3f8866c",
+          "git_blob": "70fa7de38807d87efe7f60dd624cd14a82af8a38",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-fixed-sleep.ts": {
-          "git_blob": "c13ea0c0fffa6191b64842da786353670cda504d",
+          "git_blob": "d30e789b78466a51fce565e8ee3fe4a1d4eb975b",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-flake-masking.test.ts": {
-          "git_blob": "6928c5d1e80901ebd97a3a1df7d7168e22d9af3e",
+          "git_blob": "869e1059c577f8c65040964a56b5f403d339b539",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-flake-masking.ts": {
-          "git_blob": "14ca24875dcb9fb89fc2eb881aecc6966593c78b",
+          "git_blob": "8725990c2881d6d1240c91bef740aa6bff0ee648",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-test-doubles.test.ts": {
-          "git_blob": "d207540a9add27eb1349736fd86c63b42f0d4db7",
+          "git_blob": "856b4f17a328e0487ec406c9fce15f6807b0c44f",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-test-doubles.ts": {
-          "git_blob": "978cbd74355a13d17f26fa682072d0760237c004",
+          "git_blob": "d2d4303aab66efeb464ab9eec8eeb1878736204b",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-unsignaled-poll.test.ts": {
-          "git_blob": "28af28c4706d43d06f18112042bece4cc46c8816",
+          "git_blob": "a20d9955778f02b9d8ccea28372e5761738e525d",
           "mode": "100644"
         },
         "packages/landmines/src/rules/no-unsignaled-poll.ts": {
-          "git_blob": "71cf78a9ef94bf79e496ddb8a931244f8ffdd3d7",
+          "git_blob": "e655a5ba5a6065286c0a854d6fc5f1ad31fe47d2",
           "mode": "100644"
         },
         "packages/landmines/src/rules/package-exports.test.ts": {
@@ -7258,11 +7242,11 @@
           "mode": "100644"
         },
         "packages/landmines/src/rules/strict-msw.test.ts": {
-          "git_blob": "0fee36cf92500a1abf4e411c90e80d5997cd9d8d",
+          "git_blob": "8967d2c21409ec3ecbb44df66e8bdd1fe7ac644c",
           "mode": "100644"
         },
         "packages/landmines/src/rules/strict-msw.ts": {
-          "git_blob": "6ad4d4dc1c7daf99d61eda200ef3305c6ceddf82",
+          "git_blob": "65836480a2c84cc3035cf7e5102ba74381ece8e9",
           "mode": "100644"
         },
         "packages/landmines/src/rules/test-file-names.test.ts": {

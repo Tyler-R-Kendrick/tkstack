@@ -454,7 +454,7 @@ elif action == 'find':
 			declared=re.search(r"^name:\s*(.*)$",text,re.M).group(1)
 			self.assertEqual(declared.strip().strip('\"\''),name)
 		self.assertEqual(skills["tdd"],ROOT/"vendor/pstack/skills/tdd")
-		for name in("full-send","full-stop","ask-matt","matt-tdd","deslop","chief-of-staff","git-guardrails-claude-code","learn","ub-mode","emil-design-eng","emil-prototype"):
+		for name in("full-send","full-stop","ask-matt","matt-tdd","deslop","ea","git-guardrails-claude-code","learn","ub-mode","emil-design-eng","emil-prototype"):
 			self.assertIn(name,skills)
 		self.assertEqual(skills["emil-prototype"],(ROOT/".tkstack/emil-kowalski/skills/prototype").resolve())
 		self.assertEqual(skills["prototype"],(ROOT/".tkstack/matt-pocock/skills/engineering/prototype").resolve())
@@ -1095,6 +1095,20 @@ class TEInstall(unittest.TestCase):
 		assert"not on PATH"in out and all( f"skipping {n};" in out for n in("codex","copilot","cursor","grok","opencode"))and all(x in out for x in(_te.KIMI,_te.MUSE,_te.T3))and not self.hl.exists()and not(ah/("."+W)).exists()and rv(ar)==A
 		exe(self.b/"bin","git",Z);sh,sr=self.pair("sk");boom=self.go(home=sh,root=sr)
 		assert"skipping"in boom and not cp(sr).exists()and not rg(sh).exists()
+		seen=[]
+		def spy(root,home,args):seen.append((args.dry_run,args.check,args.status,args.uninstall))
+		def quiet(root):
+			d=self.b/"gen";d.mkdir(exist_ok=1);return d
+		live=StringIO()
+		with patch.object(_tl,"prepare_sources",quiet),patch.object(_tl,"prepare_runtime",quiet):
+			for flag in("check","status"):
+				ch,cr=self.pair(flag[:1])
+				with patch.object(_tl,"economizer",lambda:SimpleNamespace(sync=spy)),patch.dict(os.environ,{"HOME":str(ch)},clear=1):
+					with _tl.installation(cr,ch,"home",{},fl(**{flag:1}),lambda*a:0,lambda*a:0):0
+			ih,ir=self.pair("v")
+			with patch.object(_tl,"economizer",lambda:SimpleNamespace(sync=spy)),patch.dict(os.environ,{"HOME":str(ih)},clear=1),redirect_stdout(live):
+				with _tl.installation(ir,ih,"home",{},fl(),lambda*a:0,lambda*a:0):0
+		assert seen==[(0,1,0,0),(0,0,1,0),(0,0,0,0)]and"Updating upstream"in live.getvalue(),"TokenEconomizer dispatch on check, status, and install"
 	def test_rm(self):
 		h=self.h;market=cm(h);put(market,"x\n");foreign=h/".config/opencode/plugins/other.ts";put(foreign,"keep\n")
 		self.go();assert(plug(h)/"built").is_file();removed=self.go(uninstall=1);log=self.hl.read_text()

@@ -2,7 +2,7 @@
 
 The canonical publisher is [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman).
 The pinned **5.1.0** snapshot is recorded at
-`c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97`. Its Claude marketplace contains one
+`95227c7c981aa64e97c2398cb3d704e2612fe4b7`. Its Claude marketplace contains one
 plugin named `caveman`; the repository also supplies native Cursor and Codex
 plugin layouts. Home dotfiles setup uses the current official sources, rather than a
 third-party skill with the same name.

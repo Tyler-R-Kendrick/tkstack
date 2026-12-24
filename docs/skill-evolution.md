@@ -35,7 +35,7 @@ It does not run an optimizer, choose a model, launch a separate agent harness,
 or automatically adopt changes. The current snapshot adds report-only
 `gate_edit_ablation` and Claude replay isolation (`--bare` or `--safe-mode`);
 `evolve.py` does not call them. The recorded trial keeps its original engine
-revision. The bundled snapshot is `3734a6f76efb33c2a4f26c6e0bcdfedde1ddef62`.
+revision. The bundled snapshot is `884255fc1508f760718f1f3fb9e5f8ed1e98cfcc`.
 
 ```sh
 python3 skills/learn/scripts/evolve.py learn --dry-run

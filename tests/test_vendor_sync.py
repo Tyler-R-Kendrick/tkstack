@@ -282,6 +282,10 @@ class VendorSyncTests(unittest.TestCase):
       self.assertIn("workflow_dispatch:",flow)
       self.assertIn("--require-hashes",flow)
       self.assertIn("--draft",flow)
+      self.assertNotRegex(flow,r"uv \d+\.\d+\.\d+")
+      self.assertIn("uv_pin=",flow)
+      self.assertIn("integrations/uv-requirements.txt",flow)
+      self.assertIn("grep -c",flow)
     with self.subTest("credentials"):
       blanked=0
       for step in runs:
@@ -297,8 +301,15 @@ class VendorSyncTests(unittest.TestCase):
       publish=[step for step in runs if "gh pr create" in step["run"]]
       self.assertEq(len(publish),1)
       self.assertEq(publish[0]["env"]["GH_TOKEN"],"${{ github.token }}")
-      self.assertIn("http.extraheader",publish[0]["run"])
       run=publish[0]["run"]
+      self.assertIn("printf 'x-access-token:%s' \"$GH_TOKEN\" | base64 -w0",run)
+      self.assertIn('hdr="AUTHORIZATION: basic ${basic}"',run)
+      self.assertNotIn("bearer",run)
+      self.assertIn('echo "::add-mask::$basic"',run)
+      self.assertEqual(run.count("echo "),1)
+      self.assertEq(run.count('http.extraheader=$hdr'),4)
+      self.assertEq(run.count("ls-remote"),2)
+      self.assertEq(run.count(" push "),2)
       dispatched=run.rindex("gh workflow run skills.yml --ref automation/vendor-sync")
       self.assertLess(run.rindex("git rev-parse HEAD"),dispatched)
       self.assertLess(dispatched,run.rindex("ls-remote --heads origin automation/vendor-sync"))

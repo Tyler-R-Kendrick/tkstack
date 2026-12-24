@@ -19,7 +19,6 @@
           "oid": "b426f8d346b4e985685c253aa328fb6c3ae90570"
         }
       },
-      "docs_refresh_reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions.",
       "inputs": {
         "skills/learn/skills/codify/LICENSE": {
           "mode": "100644",
@@ -103,7 +102,7 @@
         },
         "skills/learn/skills/codify/references/command-definitions.md": {
           "mode": "100644",
-          "oid": "ddda9bece2b9c894206f122f55456eb2b3e0cda3"
+          "oid": "392e89adce8d4a5d6fad4f7ace9094df6e2b4c0e"
         },
         "skills/learn/skills/codify/references/commands.md": {
           "mode": "100644",
@@ -135,11 +134,11 @@
         },
         "skills/learn/skills/codify/requirements/requirements.in": {
           "mode": "100644",
-          "oid": "e05e128d229764f46a1ae8deda81dd5d98388542"
+          "oid": "04f48036e7184fd974285425ba8a91d02cc1a50b"
         },
         "skills/learn/skills/codify/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "a35a6f47eb0f620e18d3c0aed0f3c2dca1efe29a"
+          "oid": "fa2e3eb540f008d5e5297264f909f948f1f20d8a"
         },
         "skills/learn/skills/codify/scripts/codify.py": {
           "mode": "100644",
@@ -191,7 +190,7 @@
         },
         "skills/learn/skills/codify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "7c9c9fa5d2e5a5df6d081ff5c506627222311dd7"
+          "oid": "639a18d8d2cda6ccb33b0e701d54a63303eeb042"
         },
         "skills/learn/skills/codify/scripts/workflow_authoring.py": {
           "mode": "100644",
@@ -271,7 +270,7 @@
         },
         "skills/learn/skills/skillify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "6894af74b40137076c43b84557f8ee5e70e2e777"
+          "oid": "a4a7cb06fbf8374598b717dbe6400ca7dc81ba3d"
         },
         "skills/learn/skills/skillify/references/executable-workflows.md": {
           "mode": "100644",
@@ -315,15 +314,15 @@
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/references/command-definitions.md": {
           "mode": "100644",
-          "oid": "ddda9bece2b9c894206f122f55456eb2b3e0cda3"
+          "oid": "392e89adce8d4a5d6fad4f7ace9094df6e2b4c0e"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.in": {
           "mode": "100644",
-          "oid": "e05e128d229764f46a1ae8deda81dd5d98388542"
+          "oid": "04f48036e7184fd974285425ba8a91d02cc1a50b"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "a35a6f47eb0f620e18d3c0aed0f3c2dca1efe29a"
+          "oid": "fa2e3eb540f008d5e5297264f909f948f1f20d8a"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/scripts/codify.py": {
           "mode": "100644",
@@ -427,7 +426,7 @@
         },
         "skills/learn/skills/skillify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "32333cd9d0951e687473faf9926de84d95090297"
+          "oid": "d93ac4afec96481b43faa94ff3ee945724841f98"
         },
         "skills/learn/skills/skillify/templates/SKILL.md.tmpl": {
           "mode": "100644",
@@ -446,8 +445,8 @@
           "oid": "a9b0ac87ba1c50c57e335b6de7791eb177a0b353"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Authoring inputs changed: codify and skillify SKILL.md indexes and their v3 workflow locks. The indexes restored triggers (transpile this prompt, compile Markdown to code, convert a skill to a tool), require a timeout-recovery check, and took a patch version bump. codify.py compile replayed each lock's workflow.cases.json before publication. docs/codify.md and docs/skillify.md were not edited. README and normalization.md were: authoring commands stay mounted through Learn, and self-project setup preserves the AGENTS.md block plus the CLAUDE.md import. no_doc_impact is false because those shared pages changed."
+      "no_doc_impact": true,
+      "reason": "Codify and skillify requirement pins now say PyYAML 6.0.5. docs/codify.md and docs/skillify.md were not edited."
     },
     "catalog": {
       "docs": {
@@ -465,7 +464,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
+          "oid": "489292bd69475d049b131544d39a51bf549c26a3"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -477,7 +476,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "d96c560696ce3f4f883c78156bdf5138c116bd8a"
+          "oid": "c0363b364af23bc19729125dcda25828bf13a43e"
         },
         "docs/t3code.md": {
           "mode": "100644",
@@ -539,11 +538,11 @@
         },
         "sources.lock.json": {
           "mode": "100644",
-          "oid": "ea6013d44ea5dccc8dae8af4acd51334f92b2a19"
+          "oid": "8c62b9aecc70831fa3a8481ae5689e7de16006f3"
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
+      "reason": "Vendor re-sync: docs/skills.md records Matt Pocock 39 skills (chief-of-staff renamed ea, setup-pre-commit removed), Ponytail 7 (ponytail-task-to-pr), and Emil 23 (ui-research), plus graphify 0.9.133 and openwiki 0.11.0. docs/integrations.md pins landmines 0.5.0. docs/skill-distillation.md and docs/skill-evolution.md cite the new openwiki, graphify, and skillopt snapshots. Routing covers ea, ui-research, and ponytail-task-to-pr."
     },
     "documentation": {
       "docs": {
@@ -563,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "1a0ae9b1565e3dafa3793ff6435b4d11da5443f3"
+          "oid": "63c1c7e3e73852f9f930b43d73971be044d14b52"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -616,7 +615,7 @@
         },
         "tests/test_evalify.py": {
           "mode": "100644",
-          "oid": "a4d215c613f21b0a775f9c59dc6e74221b265d74"
+          "oid": "ce75837683a3ef42d6ac5f42a11aac223ba31be3"
         },
         "tests/test_experiment_agent_arm.py": {
           "mode": "100644",
@@ -712,7 +711,7 @@
         },
         "tests/test_install.py": {
           "mode": "100644",
-          "oid": "b97f1c6c7a6aeb1c1d9d0951fdd0763d5dfe1c22"
+          "oid": "7b8ce5770efbb47c09ee0aac1e7359c09d517bed"
         },
         "tests/test_instructify.py": {
           "mode": "100644",
@@ -788,11 +787,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "52879ff59f67680358530538fe2fc78ac2395201"
+          "oid": "90be5ddee58ec6fd5c98c56054a4bc018fa3051f"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
+      "no_doc_impact": true,
+      "reason": "Evalify and vendor-sync tests cover the engines comparison and the single-line uv pin. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {
@@ -835,11 +834,11 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "7eb01f3aa842761f08b8d024403ae088ec9c76ed"
+          "oid": "6412488042f3d4220110222669df12559e3ebb8c"
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
+          "oid": "489292bd69475d049b131544d39a51bf549c26a3"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -857,11 +856,11 @@
         },
         ".github/workflows/skills.yml": {
           "mode": "100644",
-          "oid": "1d888fdda8be10875c25516c18b48292ec81033a"
+          "oid": "93de3a75d04ba50b7b53e05834896ab37abac81b"
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "bfa43706d0c3c49bf887de3ddae043e70e6eef3f"
+          "oid": "633f062f393404f7d88836e37d5f0cf777570f07"
         },
         "install.sh": {
           "mode": "100755",
@@ -900,8 +899,8 @@
           "oid": "7cf7a807db4722209d13d6707a6126584c123cb1"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
+      "no_doc_impact": true,
+      "reason": "Vendor-sync requires exactly one single-line uv pin in integrations/uv-requirements.txt. Mapped setup docs were not edited."
     },
     "skills": {
       "docs": {
@@ -931,7 +930,7 @@
         },
         "docs/integrations.md": {
           "mode": "100644",
-          "oid": "b30a0d8f2118cce095ba3ca9e3ac432221d0cd5c"
+          "oid": "489292bd69475d049b131544d39a51bf549c26a3"
         },
         "docs/learning.md": {
           "mode": "100644",
@@ -951,7 +950,7 @@
         },
         "docs/reusify.md": {
           "mode": "100644",
-          "oid": "75e89057fe70d2d3057d9fdfc4f3a5222f9e2861"
+          "oid": "55a512164f2215f29efe02c5af200838717cbd1e"
         },
         "docs/sdlc.md": {
           "mode": "100644",
@@ -959,15 +958,15 @@
         },
         "docs/skill-distillation.md": {
           "mode": "100644",
-          "oid": "b3bf87f4106038f80949b3dc51446840a8228450"
+          "oid": "81b69de04e616aae1ef04334dae25c68cbab660b"
         },
         "docs/skill-evolution.md": {
           "mode": "100644",
-          "oid": "76d4806548d7f566e287d1b28acb51be0938330e"
+          "oid": "8c3a22ea5531d51db78547ce21148a75bab40dbb"
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "d96c560696ce3f4f883c78156bdf5138c116bd8a"
+          "oid": "c0363b364af23bc19729125dcda25828bf13a43e"
         },
         "docs/standards.md": {
           "mode": "100644",
@@ -1229,7 +1228,7 @@
         },
         "skills/constrain/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "6776032df6faf0ec0469d1535ce6d28d85bfff64"
+          "oid": "beded784ae9480af6a95efbf08707b32f7f6ee48"
         },
         "skills/constrain/scripts/boundaries.py": {
           "mode": "100644",
@@ -1281,7 +1280,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "5d209edf935a2a578eb39eede5382765db81f87b"
+          "oid": "c86d5166b3b2c6864f6c7ae437b85f7286aa3a99"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -1325,7 +1324,7 @@
         },
         "skills/document/references/sources.md": {
           "mode": "100644",
-          "oid": "dbd2422d69e5924356cae32096d2637af8f07937"
+          "oid": "e016930d4d9fc536be4723aba5691e3615d40713"
         },
         "skills/document/references/storage.md": {
           "mode": "100644",
@@ -1361,7 +1360,7 @@
         },
         "skills/document/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "294056135f63da58d3782787f4309b0b6caf0a43"
+          "oid": "5461eb621a96ad25720f5413d28d5dc71fe2235f"
         },
         "skills/hill-climb/LICENSE": {
           "mode": "100644",
@@ -1429,11 +1428,11 @@
         },
         "skills/hill-climb/formal/README.md": {
           "mode": "100644",
-          "oid": "2ebf8fa53d619402f32853fac81fcc92340153ff"
+          "oid": "c3868cd628a56935d60bc9f6296fc2e4d0f4f2dd"
         },
         "skills/hill-climb/formal/lean_bridge.py": {
           "mode": "100644",
-          "oid": "5b40c05018dbb3f2b29b3d8a97b392549acb3f56"
+          "oid": "419da4bee23948da0121e729c97c9ba824d4eb4a"
         },
         "skills/hill-climb/formal/model_check.py": {
           "mode": "100644",
@@ -1449,7 +1448,7 @@
         },
         "skills/hill-climb/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "bfd7d0dff4f8d465fda6d01c833fada8a3e73302"
+          "oid": "02b4888d8acf03cbd68f13dee8607ea4b21df60a"
         },
         "skills/hill-climb/references/execution.md": {
           "mode": "100644",
@@ -1621,7 +1620,7 @@
         },
         "skills/investigate/references/sources.md": {
           "mode": "100644",
-          "oid": "c3578fd9e21d57192acff09201e4a5d0b49a2b6b"
+          "oid": "b7cc7970fc9a981a30f1501be6bffbb788d2174f"
         },
         "skills/investigate/references/storage.md": {
           "mode": "100644",
@@ -1661,7 +1660,7 @@
         },
         "skills/investigate/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "4b7c388bb77765a89ce255a56851b68e4d510762"
+          "oid": "4216bc44b5197182908800809495636a54a680b6"
         },
         "skills/learn/LICENSE": {
           "mode": "100644",
@@ -1745,7 +1744,7 @@
         },
         "skills/learn/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "6d736ec84d1f7e5cf2f58b38ac72507a0842a819"
+          "oid": "7aa49f265f873ae3053f14dc319beac90975d0b6"
         },
         "skills/learn/references/execution.md": {
           "mode": "100644",
@@ -1829,7 +1828,7 @@
         },
         "skills/learn/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "225cbf86ee545894532cf50dc61e1f5e4edaee1a"
+          "oid": "ecdb2a4ecd8996fed0430a04b17676cdd5943999"
         },
         "skills/learn/skills/evalify/LICENSE": {
           "mode": "100644",
@@ -1865,7 +1864,7 @@
         },
         "skills/learn/skills/evalify/references/evaluation.md": {
           "mode": "100644",
-          "oid": "f29ad0573114e2ea1be3d3388b7aaada6d445872"
+          "oid": "40440e27ce7f795bb510dfb110d88c1d367ace50"
         },
         "skills/learn/skills/evalify/references/execution.md": {
           "mode": "100644",
@@ -1873,11 +1872,11 @@
         },
         "skills/learn/skills/evalify/requirements/package-lock.json": {
           "mode": "100644",
-          "oid": "cf552d8bef406d7b8ee4672562e66d87dffa0ec3"
+          "oid": "718ea13f290ddc994015901f66dca661121453cc"
         },
         "skills/learn/skills/evalify/requirements/package.json": {
           "mode": "100644",
-          "oid": "818bda55c97ef4497f4513a2efb968b1b2a20402"
+          "oid": "53eb3dc71280af5ee32b9551ac81208fd737c2e9"
         },
         "skills/learn/skills/evalify/scripts/calibrate.cjs": {
           "mode": "100644",
@@ -1889,7 +1888,7 @@
         },
         "skills/learn/skills/evalify/scripts/evalify.py": {
           "mode": "100644",
-          "oid": "6dc7eabe94d6bc3cafc47ea93e5eb5aae654deae"
+          "oid": "df1313e611c9c9b41577dc04c2026aed2da132d1"
         },
         "skills/learn/skills/evalify/scripts/json_contract.py": {
           "mode": "100644",
@@ -1921,7 +1920,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "7d15e70231d248ef3f63793e1c6dbc568e5a3c31"
+          "oid": "70f9e07af7ab9183d0c6a69a08e907426b6549f3"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -1965,7 +1964,7 @@
         },
         "skills/learn/skills/flowify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "788cc044566953b5a2826663fea47637e45573d5"
+          "oid": "8143013cf219331a27b6204d816d346a449ac984"
         },
         "skills/learn/skills/flowify/references/execution.md": {
           "mode": "100644",
@@ -2029,7 +2028,7 @@
         },
         "skills/learn/skills/flowify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "438f053f6dc278c8ceccee013d6e1f55ef453f72"
+          "oid": "72e41303cd300d928f4b679e751fb28d95f34b95"
         },
         "skills/learn/skills/flowify/templates/maf/README.md.tmpl": {
           "mode": "100644",
@@ -2045,11 +2044,11 @@
         },
         "skills/learn/skills/flowify/templates/maf/requirements.lock": {
           "mode": "100644",
-          "oid": "71b3ace8929d7f8ec68a9c1fbed106e4039ae0c9"
+          "oid": "24f60ce8005ca771faa7b07e03e687545ff7b698"
         },
         "skills/learn/skills/flowify/templates/maf/requirements.txt": {
           "mode": "100644",
-          "oid": "4d0d81ddfa3bc0f0ac713ea791c02af1980f8185"
+          "oid": "ae0347fe394423cbfeffe89fa9b90aa09f812d95"
         },
         "skills/learn/skills/flowify/templates/maf/run.py": {
           "mode": "100644",
@@ -2121,7 +2120,7 @@
         },
         "skills/learn/skills/hookify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "b8c149464b2bb5c36980a388ac1b89f803178bda"
+          "oid": "9523e2f1f011da6119e4415d5910228797825893"
         },
         "skills/learn/skills/hookify/references/enforcement-placement.md": {
           "mode": "100644",
@@ -2181,7 +2180,7 @@
         },
         "skills/learn/skills/hookify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "58402834492346acf579c34ec8aaf7e5d905f3b2"
+          "oid": "363ee2dcfacdbea683c6e2f77ea41c3b37609fbd"
         },
         "skills/learn/skills/instructify/LICENSE": {
           "mode": "100644",
@@ -2229,7 +2228,7 @@
         },
         "skills/learn/skills/instructify/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "8b6d6813ea4d0addeae506a6c452bf79c617d030"
+          "oid": "db4cdbc314b62f7c08db8bff04eab0f0c7649b70"
         },
         "skills/learn/skills/instructify/references/execution.md": {
           "mode": "100644",
@@ -2285,7 +2284,7 @@
         },
         "skills/learn/skills/instructify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "3e59c557e9316d40cbcf1ff673cc5ef0569a7653"
+          "oid": "77f8abec8645d407b53107fdf4f5194e1eacb0cf"
         },
         "skills/learn/skills/lintify/LICENSE": {
           "mode": "100644",
@@ -2473,19 +2472,19 @@
         },
         "skills/learn/skills/reusify/examples/copier/copier.yml": {
           "mode": "100644",
-          "oid": "fa1626a56b35a90b2a99cca1d7cfe066bae35b8d"
+          "oid": "b6ac20c587a943bde71bf71f48d52d2d704233d9"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.lock": {
           "mode": "100644",
-          "oid": "6bfde37f7bf4ff322280d39023545581f6c142b9"
+          "oid": "a2b605500d798dc359c3efc1f90ea71c7b766022"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.txt": {
           "mode": "100644",
-          "oid": "08212e7f7d4c81a3d7ab88e7c2b1c4aafe5b4cf0"
+          "oid": "200e6a13861ff92126548f8a5a6a6f2a50a956bc"
         },
         "skills/learn/skills/reusify/examples/copier/template/README.md.jinja": {
           "mode": "100644",
-          "oid": "63219112884b5f653a92b6f12022284f41700346"
+          "oid": "c437e31c7901046a75663057cf1c0ac7ceb8a5d4"
         },
         "skills/learn/skills/reusify/examples/copier/template/project_info.py.jinja": {
           "mode": "100644",
@@ -2533,7 +2532,7 @@
         },
         "skills/learn/skills/reusify/references/sources.md": {
           "mode": "100644",
-          "oid": "037a6cb15a6c9f3387bb87f26ac8068990453925"
+          "oid": "98affd0a09cfb30421ff54a4a02da75911ce6ee9"
         },
         "skills/learn/skills/reusify/references/storage.md": {
           "mode": "100644",
@@ -2541,7 +2540,7 @@
         },
         "skills/learn/skills/reusify/references/templates.md": {
           "mode": "100644",
-          "oid": "2a6971269b40e2e7556727f67cdc35f4b24217f9"
+          "oid": "ddc55c39f87a18b28954032ab7bfd521901b9ab2"
         },
         "skills/learn/skills/reusify/scripts/contract.json": {
           "mode": "100644",
@@ -2577,7 +2576,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "e96eafa8f5a2dfdc282d2ac20a253a4962c7cfd0"
+          "oid": "48a14719d51e61e36ce3a6f1a83057f0a366ee28"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -2765,7 +2764,7 @@
         },
         "skills/sdlc/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "3191211158c4cfea7ec0cd1019d71d54c268d577"
+          "oid": "9233e89970f8b6659c45a214c935a812be893893"
         },
         "skills/sdlc/references/durable-task-graph.md": {
           "mode": "100644",
@@ -2805,11 +2804,11 @@
         },
         "skills/sdlc/references/routing.json": {
           "mode": "100644",
-          "oid": "93374491c2c580641e98a9b8632b017b84cbb44f"
+          "oid": "0d823bd8d6de4095d8b114999ca9bb0a97ab7134"
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "0ac498c5e837dd10a4cd1e74aba9b42b785f7551"
+          "oid": "93f74cd6ed0cce5c43cc277c86072418386ea1cc"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -2845,7 +2844,7 @@
         },
         "skills/sdlc/scripts/routing_inventory.py": {
           "mode": "100644",
-          "oid": "3435c0afb1681cf5f55ddcbfcb114cd7a25671c0"
+          "oid": "3a76255e6cdcc89abf40d17b8749dee2a7f68619"
         },
         "skills/sdlc/scripts/run.py": {
           "mode": "100644",
@@ -2945,7 +2944,7 @@
         },
         "skills/tkstack-principles/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "1a478a4bc687ee59c5a95ce9545ff45405ba4b15"
+          "oid": "f6af0f613c4efc8ee859043d58423d0dfce5185b"
         },
         "skills/tkstack-principles/references/evidence-and-context.md": {
           "mode": "100644",
@@ -3049,7 +3048,7 @@
         },
         "skills/unslop/references/distilled-sources.md": {
           "mode": "100644",
-          "oid": "fc4d479001999aaa7275277132093848e4a45314"
+          "oid": "0766d68e1000b40857a465cf4c8b0dd781d537f3"
         },
         "skills/unslop/references/execution.md": {
           "mode": "100644",
@@ -3069,7 +3068,7 @@
         },
         "skills/unslop/references/research.md": {
           "mode": "100644",
-          "oid": "726b47cc1a0e9a8c939268660a7133855e89dab8"
+          "oid": "95c99e192630d1177b5e20e0057e9d9b40ec4766"
         },
         "skills/unslop/references/storage.md": {
           "mode": "100644",
@@ -3109,7 +3108,7 @@
         },
         "skills/unslop/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "758604ea1de3366dcecbfe2f81ff40c895982c13"
+          "oid": "da2601202396524d7983fd38baccc4301ea7c05f"
         },
         "skills/web-performance/LICENSE": {
           "mode": "100644",
@@ -3157,7 +3156,7 @@
         },
         "skills/write/references/sources.md": {
           "mode": "100644",
-          "oid": "182f63f7e28184f8f96b6dbd44f8e19463155c7e"
+          "oid": "3b6ac8d57f99067504510cf62daf9518c16ccdfb"
         },
         "skills/write/references/storage.md": {
           "mode": "100644",
@@ -3193,11 +3192,11 @@
         },
         "skills/write/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "eaab9bf1e2ff6224e4d97662272e7e2e5f4db780"
+          "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Reviewed PR evidence defaults across installer scopes, Cursor, shared principles and delivery instructions."
+      "no_doc_impact": true,
+      "reason": "Evalify fails closed unless installed Promptfoo engines.node matches the bundled lock, and it accepts space-joined Node ranges. Mapped skill docs were not edited."
     }
   },
   "object_format": "sha1",

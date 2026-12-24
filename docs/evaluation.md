@@ -14,13 +14,13 @@ companion skills Pstack references.
 
 | Source | Pinned revision | Skills | Snapshot files |
 | --- | --- | ---: | ---: |
-| Pstack 0.15.51 | `86f7cdeff476dad1196e2edc7137488e68b97788` | 60 | 643 |
+| Pstack 0.15.51 | `3f7f415a493a0d5d42c8a178469f0146e8e7f6a1` | 60 | 643 |
 | Cursor Team Kit 1.2.0 | `74dd2291e8e37b12fd6dc49b2acbd655c6bdaf12` | 18 | 29 |
-| Tstack | `1a1d7b076a633d31a33b2f3b984b7f9a9351246d` | 10 | 17 |
-| Matt Pocock 1.3.2 | `1fffdf0c54d934d4cde43044cdf7477ec5284dfd` | 40 | 189 |
+| Tstack | `b4260d887cf22bd26617cdf86847138577d46414` | 10 | 17 |
+| Matt Pocock 1.3.2 | `688f28b1fffc493a91d0d92f4a41ec1a8a853194` | 39 | 186 |
 
-The 878 source files retain their licenses, byte contents, executable modes,
-and symlink targets. Matt's collection includes the 27 promoted skills, four
+The 875 source files retain their licenses, byte contents, executable modes,
+and symlink targets. Matt's collection includes the 27 promoted skills, three
 misc skills, and all nine beta skills currently present upstream. Beta skills
 can change or disappear upstream; their pinned versions remain reproducible.
 
@@ -39,11 +39,11 @@ utility skills and OpenWiki do.
 
 | Source | Pinned revision | Skills | Snapshot files | License |
 | --- | --- | ---: | ---: | --- |
-| Emil Kowalski skills | `5feb47473c2b4f0b160c7d82f5361e0669e6864f` | 22 | 38 | MIT |
+| Emil Kowalski skills | `82d613b20ae1ef6e8c1951232d8f8edabf784f95` | 23 | 39 | MIT |
 | ub-mode | `3da62bf3fcfd2034de41f30d920d2739e566171f` | 1 | 3 | MIT |
 
 Emil Kowalski's collection is design engineering, UI polish, and animation.
-The snapshot is the full 38-file upstream tree, including the performance and
+The snapshot is the full 39-file upstream tree, including the performance and
 UI cheatsheets. `emil-design-eng` is the default. His `prototype` installs as
 `emil-prototype` so Matt's `prototype` keeps its name. The generated view
 rewrites that skill's name and quoted calls, including the call from `break-ui`.
@@ -52,7 +52,7 @@ ub-mode is Robert C. Martin's reduced make-it-work, make-it-right, then practice
 skill, and its three-file snapshot is already the whole repository. Its
 `SKILL.md` is at the repository root, so `paths.skills` is `.`. The companion
 crapper, dryer, and mutator repositories are not vendored. Both install only
-into shared `.agents/skills`. The current pin is 19 skill sources and 1700 locked files, besides the separate Landmines snapshot.
+into shared `.agents/skills`. The current pin is 19 skill sources and 1696 locked files, besides the separate Landmines snapshot.
 
 ## Findings and decisions
 
@@ -115,9 +115,8 @@ labels, and domain documentation. This repository has those settings under
 `docs/agents/`, plus `GLOSSARY.md`, `SCOPE.md`, `docs/standards.md`, and an ADR.
 GitHub's label inventory was not changed as part of installing local files.
 
-The four misc skills are setup tools, not automatically executed installers:
-installing `git-guardrails-claude-code` does not turn on a Git hook, and
-installing `setup-pre-commit` does not add Husky to unrelated projects.
+The three misc skills are setup tools, not automatically executed installers.
+Installing `git-guardrails-claude-code` does not turn on a Git hook.
 The beta `claude-handoff` needs Claude's background-agent CLI; other beta skills
 may require scheduling or project-specific TypeScript tooling.
 

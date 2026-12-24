@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Install hash-pinned uv 0.13.9
+      - name: Install hash-pinned uv
         env:
           GH_TOKEN: ""
           GITHUB_TOKEN: ""
@@ -104,7 +104,9 @@ jobs:
           RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
         run: |
           set -euo pipefail
-          hdr="AUTHORIZATION: bearer ${GH_TOKEN}"
+          basic="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$basic"
+          hdr="AUTHORIZATION: basic ${basic}"
           remote="$(git -c "http.extraheader=$hdr" ls-remote --heads origin automation/vendor-sync | cut -f1)"
           if [ -n "$remote" ]; then
             case "$remote" in
@@ -115,13 +117,19 @@ jobs:
           else
             git -c "http.extraheader=$hdr" push origin "HEAD:automation/vendor-sync"
           fi
+          uv_count="$(grep -c '^uv==[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]* \\$' integrations/uv-requirements.txt)" || true
+          if [ "${uv_count:-0}" -ne 1 ]; then
+            printf 'uv pin missing\n' >&2
+            exit 1
+          fi
+          uv_pin="$(sed -n 's/^uv==\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\) \\$/\1/p' integrations/uv-requirements.txt)"
           body="$RUNNER_TEMP/pr-body.md"
           {
             printf '%s\n' \
               "Weekly vendor and hash-lock sync." \
               "" \
               "- Resync vendor/ when \`python3 integrations/vendor_sync.py --check\` prints drift. A license change exits non-zero and this job opens nothing." \
-              "- \`integrations/refresh_locks.py\` relaxes direct == pins, compiles that input with \`uv pip compile --upgrade\` (hash-pinned uv 0.13.9), rewrites those pins, and recompiles with the header command and \`--generate-hashes\`. A shared skillify and codify header is compiled once and copied." \
+              "- \`integrations/refresh_locks.py\` relaxes direct == pins, compiles that input with \`uv pip compile --upgrade\` (hash-pinned uv $uv_pin), rewrites those pins, and recompiles with the header command and \`--generate-hashes\`. A shared skillify and codify header is compiled once and copied." \
               "- Regenerate the routing inventory when its check fails and render succeeds." \
               "- Alias and Graphify views stay under ignored .tkstack/ and are not committed." \
               "" \
