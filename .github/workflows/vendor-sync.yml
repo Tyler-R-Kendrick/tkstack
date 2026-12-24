@@ -104,7 +104,8 @@ jobs:
           RUN_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
         run: |
           set -euo pipefail
-          hdr="AUTHORIZATION: bearer ${GH_TOKEN}"
+          basic="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          hdr="AUTHORIZATION: basic ${basic}"
           remote="$(git -c "http.extraheader=$hdr" ls-remote --heads origin automation/vendor-sync | cut -f1)"
           if [ -n "$remote" ]; then
             case "$remote" in

@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "d0526c56dacdcf8db7c4bdb9dc774500a725b5b7"
+          "oid": "7a853edadc1dceb617fa3bdda77b1a1c59b3fed4"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -787,11 +787,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "52879ff59f67680358530538fe2fc78ac2395201"
+          "oid": "950ed371e5c0f83d0773092121ae09f966acbc0e"
         }
       },
       "no_doc_impact": true,
-      "reason": "tests/test_install.py requires TokenEconomizer sync on check, status, and the online home install. README.md and docs/documentation.md were not edited."
+      "reason": "tests/test_vendor_sync.py checks the vendor-sync basic auth header. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {
@@ -860,7 +860,7 @@
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "bfa43706d0c3c49bf887de3ddae043e70e6eef3f"
+          "oid": "a92bb8481ac536bfed7552234691bb402c321613"
         },
         "install.sh": {
           "mode": "100755",
@@ -900,7 +900,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "CI Lean pin moved from 4.36.0 to 4.37.1 with the sha256 of the downloaded linux asset. Mapped setup docs were not edited."
+      "reason": "vendor-sync.yml authenticates git ls-remote and push with HTTP basic x-access-token. docs/bootstrap.md does not describe that Authorization header."
     },
     "skills": {
       "docs": {
