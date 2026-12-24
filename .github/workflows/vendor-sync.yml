@@ -117,11 +117,12 @@ jobs:
           else
             git -c "http.extraheader=$hdr" push origin "HEAD:automation/vendor-sync"
           fi
-          uv_pin="$(sed -n 's/^uv==\([^ \\]*\).*/\1/p' integrations/uv-requirements.txt)"
-          case "$uv_pin" in
-            [0-9]*.[0-9]*.[0-9]*) ;;
-            *) printf 'uv pin missing\n' >&2; exit 1 ;;
-          esac
+          uv_count="$(grep -c '^uv==[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]* \\$' integrations/uv-requirements.txt)" || true
+          if [ "${uv_count:-0}" -ne 1 ]; then
+            printf 'uv pin missing\n' >&2
+            exit 1
+          fi
+          uv_pin="$(sed -n 's/^uv==\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\) \\$/\1/p' integrations/uv-requirements.txt)"
           body="$RUNNER_TEMP/pr-body.md"
           {
             printf '%s\n' \

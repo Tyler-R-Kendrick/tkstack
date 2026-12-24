@@ -285,6 +285,7 @@ class VendorSyncTests(unittest.TestCase):
       self.assertNotRegex(flow,r"uv \d+\.\d+\.\d+")
       self.assertIn("uv_pin=",flow)
       self.assertIn("integrations/uv-requirements.txt",flow)
+      self.assertIn("grep -c",flow)
     with self.subTest("credentials"):
       blanked=0
       for step in runs:

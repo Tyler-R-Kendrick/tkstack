@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "9c37ff7c83746717898324cafeb6dbde8545e0a8"
+          "oid": "63c1c7e3e73852f9f930b43d73971be044d14b52"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -615,7 +615,7 @@
         },
         "tests/test_evalify.py": {
           "mode": "100644",
-          "oid": "0457044e84647eb0e6ac691ae35295c02e265dc8"
+          "oid": "ce75837683a3ef42d6ac5f42a11aac223ba31be3"
         },
         "tests/test_experiment_agent_arm.py": {
           "mode": "100644",
@@ -787,11 +787,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "83f61ed47135b177e59d738c48c92b85dc3527a9"
+          "oid": "90be5ddee58ec6fd5c98c56054a4bc018fa3051f"
         }
       },
       "no_doc_impact": true,
-      "reason": "tests/test_install.py names TokenEconomizer dispatch on check, status, and install. The review oracle now says Landmines 0.5.0 and that dispatch. README.md and docs/documentation.md were not edited."
+      "reason": "Evalify and vendor-sync tests cover the engines comparison and the single-line uv pin. README.md and docs/documentation.md were not edited."
     },
     "execution": {
       "docs": {
@@ -860,7 +860,7 @@
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "85e4d838d539d34f0866150d91762b719ac4fe3d"
+          "oid": "633f062f393404f7d88836e37d5f0cf777570f07"
         },
         "install.sh": {
           "mode": "100755",
@@ -900,7 +900,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "The vendor-sync publish step registers ::add-mask:: for the base64 basic credential. docs/bootstrap.md does not describe that header."
+      "reason": "Vendor-sync requires exactly one single-line uv pin in integrations/uv-requirements.txt. Mapped setup docs were not edited."
     },
     "skills": {
       "docs": {
@@ -1888,7 +1888,7 @@
         },
         "skills/learn/skills/evalify/scripts/evalify.py": {
           "mode": "100644",
-          "oid": "865428013f6fb082b539e32b4e083e6b7c921a39"
+          "oid": "df1313e611c9c9b41577dc04c2026aed2da132d1"
         },
         "skills/learn/skills/evalify/scripts/json_contract.py": {
           "mode": "100644",
@@ -1920,7 +1920,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "7b40f559cdbae2e105de174fe7f91fcc516fdfd5"
+          "oid": "70f9e07af7ab9183d0c6a69a08e907426b6549f3"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -3196,7 +3196,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "The ea routing strength no longer calls the wiki dated. skill-routing.md was regenerated from routing.json. Mapped skill docs were not edited."
+      "reason": "Evalify fails closed unless installed Promptfoo engines.node matches the bundled lock, and it accepts space-joined Node ranges. Mapped skill docs were not edited."
     }
   },
   "object_format": "sha1",
