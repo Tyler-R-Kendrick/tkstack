@@ -185,9 +185,9 @@ click==8.5.1 \
     --hash=sha256:8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37 \
     --hash=sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4
     # via cosmic-ray
-cosmic-ray==8.9.0 \
-    --hash=sha256:3a37732939e1119e459c7b21f7ff6b62d0d1d0ff18ef2b9ea1e3e90e7e7829c6 \
-    --hash=sha256:632737cbb3ea3965634ef275abadaeabef6c61ba895d0f3eb796947f555904b9
+cosmic-ray==8.10.0 \
+    --hash=sha256:775b367a482b7ce368d3fce5ba26c0ba6c7370a03cf47a7785062529b5239fcf \
+    --hash=sha256:991c503589fac2ec40d850b7d94f741c635403b9efa4a6d144e77ace4f2703c4
     # via -r skills/constrain/requirements/requirements.in
 decorator==5.3.2 \
     --hash=sha256:d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2 \
