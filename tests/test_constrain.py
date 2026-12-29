@@ -282,7 +282,7 @@ class Contract(unittest.TestCase):
         self.engine.write_text(f'''#!{sys.executable}
 import pathlib, sys, time
 if sys.argv[1:] == ['--version']:
-    print('cosmic-ray, version 8.9.0')
+    print('cosmic-ray, version 8.10.0')
 else:
     path = pathlib.Path(sys.argv[2]); occurrence = int(sys.argv[4])
     source = path.read_text()
@@ -353,8 +353,7 @@ else:
         self.assertTrue(all(row['status'] == 'assertion_failure' for row in report['baseline']))
 
     def test_total_deadline_includes_the_engine_version_check(self):
-        source = self.engine.read_text().replace("print('cosmic-ray, version 8.9.0')",
-                                                 "time.sleep(5); print('cosmic-ray, version 8.9.0')")
+        source = self.engine.read_text().replace("    print(", "    time.sleep(5); print(", 1)
         self.engine.write_text(source)
         started = time.monotonic()
         result = self.run_mutations(['test_app.Contract.test_exact'], [0], total_timeout=1)

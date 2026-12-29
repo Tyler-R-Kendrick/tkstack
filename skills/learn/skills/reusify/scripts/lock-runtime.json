@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "files": [
+    "LICENSE",
+    "examples/copier/copier.yml",
+    "examples/copier/requirements.lock",
+    "examples/copier/requirements.txt",
+    "examples/copier/template/README.md.jinja",
+    "examples/copier/template/project_info.py.jinja",
+    "examples/copier/verify.py",
+    "examples/snippets/csharp.code-snippets",
+    "examples/t4/limits.tt",
+    "scripts/contract.json",
+    "scripts/json_contract.py",
+    "scripts/package_runtime.py",
+    "scripts/reusify.py",
+    "scripts/tkstack_state.py"
+  ]
+}

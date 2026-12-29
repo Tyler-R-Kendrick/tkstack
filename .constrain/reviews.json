@@ -51,7 +51,7 @@
     "overlap": "Boundary coercion and routing cases are not repeated as whole skill workflows; compiler freeze invariants remain in test_codify."
   },
   "tests/test_constrain.py": {
-    "sha256": "6109ce788f2c92c49cb903b39063028622a04c818888174d474753704f33e0a3",
+    "sha256": "c5409da01cf9e6f2b54c5968951994741377678a83514b55f6158a14c59e6ce3",
     "risk": "A constraint gate could admit noise, stale staged approval or oversized ignored build outputs. Mutation evidence could misclassify harness errors or deadlines as behavioral detection, or mutate the original checkout.",
     "oracle": "Invoke the real CLI against isolated Git snapshots, known-bad/good tests, exact exceptions, symlinks and deployment byte/growth boundaries. Distinct fixture and decorator contexts remain valid while renamed same-context duplicate bodies fail. Exercise bounded mutation on a clean Git fixture, including opt-in locked Cosmic Ray; distinguish assertion failures, passing cells, invalid mutations, test errors, failed baselines, a retained timeout receipt during engine setup, malformed plan versions, source drift and timeouts, verify snapshot Git discovery isolation, ordinary descendant cleanup after both timeouts and successful leaders and never overwrite receipts.",
     "kinds": [
@@ -453,7 +453,7 @@
     "overlap": "The shared verification contract rejects contradictory Testify fault-sensitivity claims."
   },
   "tests/test_skill_routing.py": {
-    "sha256": "655e6295135b9568f4b4e4982b868525624c42809e399be7b3d650f4dfaf52f8",
+    "sha256": "b04d1de2081ffe4cce20720d61dc2933817bddf1c8b0b798b8f475b4ee1be57a",
     "risk": "A newly installed skill could be undiscoverable, duplicate another name or leave the generated routing guide stale.",
     "oracle": "Run inventory parsing and actual catalog/guide validation with missing/stale/duplicate entries and import side-effect probes.",
     "kinds": [

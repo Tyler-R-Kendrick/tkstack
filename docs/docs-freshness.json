@@ -8,7 +8,7 @@
         },
         "docs/codify.md": {
           "mode": "100644",
-          "oid": "faff91a989383116697c2f5c08bf32a04a9d62af"
+          "oid": "233dd24f3bb6dd82a11137eb370c0d3a31d088c1"
         },
         "docs/normalization.md": {
           "mode": "100644",
@@ -138,7 +138,7 @@
         },
         "skills/learn/skills/codify/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "fa2e3eb540f008d5e5297264f909f948f1f20d8a"
+          "oid": "9cd3c8936d8ea73ed58293e6d7b24024e09ed08e"
         },
         "skills/learn/skills/codify/scripts/codify.py": {
           "mode": "100644",
@@ -190,7 +190,7 @@
         },
         "skills/learn/skills/codify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "639a18d8d2cda6ccb33b0e701d54a63303eeb042"
+          "oid": "7a53d65cb3ad30e57b3de5cd2beb795b9bcf0d26"
         },
         "skills/learn/skills/codify/scripts/workflow_authoring.py": {
           "mode": "100644",
@@ -322,7 +322,7 @@
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "fa2e3eb540f008d5e5297264f909f948f1f20d8a"
+          "oid": "9cd3c8936d8ea73ed58293e6d7b24024e09ed08e"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/scripts/codify.py": {
           "mode": "100644",
@@ -426,7 +426,7 @@
         },
         "skills/learn/skills/skillify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "d93ac4afec96481b43faa94ff3ee945724841f98"
+          "oid": "afd1f1c319945aa183bab4c1b4b12e64e7ed9e46"
         },
         "skills/learn/skills/skillify/templates/SKILL.md.tmpl": {
           "mode": "100644",
@@ -445,8 +445,8 @@
           "oid": "a9b0ac87ba1c50c57e335b6de7791eb177a0b353"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Codify and skillify requirement pins now say PyYAML 6.0.5. docs/codify.md and docs/skillify.md were not edited."
+      "no_doc_impact": false,
+      "reason": "Reviewed the 17 remaining Emil skills and motion routing, Copier 9.19.3 and Cosmic Ray 8.10.0 pins, and the five recompiled workflows including the bundled Codify runtime."
     },
     "catalog": {
       "docs": {
@@ -476,7 +476,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "c0363b364af23bc19729125dcda25828bf13a43e"
+          "oid": "1da23e3d1951ca0e7984516ef6831b47d791e737"
         },
         "docs/t3code.md": {
           "mode": "100644",
@@ -538,11 +538,11 @@
         },
         "sources.lock.json": {
           "mode": "100644",
-          "oid": "8c62b9aecc70831fa3a8481ae5689e7de16006f3"
+          "oid": "d63e1a64ee868bfb1c7c3baf07968700de2ed122"
         }
       },
       "no_doc_impact": false,
-      "reason": "Vendor re-sync: docs/skills.md records Matt Pocock 39 skills (chief-of-staff renamed ea, setup-pre-commit removed), Ponytail 7 (ponytail-task-to-pr), and Emil 23 (ui-research), plus graphify 0.9.133 and openwiki 0.11.0. docs/integrations.md pins landmines 0.5.0. docs/skill-distillation.md and docs/skill-evolution.md cite the new openwiki, graphify, and skillopt snapshots. Routing covers ea, ui-research, and ponytail-task-to-pr."
+      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
     },
     "documentation": {
       "docs": {
@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "63c1c7e3e73852f9f930b43d73971be044d14b52"
+          "oid": "402d3883f8fd91978bdfa1066804e4520a8f0902"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -607,7 +607,7 @@
         },
         "tests/test_constrain.py": {
           "mode": "100644",
-          "oid": "ca802f114f4bb8045cbd83c241fc7ff3037885f9"
+          "oid": "8558a5ef8d8b287d02f5a61c5f3311408ee76bcb"
         },
         "tests/test_docs_hooks.py": {
           "mode": "100644",
@@ -767,7 +767,7 @@
         },
         "tests/test_skill_routing.py": {
           "mode": "100644",
-          "oid": "4d760be4ea672e910192806026db8aafbc2815f0"
+          "oid": "304ec72f22ea1a93200dc7f94c92e017b3caff67"
         },
         "tests/test_skillify_workflows.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Evalify and vendor-sync tests cover the engines comparison and the single-line uv pin. README.md and docs/documentation.md were not edited."
+      "reason": "Checked the duplicate-path and Cosmic Ray fixtures against an unlisted duplicate and an outdated engine version. Both faults failed and the restored checks passed. The documentation review process is unchanged."
     },
     "execution": {
       "docs": {
@@ -950,7 +950,7 @@
         },
         "docs/reusify.md": {
           "mode": "100644",
-          "oid": "55a512164f2215f29efe02c5af200838717cbd1e"
+          "oid": "337f9229690e9d9ecdc09c10b8e2bc028b0d43a3"
         },
         "docs/sdlc.md": {
           "mode": "100644",
@@ -958,7 +958,7 @@
         },
         "docs/skill-distillation.md": {
           "mode": "100644",
-          "oid": "81b69de04e616aae1ef04334dae25c68cbab660b"
+          "oid": "ed1ffb82b241b4aefd42562abe67e6d702535097"
         },
         "docs/skill-evolution.md": {
           "mode": "100644",
@@ -966,7 +966,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "c0363b364af23bc19729125dcda25828bf13a43e"
+          "oid": "1da23e3d1951ca0e7984516ef6831b47d791e737"
         },
         "docs/standards.md": {
           "mode": "100644",
@@ -1220,15 +1220,15 @@
         },
         "skills/constrain/references/tests.md": {
           "mode": "100644",
-          "oid": "76ac2677416be900ce48874a3d63cbe4b7fea41d"
+          "oid": "55af46ff0109c6546f4bdc5449cf1f1caa4f1927"
         },
         "skills/constrain/requirements/requirements.in": {
           "mode": "100644",
-          "oid": "4e35ec25ce21fda89c66d4815dc7e73009499874"
+          "oid": "5c8e8675ecb9be8d6d3bd8bd92f688c5aca5b783"
         },
         "skills/constrain/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "beded784ae9480af6a95efbf08707b32f7f6ee48"
+          "oid": "603c31edfb29625687e5a5194a56b24a1bae995d"
         },
         "skills/constrain/scripts/boundaries.py": {
           "mode": "100644",
@@ -1254,9 +1254,13 @@
           "mode": "100644",
           "oid": "7b12683b116ee4368438b1cffd77cf7c5d504954"
         },
+        "skills/constrain/scripts/lock-runtime.json": {
+          "mode": "100644",
+          "oid": "6180b74e214dbdd502935df307e50cc48b8c6172"
+        },
         "skills/constrain/scripts/mutate.py": {
           "mode": "100644",
-          "oid": "aca3ed62a4b5b2ced60f4b2518db270a3914ef90"
+          "oid": "098a68d41ff98ebb5d9a99df77752637d36fce9b"
         },
         "skills/constrain/scripts/normalization.json": {
           "mode": "100644",
@@ -1280,7 +1284,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "c86d5166b3b2c6864f6c7ae437b85f7286aa3a99"
+          "oid": "08150cee2d600102996e019908a241f79c02d10e"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -2028,7 +2032,7 @@
         },
         "skills/learn/skills/flowify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "72e41303cd300d928f4b679e751fb28d95f34b95"
+          "oid": "c6a632b9bc8be5e2877f97541d9161dffd4afa1d"
         },
         "skills/learn/skills/flowify/templates/maf/README.md.tmpl": {
           "mode": "100644",
@@ -2044,7 +2048,7 @@
         },
         "skills/learn/skills/flowify/templates/maf/requirements.lock": {
           "mode": "100644",
-          "oid": "24f60ce8005ca771faa7b07e03e687545ff7b698"
+          "oid": "49c0bb290e754f7e39987654ea6bf3946d4c027c"
         },
         "skills/learn/skills/flowify/templates/maf/requirements.txt": {
           "mode": "100644",
@@ -2472,19 +2476,19 @@
         },
         "skills/learn/skills/reusify/examples/copier/copier.yml": {
           "mode": "100644",
-          "oid": "b6ac20c587a943bde71bf71f48d52d2d704233d9"
+          "oid": "7c0cde092c9aa39fc5610c1e9113a954a1cfda4b"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.lock": {
           "mode": "100644",
-          "oid": "a2b605500d798dc359c3efc1f90ea71c7b766022"
+          "oid": "0242f923933f60c89f909a059b2e1d34f3899662"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.txt": {
           "mode": "100644",
-          "oid": "200e6a13861ff92126548f8a5a6a6f2a50a956bc"
+          "oid": "44163b9d984c27d7878059ef3a1483e747cd23a2"
         },
         "skills/learn/skills/reusify/examples/copier/template/README.md.jinja": {
           "mode": "100644",
-          "oid": "c437e31c7901046a75663057cf1c0ac7ceb8a5d4"
+          "oid": "ae03ec4dd84761caa67876344c701ed339295bf5"
         },
         "skills/learn/skills/reusify/examples/copier/template/project_info.py.jinja": {
           "mode": "100644",
@@ -2532,7 +2536,7 @@
         },
         "skills/learn/skills/reusify/references/sources.md": {
           "mode": "100644",
-          "oid": "98affd0a09cfb30421ff54a4a02da75911ce6ee9"
+          "oid": "2eda21e672aa3bf4f35f0bd768dd694ee42f0b63"
         },
         "skills/learn/skills/reusify/references/storage.md": {
           "mode": "100644",
@@ -2540,7 +2544,7 @@
         },
         "skills/learn/skills/reusify/references/templates.md": {
           "mode": "100644",
-          "oid": "ddc55c39f87a18b28954032ab7bfd521901b9ab2"
+          "oid": "d6b7d6633820c1d95b48fc23d45da5c20415b49b"
         },
         "skills/learn/skills/reusify/scripts/contract.json": {
           "mode": "100644",
@@ -2549,6 +2553,10 @@
         "skills/learn/skills/reusify/scripts/json_contract.py": {
           "mode": "100644",
           "oid": "7b12683b116ee4368438b1cffd77cf7c5d504954"
+        },
+        "skills/learn/skills/reusify/scripts/lock-runtime.json": {
+          "mode": "100644",
+          "oid": "61bcb8bcd4a6c26f5980835e12736ebab7d47a64"
         },
         "skills/learn/skills/reusify/scripts/normalization.json": {
           "mode": "100644",
@@ -2576,7 +2584,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "48a14719d51e61e36ce3a6f1a83057f0a366ee28"
+          "oid": "4cbde4da540a82e7182e11fd9dbcffc91b0ad3a8"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -2804,11 +2812,11 @@
         },
         "skills/sdlc/references/routing.json": {
           "mode": "100644",
-          "oid": "0d823bd8d6de4095d8b114999ca9bb0a97ab7134"
+          "oid": "80c1c33b278857ac7d2f5449aa7420c6f7be1cbe"
         },
         "skills/sdlc/references/skill-routing.md": {
           "mode": "100644",
-          "oid": "93f74cd6ed0cce5c43cc277c86072418386ea1cc"
+          "oid": "1a6cf5600a3fb710fa264df7f7bb5cc1e92e1a55"
         },
         "skills/sdlc/references/storage.md": {
           "mode": "100644",
@@ -2844,7 +2852,7 @@
         },
         "skills/sdlc/scripts/routing_inventory.py": {
           "mode": "100644",
-          "oid": "3a76255e6cdcc89abf40d17b8749dee2a7f68619"
+          "oid": "ac8e16587fb8327a68f94d12098986b1a455ba29"
         },
         "skills/sdlc/scripts/run.py": {
           "mode": "100644",
@@ -3195,8 +3203,8 @@
           "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Evalify fails closed unless installed Promptfoo engines.node matches the bundled lock, and it accepts space-joined Node ranges. Mapped skill docs were not edited."
+      "no_doc_impact": false,
+      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
     }
   },
   "object_format": "sha1",

@@ -88,7 +88,7 @@ choices, conditional references, and retained native specialists.
 
 The official Graphify Labs skill uses matching native Codex/Claude variants and
 its generic Agent Skills variant for Cursor. The pinned snapshot is graphifyy
-0.9.133, with the same eight reference sidecars and unchanged `graphify-mcp`
+0.9.137, with the same eight reference sidecars and unchanged `graphify-mcp`
 entry. This repository does not commit a PyPI lock for the host `graphifyy`
 package. MCP, hooks, state conventions, and native validation are described in
 [Graphify setup](graphify.md).
@@ -360,21 +360,19 @@ See [setup and dials](lever.md).
 | [`stitch-loop`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/stitch-loop/SKILL.md) | main | User or model |
 | [`taste-design`](../vendor/stitch-design-md/plugins/stitch-utilities/skills/taste-design/SKILL.md) | main | User or model |
 
-## Emil Kowalski (23)
+## Emil Kowalski (17)
 
 Design engineering, UI polish, and animation from `emilkowalski/skills`. The
 snapshot is the complete upstream tree at the pinned revision, including the
 skill trees, both cheatsheets, LICENSE, and README (MIT). It installs only into
 shared `.agents/skills`. `ask-emil` routes inside this set and is user-invoked.
 `learn-taste` records this session's design corrections and is user-invoked.
-`emil-design-eng` is the default. The UI variant picker
+`emil-design-eng` builds new motion. `improve-animations` reviews and repairs existing motion. The UI variant picker
 installs as `emil-prototype` so Matt's `prototype` keeps its name.
 
 | Skill | Bucket | Invocation |
 | --- | --- | --- |
-| [`animate`](../vendor/emil-kowalski/skills/animate/SKILL.md) | main | User or model |
 | [`animate-expo`](../vendor/emil-kowalski/skills/animate-expo/SKILL.md) | main | User or model |
-| [`animation-performance`](../vendor/emil-kowalski/skills/animation-performance/SKILL.md) | main | User or model |
 | [`animation-vocabulary`](../vendor/emil-kowalski/skills/animation-vocabulary/SKILL.md) | main | User or model |
 | [`apple-design`](../vendor/emil-kowalski/skills/apple-design/SKILL.md) | main | User or model |
 | [`ask-emil`](../vendor/emil-kowalski/skills/ask-emil/SKILL.md) | main | User only |
@@ -383,16 +381,12 @@ installs as `emil-prototype` so Matt's `prototype` keeps its name.
 | [`choreograph`](../vendor/emil-kowalski/skills/choreograph/SKILL.md) | main | User or model |
 | [`emil-design-eng`](../vendor/emil-kowalski/skills/emil-design-eng/SKILL.md) | main | User or model |
 | [`emil-prototype`](../vendor/emil-kowalski/skills/prototype/SKILL.md) | main | User only |
-| [`find-animation-opportunities`](../vendor/emil-kowalski/skills/find-animation-opportunities/SKILL.md) | main | User or model |
 | [`fix-layout-shift`](../vendor/emil-kowalski/skills/fix-layout-shift/SKILL.md) | main | User or model |
 | [`gestures`](../vendor/emil-kowalski/skills/gestures/SKILL.md) | main | User or model |
 | [`improve-animations`](../vendor/emil-kowalski/skills/improve-animations/SKILL.md) | main | User or model |
-| [`interrupt-ui`](../vendor/emil-kowalski/skills/interrupt-ui/SKILL.md) | main | User or model |
 | [`learn-taste`](../vendor/emil-kowalski/skills/learn-taste/SKILL.md) | main | User only |
 | [`mobile-native`](../vendor/emil-kowalski/skills/mobile-native/SKILL.md) | main | User or model |
 | [`pick-ui-library`](../vendor/emil-kowalski/skills/pick-ui-library/SKILL.md) | main | User only |
-| [`remove-animations`](../vendor/emil-kowalski/skills/remove-animations/SKILL.md) | main | User or model |
-| [`review-animations`](../vendor/emil-kowalski/skills/review-animations/SKILL.md) | main | User only |
 | [`ui-research`](../vendor/emil-kowalski/skills/ui-research/SKILL.md) | main | User or model |
 | [`write-swift`](../vendor/emil-kowalski/skills/write-swift/SKILL.md) | main | User or model |
 
