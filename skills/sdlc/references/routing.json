@@ -125,21 +125,13 @@
     }
   },
   "skills": {
-    "animate": {
-      "phase": "design & UI polish",
-      "strengths": "Choose this to implement one web animation, from whether it should move through how it exits. choreograph coordinates a group; review-animations only critiques."
-    },
     "animate-expo": {
       "phase": "design & UI polish",
-      "strengths": "Choose this for React Native and Expo motion, gestures, and haptics. animate is the web path; mobile-native is phone-browser CSS, not Reanimated."
-    },
-    "animation-performance": {
-      "phase": "design & UI polish",
-      "strengths": "Choose this when frames drop or motion must stay on the compositor. improve-animations plans a broader audit; this is the frame budget."
+      "strengths": "Choose this for React Native and Expo motion, gestures, and haptics. emil-design-eng is the web path; mobile-native is phone-browser CSS, not Reanimated."
     },
     "animation-vocabulary": {
       "phase": "design & UI polish",
-      "strengths": "Choose this only to name an effect the user can describe but not term. animate builds it; this does not design or implement the motion."
+      "strengths": "Choose this only to name an effect the user can describe but not term. emil-design-eng builds it; this does not design or implement the motion."
     },
     "apple-design": {
       "phase": "design & UI polish",
@@ -187,7 +179,7 @@
     },
     "break-ui": {
       "phase": "review",
-      "strengths": "Choose this to feed worst-case data to a component and report what broke. control-ui drives a live UI; review-animations judges motion craft."
+      "strengths": "Choose this to feed worst-case data to a component and report what broke. control-ui drives a live UI; improve-animations audits motion."
     },
     "brief": {
       "phase": "discovery/requirements",
@@ -259,7 +251,7 @@
     },
     "choreograph": {
       "phase": "design & UI polish",
-      "strengths": "Choose this when several elements must read as one motion. animate builds a single element; find-animation-opportunities only proposes places to move."
+      "strengths": "Choose this when several elements must read as one motion. Use emil-design-eng for a single element."
     },
     "claude-handoff": {
       "phase": "docs",
@@ -345,10 +337,6 @@
       "phase": "release/ops",
       "strengths": "Choose this to open a concise pull request. pr writes the body; new-branch-and-pr also creates the branch and finishes the work."
     },
-    "find-animation-opportunities": {
-      "phase": "design & UI polish",
-      "strengths": "Choose this to search for motion that is missing, without editing. improve-animations audits motion that already exists; animate implements one animation."
-    },
     "find-the-loop": {
       "phase": "discovery/requirements",
       "strengths": "Choose this to write the measurement card before optimizing. hill-climb runs the loop; this stops an iteration that has no instrument yet."
@@ -359,7 +347,7 @@
     },
     "fix-layout-shift": {
       "phase": "design & UI polish",
-      "strengths": "Choose this when content jumps as fonts, images, or numbers arrive. animation-performance is dropped frames; review-animations judges motion craft."
+      "strengths": "Choose this when content jumps as fonts, images, or numbers arrive. Use improve-animations when the layout is stable but motion drops frames."
     },
     "fix-merge-conflicts": {
       "phase": "release/ops",
@@ -379,7 +367,7 @@
     },
     "gestures": {
       "phase": "design & UI polish",
-      "strengths": "Choose this when a drag, swipe, or sheet must track the finger and stay interruptible. interrupt-ui audits animations that already exist; apple-design is the broader material language."
+      "strengths": "Choose this when a drag, swipe, or sheet must track the finger and stay interruptible. Use improve-animations to fix interruptions in existing motion."
     },
     "get-pr-comments": {
       "phase": "review",
@@ -475,7 +463,7 @@
     },
     "improve-animations": {
       "phase": "design & UI polish",
-      "strengths": "Choose this for a read-only motion audit and plans another agent can execute. review-animations flags against the craft bar; this does not apply the edits."
+      "strengths": "Choose this to diagnose dropped frames, fix interruptions, or remove distracting motion. Use emil-design-eng to build a new transition."
     },
     "improve-codebase-architecture": {
       "phase": "architecture",
@@ -488,10 +476,6 @@
     "interrogate": {
       "phase": "review",
       "strengths": "Choose this for an adversarial multi-model stress test. code-review checks a diff against a spec; council is Tstack's named-model panel."
-    },
-    "interrupt-ui": {
-      "phase": "design & UI polish",
-      "strengths": "Choose this to catch animations that jump, restart, or block clicks halfway through. gestures builds the drag; review-animations scores easing and duration."
     },
     "investigate": {
       "phase": "debugging",
@@ -711,7 +695,7 @@
     },
     "principle-subtract-before-you-add": {
       "phase": "TDD/clean-code discipline",
-      "strengths": "Choose this before an addition or rewrite so dead weight comes out first. ponytail is the mode that applies it; remove-animations is the motion version."
+      "strengths": "Choose this before an addition or rewrite so dead weight comes out first. ponytail is the mode that applies it; improve-animations covers unnecessary motion."
     },
     "principle-type-system-discipline": {
       "phase": "TDD/clean-code discipline",
@@ -745,10 +729,6 @@
       "phase": "discovery/requirements",
       "strengths": "Choose this to rename the work with expert and neighboring-field terms, and only when explicitly invoked. in-your-own-words checks understanding; this changes the words."
     },
-    "remove-animations": {
-      "phase": "design & UI polish",
-      "strengths": "Choose this to delete motion that has no purpose. It does not retune what remains. animation-performance fixes jank; improve-animations plans a broader set of changes."
-    },
     "research": {
       "phase": "discovery/requirements",
       "strengths": "Choose this to gather primary-source findings into a Markdown file. investigate can diagnose a system; why asks why a decision already exists."
@@ -764,10 +744,6 @@
     "review-and-ship": {
       "phase": "release/ops",
       "strengths": "Choose this to review, test, commit, and open or update a pull request as one Cursor flow. full-send merges; this stops at the pull request."
-    },
-    "review-animations": {
-      "phase": "review",
-      "strengths": "Choose this for a strict motion review that defaults to flagging. improve-animations writes a fix roadmap; animate implements the motion."
     },
     "rtk": {
       "phase": "implementation",

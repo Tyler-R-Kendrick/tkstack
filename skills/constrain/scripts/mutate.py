@@ -20,7 +20,7 @@ import json_contract
 import tkstack_state
 
 
-ENGINE_VERSION = 'cosmic-ray, version 8.9.0'
+ENGINE_VERSION = 'cosmic-ray, version 8.10.0'
 TEST_ID = re.compile(r'^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*){2,}$')
 OPERATOR = re.compile(r'^core/[A-Za-z][A-Za-z0-9_]*$')
 ACTIVE = None
@@ -313,7 +313,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, required=True)
     parser.add_argument('--plan', type=Path, required=True)
-    parser.add_argument('--engine', type=Path, required=True, help='Cosmic Ray 8.9.0 executable')
+    parser.add_argument('--engine', type=Path, required=True, help='Cosmic Ray 8.10.0 executable')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--test-timeout', type=int, default=15)
     parser.add_argument('--total-timeout', type=int, default=300)

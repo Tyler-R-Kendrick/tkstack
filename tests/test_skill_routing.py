@@ -43,8 +43,8 @@ class RoutingInventoryTests(unittest.TestCase):
 
     def test_unlisted_duplicate_declared_name_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "not an allowed duplicate"):
-            routing.reject_unlisted_duplicate("vendor/example/skills/animate/SKILL.md", "animate")
-        routing.reject_unlisted_duplicate("vendor/emil-kowalski/skills/animate/SKILL.md", "animate")
+            routing.reject_unlisted_duplicate("vendor/example/skills/animate-expo/SKILL.md", "animate-expo")
+        routing.reject_unlisted_duplicate("vendor/emil-kowalski/skills/animate-expo/SKILL.md", "animate-expo")
 
     def test_strengths_contrast_with_the_generated_purpose(self):
         skills = routing.discover(ROOT)

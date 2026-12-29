@@ -53,7 +53,7 @@ timeout 180s .tkstack/mutation-env/bin/python -m pip install --require-hashes \
   -r skills/constrain/requirements/requirements.lock
 ```
 
-The lock pins Cosmic Ray 8.9.0 and its runtime distributions. The tool checks
+The lock pins Cosmic Ray 8.10.0 and its runtime distributions. The tool checks
 the reported version, not the authenticity of the executable; trust the local
 installation and review acquisition separately. Some pinned source distributions
 need build tooling: isolated build dependencies and network access during

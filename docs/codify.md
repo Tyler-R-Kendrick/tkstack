@@ -41,6 +41,8 @@ a source file. Every new build uses a v3 runtime inventory in
 `scripts/lock-runtime.json`; it must list every needed runtime file. The lock
 also retains command definitions and hashes of its source and cases. Unlisted
 files no longer cause staleness, and directory-wide `--include` is rejected.
+When a vendor sync updates a dependency lock listed in the manifest, recompile
+the owning workflow. Check both Codify and the copy bundled with Skillify.
 Scaffolds start the manifest; maintainers must review dynamic dependencies.
 See the [artifact contract](../skills/learn/skills/codify/references/artifact.md).
 
