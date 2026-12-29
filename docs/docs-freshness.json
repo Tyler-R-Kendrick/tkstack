@@ -476,7 +476,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "7b08246d2637cb2ea720fe29ca9d693481c689a3"
+          "oid": "1da23e3d1951ca0e7984516ef6831b47d791e737"
         },
         "docs/t3code.md": {
           "mode": "100644",
@@ -542,7 +542,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed the 17 remaining Emil skills and motion routing, Copier 9.19.3 and Cosmic Ray 8.10.0 pins, and the five recompiled workflows including the bundled Codify runtime."
+      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
     },
     "documentation": {
       "docs": {
@@ -958,7 +958,7 @@
         },
         "docs/skill-distillation.md": {
           "mode": "100644",
-          "oid": "81b69de04e616aae1ef04334dae25c68cbab660b"
+          "oid": "ed1ffb82b241b4aefd42562abe67e6d702535097"
         },
         "docs/skill-evolution.md": {
           "mode": "100644",
@@ -966,7 +966,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "7b08246d2637cb2ea720fe29ca9d693481c689a3"
+          "oid": "1da23e3d1951ca0e7984516ef6831b47d791e737"
         },
         "docs/standards.md": {
           "mode": "100644",
@@ -3204,7 +3204,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed the 17 remaining Emil skills and motion routing, Copier 9.19.3 and Cosmic Ray 8.10.0 pins, and the five recompiled workflows including the bundled Codify runtime."
+      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
     }
   },
   "object_format": "sha1",
