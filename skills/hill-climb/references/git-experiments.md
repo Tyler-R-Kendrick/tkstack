@@ -284,6 +284,8 @@ each JSON response before continuing.
 | `run` | `side` (`baseline` or `candidate`), `rep`, unique `run_key`, and `arm` for a candidate. Use `split: confirmation` for a selected finalist. | Reserve one trial, execute the target on the frozen tree, and retain output and accounting. |
 | `compare` | `arm`, `baseline` and `candidate` arrays of run keys, unique `decision` | Save a paired comparison. Incomplete or mismatched evidence is inconclusive. |
 | `select` | `decision` | Lock the eligible finalist before running configured confirmation cases. |
+| `next` | `arms` | Return the next paired selection trials with run keys, the dropped arms, and arms ready to compare. Read-only. |
+| `history` | optional `limit` (default 20) | Summarize earlier attempts for the next hypothesis. Read-only. |
 | `reopen` | none | After a failed confirmation, retain the failure and continue with the other arms. Requires a `per_round` reserve. |
 | `confirm` | `baseline` and `candidate` arrays of confirmation run keys | Compare the selected finalist with its baseline on the disjoint confirmation assignments. |
 | `promote` | `arm`, `decision` | Revalidate the eligible evidence and advance a private integration ref with a generation and receipt ref in a Git ref transaction. |
@@ -312,6 +314,26 @@ and is larger than repeat noise explains across all guarded cases. A decline
 past the tolerance that noise could explain appears in `guardrail_watch`
 without blocking. Read that list, and add repetitions for a case that matters:
 a moderate loss in one of many cases can pass with few repetitions.
+
+### Search with fewer trials
+
+Use `next` in place of a hand-written trial list:
+
+1. Freeze several arms and call `next` with their names.
+2. Send its `trials` to `parallel` with a new `batch`. Repeat until `trials` is empty.
+3. Call `compare` with a `ready` entry, strongest first, and a new `decision`.
+4. `select`, `confirm`, then `promote`. If confirmation fails, `reopen` and call
+   `next` without that arm.
+5. Read `history` before writing the next hypothesis.
+
+`next` measures an eighth of the assignments, then a quarter, a half, and all of
+them. After each step it keeps the leading half of the arms and drops any arm
+that failed a required gate or whose interval already excludes `min_gain`.
+Dropping an arm saves budget and proves nothing about it. Only a full set of
+trials can be compared, so planning does not loosen the decision.
+
+`history` lists each attempt with its hypothesis, gain, failed gates, best and
+worst selection cases, and holdout verdict. It never shows holdout cases or scores.
 
 Set `per_round` in `confirmation` to climb more than once under one contract:
 `{"cases": [...], "repetitions": 2, "per_round": 4}`. Each finalist gets the next

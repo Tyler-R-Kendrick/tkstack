@@ -13,6 +13,7 @@
     "scripts/experiment_proposer.py",
     "scripts/experiment_regrade.py",
     "scripts/experiment_runner.py",
+    "scripts/experiment_search.py",
     "scripts/hill_climb.py",
     "scripts/json_contract.py",
     "scripts/package_runtime.py",

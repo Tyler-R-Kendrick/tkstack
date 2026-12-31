@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Harness independent. Python 3.11+ for the optional offline comparison helper. Actual experiments require the project's runner and relevant runtime or media tools. Typed contract tools require Python 3.11+ and the managed command-schema runtime."
 metadata:
   author: Tyler Kendrick
-  version: "0.5.0"
+  version: "0.6.0"
   disable-model-invocation: "true"
 ---
 
@@ -46,6 +46,7 @@ Read the stage reference, then:
 2. Measure unchanged noise before proposing a win. Separate a failed launcher or an empty trace from model behavior.
 3. Change one hypothesis per round. Compare it with the same incumbent. Keep or revert from evidence and retain rejected attempts.
 4. Confirm a fixed winner on untouched cases. Preserve user targets and stop rules. Missing proof stays inconclusive.
+5. In a Git-backed run, let `next` plan trials and read `history` before each new hypothesis.
 
 `scripts/hill_climb.py` checks supported receipts, not experiment truth. In an active `sdlc` workflow, keep its leased worktrees, evidence review, and delivery rules when they do not require another agent or model. See [sources](references/sources.md) and [added synthesis](references/distilled-sources.md).
 

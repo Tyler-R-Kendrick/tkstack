@@ -486,7 +486,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "4e9c83742d02bd0951b8e4ba37b737f634cd1c8c"
+          "oid": "fbabcc61820a70e71a78a86d2a3e7f63ef64382e"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -558,11 +558,11 @@
       "inputs": {
         ".constrain/config.json": {
           "mode": "100644",
-          "oid": "d58b0a22de0e7d4a6985a9fbd8d70e4f9acf0bd4"
+          "oid": "c7d711c39463fd81424f52c5ac6e1d420017012e"
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "edbc1f7eccc50d085d386e0f458c7490f64e9607"
+          "oid": "6111910e1fc6e09fb07122665a9fba0b846272a3"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -643,7 +643,7 @@
         },
         "tests/test_experiment_integration.py": {
           "mode": "100644",
-          "oid": "eecc6d27377caa90b4f46c3feb1018f266b19b68"
+          "oid": "853c2e1997c60d707c62a362a984c674f919cd23"
         },
         "tests/test_experiment_integrity.py": {
           "mode": "100644",
@@ -926,7 +926,7 @@
         },
         "docs/hill-climb.md": {
           "mode": "100644",
-          "oid": "5632630fb55c74d8c8afd29524d335505eb146a5"
+          "oid": "3b3fb094997747e2abf1e1b5f3073b71fc7a5b6a"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -1372,7 +1372,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "f6282f6455da80da088430c702296011ef2951bb"
+          "oid": "111cdad75b78730cd28ce473fe2798ff424a93de"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -1460,7 +1460,7 @@
         },
         "skills/hill-climb/references/git-experiments.md": {
           "mode": "100644",
-          "oid": "da6f63112b85063492c2d48052d2aed0829eecb4"
+          "oid": "c4252692fa87692a018bdb2d65f68d71c52f8b31"
         },
         "skills/hill-climb/references/git-handoff.md": {
           "mode": "100644",
@@ -1492,7 +1492,7 @@
         },
         "skills/hill-climb/scripts/experiment.py": {
           "mode": "100644",
-          "oid": "fb83aafade87d8744507ad7b6b448f8619c7d514"
+          "oid": "b6bf880a5bdee3654c217a829edfe5a17dce6fc1"
         },
         "skills/hill-climb/scripts/experiment_agent_arm.py": {
           "mode": "100644",
@@ -1538,6 +1538,10 @@
           "mode": "100644",
           "oid": "446a3968323252169ec1af54aead63c05823ba3d"
         },
+        "skills/hill-climb/scripts/experiment_search.py": {
+          "mode": "100644",
+          "oid": "3afaad64ea86251e14a1260d823615cf74bbdb5a"
+        },
         "skills/hill-climb/scripts/hill_climb.py": {
           "mode": "100644",
           "oid": "0a4374c452a0381d8e9612a1f90d03f4204edcb0"
@@ -1548,7 +1552,7 @@
         },
         "skills/hill-climb/scripts/lock-runtime.json": {
           "mode": "100644",
-          "oid": "ce7df570fa53a30d7638e410a58ea18fee63c026"
+          "oid": "3210b18dbf65ddc6beb85547d44d96fa50b7b238"
         },
         "skills/hill-climb/scripts/normalization.json": {
           "mode": "100644",
@@ -1576,7 +1580,7 @@
         },
         "skills/hill-climb/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "c138055780212a2de184d39c71bde961431203a5"
+          "oid": "b52b1939b54bb43388c6b4c6c1b665540fda6e9b"
         },
         "skills/hill-climb/templates/plan.json": {
           "mode": "100644",
@@ -3204,7 +3208,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed for the hill-climb holdout reserve and reopen action: updated docs/hill-climb.md; other mapped docs name the skill without its actions and stay accurate"
+      "reason": "Reviewed for hill-climb next and history: updated docs/hill-climb.md; other mapped docs do not list its actions"
     }
   },
   "object_format": "sha1",

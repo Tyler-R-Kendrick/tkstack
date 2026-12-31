@@ -1081,7 +1081,7 @@ def execute(request):
     root = Path(request["root"]).resolve()
     if action == "init":
         return initialize(request, root)
-    exclusive = action not in ("status", "compare", "calibrate", "regrade")
+    exclusive = action not in ("status", "compare", "calibrate", "regrade", "next", "history")
     with controller_lock(root, exclusive):
         return execute_locked(request, root)
 
@@ -1394,6 +1394,16 @@ def execute_locked(request, root):
         chosen.unlink(missing_ok=True)
         outcome.unlink()
         return {"reopened": True, "failed_candidate": failed["spec"]["candidate"]}
+    if action == "next":
+        from experiment_search import next_trials
+        if selection_path(root, git, config).exists():
+            raise ValueError("selection is locked after selecting a finalist")
+        check_inputs(config)
+        check_case_separation(root, config)
+        return next_trials(sys.modules[__name__], root, config, git, request["arms"])
+    if action == "history":
+        from experiment_search import history
+        return history(sys.modules[__name__], root, config, git, request.get("limit", 20))
     if action == "promote":
         if "confirmation" in config:
             require_confirmation(root, config, git, name(request["decision"]))
