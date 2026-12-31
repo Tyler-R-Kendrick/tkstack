@@ -288,7 +288,7 @@ def print(*args, **kwargs):
         self.call("promote", arm="fix", decision="rev-pick")
         self.assertEqual(self.call("status")["ledger"]["settled_trials"], 10)
 
-    def test_reserve_supports_reopen_and_repeated_promotion(self):
+    def test_reserve_supports_search_reopen_and_repeated_promotion(self):
         self.grader.write_text(
             "import json,sys\nfrom pathlib import Path\n"
             "shown, real = map(int, Path('product.txt').read_text().split())\n"
@@ -297,7 +297,7 @@ def print(*args, **kwargs):
         (self.source / "product.txt").write_text("0 0")
         self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qam", "scores")
         self.base = self.git("rev-parse", "HEAD")
-        self._init("reserve", 60, registry=self._check_registry("{{case}}"),
+        self._init("reserve", 60, registry=self._check_registry("{{case}}"), evaluation=self._gate(*"abcdefgh"),
                    confirmation={"cases": ["hold1", "hold2", "hold3"], "repetitions": 1, "per_round": 1})
 
         def freeze(**arms):
@@ -306,29 +306,39 @@ def print(*args, **kwargs):
                 (Path(made["worktree"]) / "product.txt").write_text(text)
                 self.call("freeze", arm=arm, message=arm, writers_stopped=True)
 
-        def climb(arm, decision, case, base):
-            ready = {"arm": arm, "baseline": [base], "candidate": [decision + "-new"]}
-            if base.startswith(decision):
-                self.call("run", side="baseline", rep=0, run_key=base)
-            self.call("run", side="candidate", arm=arm, rep=0, run_key=decision + "-new")
+        def climb(arms, decision, case):
+            while (step := self.call("next", arms=arms))["trials"]:
+                self.assertEqual(self.call("parallel", batch=decision + str(len(step["trials"])) + step["trials"][0]["case"],
+                                           max_workers=4, trials=step["trials"])["status"], "complete")
+            ready = step["ready"][0]
             self.assertEqual(self.call("compare", decision=decision, **ready)["decision"], "eligible")
             self.call("select", decision=decision)
             self.assert_call_fails("reopen")
             runs = {"baseline": decision + "-b", "candidate": decision + "-c"}
             for side, key in runs.items():
                 self.call("run", side=side, arm=ready["arm"], split="confirmation", case=case, rep=0, run_key=key)
-            return self.call("confirm", **{side: [key] for side, key in runs.items()})["decision"]
+            return ready["arm"], step, self.call("confirm", **{side: [key] for side, key in runs.items()})["decision"]
 
-        freeze(overfit="9 0", real="5 5")
-        self.assertEqual(climb("overfit", "one", "hold1", "one-old"), "reject")
+        freeze(overfit="9 0", real="5 5", weak="2 2", broken="99 99")
+        arms = ["overfit", "real", "weak", "broken"]
+        winner, step, verdict = climb(arms, "one", "hold1")
+        self.assertEqual((winner, verdict), ("overfit", "reject"))
+        self.assertEqual({arm: item["reason"].split()[0] for arm, item in step["dropped"].items()},
+                         {"broken": "required", "weak": "behind"})
+        self.assertEqual(self.call("status")["ledger"]["settled_trials"], 3 * 8 + 4 + 4 + 2)
         self.call("reopen")
         self.assertIn("already failed confirmation", self.assert_call_fails("select", decision="one"))
-        self.assertEqual(climb("real", "two", "hold2", "one-old"), "eligible")
+        self.assertEqual(climb(arms[1:], "two", "hold2")[::2], ("real", "eligible"))
         self.call("promote", arm="real", decision="two")
         freeze(better="8 8")
-        self.assertEqual(climb("better", "three", "hold3", "three-old"), "eligible")
+        self.assertEqual(climb(["better"], "three", "hold3")[::2], ("better", "eligible"))
         self.call("promote", arm="better", decision="three")
-        self.assertIn("reserve is exhausted", self.assert_call_fails("run", side="baseline", rep=0, run_key="late"))
+        log = self.call("history")
+        self.assertEqual({row["arm"]: (row["confirmation"], row["promoted"]) for row in log["attempts"]},
+                         {"overfit": ("reject", False), "real": ("eligible", True), "better": ("eligible", True),
+                          "weak": ("not run", False), "broken": ("not run", False)})
+        self.assertNotIn("hold", json.dumps(log["attempts"]))
+        self.assertIn("reserve is exhausted", self.assert_call_fails("next", arms=["better"]))
 
     def test_same_contract_evaluator_revision_rebaselines_old_runs(self):
         self._init("same", 6)
