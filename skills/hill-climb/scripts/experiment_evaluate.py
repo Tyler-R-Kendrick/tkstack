@@ -202,6 +202,22 @@ def _rows(spec, rows, role, expected, root):
     return found
 
 
+def _repeat_noise(baseline, candidate, metric):
+    """Pool within-case variance per side; return (baseline SD, SD of one paired draw, df)."""
+    variances = []
+    for rows in (baseline, candidate):
+        samples = {}
+        for (case, _), row in rows.items():
+            samples.setdefault(case, []).append(row["metrics"][metric])
+        df = sum(len(sample) - 1 for sample in samples.values())
+        if df < 1:
+            return None
+        variances.append(sum(statistics.variance(sample) * (len(sample) - 1)
+                             for sample in samples.values() if len(sample) > 1) / df)
+    # Equal designs on both sides. One side's df is the conservative choice.
+    return math.sqrt(variances[0]), math.sqrt(sum(variances)), df
+
+
 def compare(spec, baseline_rows, candidate_rows, evidence_root):
     """Compare complete paired records against a frozen spec; no side effects."""
     expected = _validate_spec(spec)
@@ -220,24 +236,40 @@ def compare(spec, baseline_rows, candidate_rows, evidence_root):
     target = _helper.paired_metric(baseline, candidate, spec["metric"], spec["direction"])
     if not spec["deterministic"] and target["independent_cases"] < 2:
         return {"decision": "inconclusive", "target": target, "reasons": ["insufficient independent cases"]}
-    observed_noise = 0.0
+    observed_noise = gain_noise = 0.0
+    cases = sorted({case for case, _ in expected})
     if not spec["deterministic"]:
-        cases = sorted({case for case, _ in expected})
-        samples = [[baseline[key]["metrics"][spec["metric"]] for key in expected if key[0] == case]
-                   for case in cases]
-        if spec["noise_floor"] <= 0 or any(len(sample) < 2 for sample in samples):
+        repeats = [sum(key[0] == case for key in expected) for case in cases]
+        if spec["noise_floor"] <= 0 or min(repeats) < 2:
             return {"decision": "inconclusive", "target": target,
                     "reasons": ["stochastic comparison needs a positive noise floor and repeated baseline for every case"]}
-        observed_noise = max(statistics.stdev(sample) for sample in samples)
-    guards = {}
+        observed_noise, draw_noise, df = _repeat_noise(baseline, candidate, spec["metric"])
+        # The gain is a mean of case means, so its repeat noise shrinks as
+        # evidence grows. A single-draw SD would reject any true gain below it.
+        gain_noise = (_helper.t_critical(df) * draw_noise *
+                      math.sqrt(sum(1 / count for count in repeats)) / len(cases))
+    guards, watch = {}, []
     for guard in spec.get("guardrails", []):
         measured = _helper.paired_metric(baseline, candidate, guard["metric"], guard["direction"])
         guards[guard["metric"]] = measured
         sign = 1 if guard["direction"] == "higher" else -1
-        for case in sorted({case for case, _ in expected}):
+        if spec["deterministic"]:
+            margin = 0.0
+        else:
+            # A case blocks when its change is beyond tolerance and family-wise
+            # (2.5%) distinguishable from no change. Smaller observed declines
+            # are reported in guardrail_watch. The aggregate bound still holds.
+            _, draw_noise, df = _repeat_noise(baseline, candidate, guard["metric"])
+            normal = statistics.NormalDist()
+            margin = (_helper.t_critical(df) * normal.inv_cdf(1 - 0.025 / len(cases)) / normal.inv_cdf(0.975)
+                      * draw_noise / math.sqrt(min(repeats)))
+        for case in cases:
             changes = [sign * (candidate[key]["metrics"][guard["metric"]] - baseline[key]["metrics"][guard["metric"]])
                        for key in expected if key[0] == case]
-            if statistics.mean(changes) < -guard["tolerance"]:
+            change = statistics.mean(changes)
+            if -margin <= change < -guard["tolerance"]:
+                watch.append({"metric": guard["metric"], "case": case, "change": change})
+            if change < -max(guard["tolerance"], margin):
                 return {"decision": "reject" if spec["deterministic"] else "inconclusive",
                         "target": target, "guardrails": guards,
                         "reasons": [f"guardrail {guard['metric']} regressed for case {case}"]}
@@ -249,12 +281,14 @@ def compare(spec, baseline_rows, candidate_rows, evidence_root):
                     "reasons": [f"guardrail {guard['metric']} not established"]}
     if target["gain"] < spec["min_gain"]:
         return {"decision": "reject", "target": target, "reasons": ["gain below meaningful improvement"]}
-    half_width = target["paired_95_half_width"] or 0
-    if target["gain"] - half_width < spec["min_gain"] or target["gain"] <= max(spec["noise_floor"], observed_noise):
+    uncertainty = max(target["paired_95_half_width"] or 0, gain_noise)
+    if target["gain"] - uncertainty < spec["min_gain"] or target["gain"] <= spec["noise_floor"]:
         return {"decision": "inconclusive", "target": target, "observed_baseline_noise": observed_noise,
+                "gain_noise_half_width": gain_noise,
                 "reasons": ["gain not established beyond uncertainty"]}
     return {"decision": "eligible", "target": target, "guardrails": guards, "reasons": [],
-            "observed_baseline_noise": observed_noise,
+            "guardrail_watch": watch,
+            "observed_baseline_noise": observed_noise, "gain_noise_half_width": gain_noise,
             "limitations": "Numeric eligibility only; semantic correctness, evaluator independence and holdout isolation require separate review."}
 
 

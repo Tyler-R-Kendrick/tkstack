@@ -94,12 +94,12 @@
   },
   "tests/test_experiment_evaluate.py": {
     "risk": "An ineligible, incomplete, substituted or regressing result could be promoted as an improvement.",
-    "oracle": "Labeled Boolean measurements must report their actual scope; provenance, grader receipts and noisy paired measurements must produce the correct eligibility or inconclusive result.",
+    "oracle": "Provenance, receipts and noisy paired measurements must give the correct eligibility. A real gain must become provable with more trials, small noisy samples must stay inconclusive, and a real single-case loss must block while an unclear one is listed.",
     "kinds": [
       "contract"
     ],
     "overlap": "Tests pure paired evaluation and regrade decisions; higher-layer tests exercise persisted controller receipts.",
-    "sha256": "3455731706321db4a5882cb5041a1c397c9d1487596a1d51dbeb8527d891311b"
+    "sha256": "864e4abe0e6fb9b6d793ae330226362d5dcd64e6e53be9b8a4e8a8532b95b78b"
   },
   "tests/test_experiment_factory.py": {
     "sha256": "2cc92b8b966c6af67000318cd8e9b0d70ea9fd1bbaa0a6abbcf62bc02a57c7b4",

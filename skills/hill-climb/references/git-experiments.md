@@ -299,10 +299,18 @@ each JSON response before continuing.
 | `regrade-capture` | `capture`, `old_decision`, `new_decision` | Reconstruct Git submission snapshots, retain the case inputs, and build a four-cell matrix from settled controller receipts. |
 
 For a stochastic metric, each case requires at least two baseline repetitions
-and a positive `noise_floor`. The comparator checks gain against both that floor
-and the largest observed within-case baseline standard deviation. This is a
-conservative screen; it does not establish independent samples or replace a
-domain-specific uncertainty analysis.
+and a positive `noise_floor`. The gain minus its uncertainty must reach
+`min_gain`, and the gain must exceed the floor. Uncertainty is the larger of the
+paired case-level 95% half-width and `gain_noise_half_width`, which pools the
+repeat noise of both sides over all trials. More cases or repetitions therefore
+make a real gain easier to establish. This assumes independent repetitions and
+does not replace a domain-specific uncertainty analysis.
+
+A stochastic guardrail blocks one case when its decline exceeds the tolerance
+and is larger than repeat noise explains across all guarded cases. A decline
+past the tolerance that noise could explain appears in `guardrail_watch`
+without blocking. Read that list, and add repetitions for a case that matters:
+a moderate loss in one of many cases can pass with few repetitions.
 
 After comparing the same two Git commits before and after an evaluator revision,
 capture the controller's four-cell evidence:

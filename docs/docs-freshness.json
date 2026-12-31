@@ -486,7 +486,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "c32fc179ff6a71b0673257152df82cea9d1c6095"
+          "oid": "f8cffe30dff56d4247d72624896f05aa97f013da"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -541,8 +541,8 @@
           "oid": "d63e1a64ee868bfb1c7c3baf07968700de2ed122"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
+      "no_doc_impact": true,
+      "reason": "Only the hill-climb version changed in the marketplace; mapped docs state no skill versions"
     },
     "documentation": {
       "docs": {
@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "d933cedb7bd83472d725b42d24869f74c13e3a58"
+          "oid": "20f2c1765fe20bad9adaf0cc05fb33f760a79f0b"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -623,7 +623,7 @@
         },
         "tests/test_experiment_evaluate.py": {
           "mode": "100644",
-          "oid": "8be4cc6f75d17be85905661466c17e74a69dc0e5"
+          "oid": "26415a8f2fc644200e1971e978467fa722fc69e7"
         },
         "tests/test_experiment_factory.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Test consolidation only; no documented behavior changed"
+      "reason": "Only the hill-climb version changed in the marketplace; mapped docs state no skill versions"
     },
     "execution": {
       "docs": {
@@ -926,7 +926,7 @@
         },
         "docs/hill-climb.md": {
           "mode": "100644",
-          "oid": "7de6561f513e672b41393656327a4fe4eab6c386"
+          "oid": "88ac367348c7b0796507581d009bdafff277a6f6"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -1372,7 +1372,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "6c9aeac6c733d25193dff85dd3b9385d555297ad"
+          "oid": "8334aa69dbe51f5727f81138b29e7d0e2a26ef79"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -1460,7 +1460,7 @@
         },
         "skills/hill-climb/references/git-experiments.md": {
           "mode": "100644",
-          "oid": "0f9acfb11f02b4ef44a2a5ac5920a00e0cddbb1f"
+          "oid": "c8324004f26777e51350a857321ad9264add2b21"
         },
         "skills/hill-climb/references/git-handoff.md": {
           "mode": "100644",
@@ -1500,7 +1500,7 @@
         },
         "skills/hill-climb/scripts/experiment_evaluate.py": {
           "mode": "100644",
-          "oid": "5d14bc571112fec8b6f9ed1938c31cecdec1377b"
+          "oid": "80435d988604ebc468040e45ba0868ab5f7db54a"
         },
         "skills/hill-climb/scripts/experiment_gepa.py": {
           "mode": "100644",
@@ -1540,7 +1540,7 @@
         },
         "skills/hill-climb/scripts/hill_climb.py": {
           "mode": "100644",
-          "oid": "1617a44e554774db6fa529990da1a7ca46c79d4f"
+          "oid": "0a4374c452a0381d8e9612a1f90d03f4204edcb0"
         },
         "skills/hill-climb/scripts/json_contract.py": {
           "mode": "100644",
@@ -1576,7 +1576,7 @@
         },
         "skills/hill-climb/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "3824cefc703ba915c7ae79f9a8db8800c034b54a"
+          "oid": "fcffa6438d331773bca5ca9f61d8a9255e5cd639"
         },
         "skills/hill-climb/templates/plan.json": {
           "mode": "100644",
@@ -3204,7 +3204,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
+      "reason": "Reviewed for the hill-climb pooled-noise decision rule: updated docs/hill-climb.md; other mapped docs name the skill without stating the rule and stay accurate"
     }
   },
   "object_format": "sha1",

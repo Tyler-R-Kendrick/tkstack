@@ -55,7 +55,7 @@
       "name": "hill-climb",
       "source": "./skills/hill-climb",
       "description": "Run a bounded measured improvement loop for code, prompts, skills, websites, or media. Use for an explicitly requested measured improvement loop or an SDLC subworkflow for qualifying feature work with an observable quality difference.",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "license": "MIT",
       "strict": false,
       "skills": [
