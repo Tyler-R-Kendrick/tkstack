@@ -207,37 +207,41 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(evaluation.regrade_matrix(self.spec, new_spec, self.baseline,
             self.candidate, before, after, self.root)["decision"], "inconclusive")
 
-    def test_stochastic_zero_noise_without_baseline_repetitions_is_inconclusive(self):
-        self.spec["deterministic"] = False
-        self.spec["assignments"].append({"case": "second", "rep": 0})
-        for rows in (self.baseline, self.candidate):
-            row = copy.deepcopy(rows[0])
-            row["case"] = "second"
-            rows.append(row)
-        self.assertEqual(self.compare()["decision"], "inconclusive")
-
-    def test_stochastic_comparison_uses_observed_baseline_noise(self):
-        self.spec.update(deterministic=False, noise_floor=0.1)
-        self.spec["assignments"] = [{"case": case, "rep": rep} for case in ("a", "b") for rep in (0, 1)]
+    def noisy(self, cases, reps, gain, spread, guard=lambda case: 0):
+        """Alternate each side by +-spread around its mean, out of phase between sides."""
+        self.spec.update(deterministic=False, noise_floor=0.1, required_qualitative=[])
+        self.spec["assignments"] = [{"case": f"c{case}", "rep": rep} for case in range(cases) for rep in range(reps)]
         self.baseline, self.candidate = [], []
-        for case in ("a", "b"):
-            for rep in (0, 1):
-                self.baseline.append(self.row("baseline", "base.txt", 1 + rep))
-                self.candidate.append(self.row("candidate", "fixed.txt", 3 + rep))
-                self.baseline[-1].update(case=case, rep=rep)
-                self.candidate[-1].update(case=case, rep=rep)
-        result = self.compare()
-        self.assertEqual(result["decision"], "eligible")
-        self.assertGreater(result["observed_baseline_noise"], 0.1)
-        for row in self.baseline:
-            if row["rep"]:
-                row["metrics"]["recovery"] = 11
-                row["qualitative"]["recovery"]["rating"] = 11
-        for row in self.candidate:
-            if row["rep"]:
-                row["metrics"]["recovery"] = 13
-                row["qualitative"]["recovery"]["rating"] = 13
-        self.assertEqual(self.compare()["decision"], "inconclusive")
+        for item in self.spec["assignments"]:
+            swing = spread * (-1) ** item["rep"]
+            for rows, side, name, mean, latency in (
+                    (self.baseline, "baseline", "base.txt", 1 + swing, 100 + swing),
+                    (self.candidate, "candidate", "fixed.txt", 1 + gain - swing, 100 - swing + guard(item["case"]))):
+                rows.append({**self.row(side, name, mean), **item, "qualitative": {}})
+                rows[-1]["metrics"]["latency"] = latency
+        return self.compare()
+
+    def test_stochastic_evidence_accumulates_and_repeat_noise_blocks_small_samples(self):
+        self.assertEqual(self.noisy(2, 1, 9, 0)["decision"], "inconclusive")
+        few = self.noisy(2, 2, 5, 4)
+        self.assertEqual(few["decision"], "inconclusive")
+        self.assertGreater(few["gain_noise_half_width"], 5)
+        many = self.noisy(20, 10, 5, 4)
+        self.assertEqual(many["decision"], "eligible")
+        # A true gain smaller than one draw's SD must still be provable.
+        self.assertEqual(self.noisy(20, 10, 3, 4)["decision"], "eligible")
+        self.assertGreater(self.noisy(20, 10, 3, 4)["observed_baseline_noise"], 3)
+        self.assertEqual(self.noisy(20, 10, 1.1, 4)["decision"], "inconclusive")
+
+    def test_stochastic_guardrail_blocks_real_case_loss_and_reports_unclear_one(self):
+        self.spec["guardrails"] = [{"metric": "latency", "direction": "lower", "tolerance": 1}]
+        lossy = lambda size: self.noisy(20, 10, 5, 2, lambda case: size if case == "c0" else 0)
+        self.assertEqual(lossy(0)["guardrail_watch"], [])
+        unclear = lossy(2)
+        self.assertEqual((unclear["decision"], [row["case"] for row in unclear["guardrail_watch"]]), ("eligible", ["c0"]))
+        blocked = lossy(9)
+        self.assertEqual(blocked["decision"], "inconclusive")
+        self.assertIn("c0", blocked["reasons"][0])
 
 
 if __name__ == "__main__":
