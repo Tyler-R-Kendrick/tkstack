@@ -558,11 +558,11 @@
       "inputs": {
         ".constrain/config.json": {
           "mode": "100644",
-          "oid": "71124b267225577a22a89baca052d87ac126b1e9"
+          "oid": "5caae818ff6dae106a039a46570c10526969fe56"
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "402d3883f8fd91978bdfa1066804e4520a8f0902"
+          "oid": "d933cedb7bd83472d725b42d24869f74c13e3a58"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -643,7 +643,7 @@
         },
         "tests/test_experiment_integration.py": {
           "mode": "100644",
-          "oid": "783e904f9403d4e1505c78a50cefbfe7f573e1b2"
+          "oid": "97b7c631275f0a64d409e241e44c498e178def82"
         },
         "tests/test_experiment_integrity.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Checked the duplicate-path and Cosmic Ray fixtures against an unlisted duplicate and an outdated engine version. Both faults failed and the restored checks passed. The documentation review process is unchanged."
+      "reason": "Test consolidation only; no documented behavior changed"
     },
     "execution": {
       "docs": {
