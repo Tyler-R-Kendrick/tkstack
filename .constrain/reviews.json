@@ -94,7 +94,7 @@
   },
   "tests/test_experiment_evaluate.py": {
     "risk": "An ineligible, incomplete, substituted or regressing result could be promoted as an improvement.",
-    "oracle": "Provenance, receipts and noisy paired measurements must give the correct eligibility. A real gain must become provable with more trials, small noisy samples must stay inconclusive, and a real single-case loss must block while an unclear one is listed.",
+    "oracle": "Provenance, receipts and noisy paired measurements must give the correct eligibility. A real gain must become provable with more trials, small noisy samples stay inconclusive, and a real single-case loss blocks while an unclear one is listed.",
     "kinds": [
       "contract"
     ],
@@ -142,14 +142,14 @@
     "overlap": "Exercises the separate-worktree handoff boundary; promotion and controller tests validate the private ref and retained decision."
   },
   "tests/test_experiment_integration.py": {
-    "sha256": "b6f775edf556944b719c7214ee0b8a9ede32c773d0d119946a6e15da0a76dd12",
+    "sha256": "df9acf31f2ff9a190c6c133b3ec4082e4482a139f8086b82cc8af452fd0b910e",
     "risk": "Stale evidence, invalid confirmation, changed evaluator inputs or interrupted promotion could advance the wrong candidate.",
-    "oracle": "CLI, Git and SQLite fixtures exercise feedback, regrading, confirmation, crash recovery, same-tree source provenance and tamper rejection against retained decisions and refs. Current-agent-only and harness-boundary failures stay distinct. Alternate evaluation harness requests must fail before initialization. The compiled skill must register and compare a host-written arm.",
+    "oracle": "CLI, Git and SQLite fixtures check feedback, regrading, confirmation, recovery, provenance and tampering against retained decisions and refs. A finalist that failed its holdout must stay barred, and each promotion must use fresh holdouts. Alternate harness requests fail before initialization. The compiled skill compares a host-written arm.",
     "kinds": [
       "contract",
       "functional"
     ],
-    "overlap": "Covers public controller integration; component evaluation and Git lifecycle tests cover narrower invariants."
+    "overlap": "Covers public controller integration; component tests cover narrower invariants."
   },
   "tests/test_experiment_integrity.py": {
     "sha256": "a97f5d7909b5b88c2da35e7dd90aa80d781bec4dffa63b127be2b7df07a27ecd",

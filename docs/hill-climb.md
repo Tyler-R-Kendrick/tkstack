@@ -158,5 +158,7 @@ The ledger can enforce one claim for each frozen selection assignment when
 the controller supplies the candidate tree, case and repetition identity.
 Nondeterministic comparisons require repeated baseline observations for every
 case and a positive declared noise floor. A gain must clear its pooled repeat
-noise and its case-level interval, so added trials can establish a real gain. Regrading binds submitted source and
+noise and its case-level interval, so added trials can establish a real gain. A
+`per_round` holdout reserve supports several confirmed promotions under one
+contract. Regrading binds submitted source and
 case bytes separately from grading receipts, which may legitimately change.

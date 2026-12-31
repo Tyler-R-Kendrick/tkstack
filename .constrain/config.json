@@ -21,6 +21,11 @@
       },
       {
         "rule": "tests.constant-oracle",
+        "path": "tests/test_experiment_integration.py:ExperimentIntegrationTests.test_reserve_supports_reopen_and_repeated_promotion",
+        "reason": "assert_call_fails executes the controller and asserts its nonzero exit; this test also checks the relevant state or diagnostic."
+      },
+      {
+        "rule": "tests.constant-oracle",
         "path": "tests/test_experiment_integration.py:ExperimentIntegrationTests.test_confirmation_cases_must_be_disjoint",
         "reason": "assert_call_fails executes the controller and asserts its nonzero exit; this test also checks the relevant state or diagnostic."
       },
