@@ -20,24 +20,33 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 SCRIPTS = "skills/hill-climb/scripts"
-sys.path.insert(0, str(REPO / SCRIPTS))
-import experiment_evaluate  # noqa: E402
-import experiment_search  # noqa: E402
 
 DIGEST = "a" * 64
 SIDES = {"baseline": {"commit": "1" * 40, "tree": "2" * 40}, "candidate": {"commit": "3" * 40, "tree": "4" * 40}}
 RULES = {}
 
 
+def load(directory):
+    """Import one revision's rule and planner without disturbing the other revision."""
+    names = ("experiment_evaluate", "experiment_search")
+    saved = {name: sys.modules.pop(name) for name in names if name in sys.modules}
+    loaded = {}
+    for name in names:
+        if (Path(directory) / f"{name}.py").is_file():
+            spec = importlib.util.spec_from_file_location(name, Path(directory) / f"{name}.py")
+            loaded[name] = sys.modules[name] = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(loaded[name])
+    for name in names:
+        sys.modules.pop(name, None)
+    sys.modules.update(saved)
+    loaded["experiment_evaluate"]._checked_artifacts = lambda row, root: {"x": DIGEST}
+    return loaded["experiment_evaluate"].compare, loaded.get("experiment_search")
+
+
 def rules(control):
-    """Load the current comparison and the control revision's comparison."""
+    """The comparison and planner of the control revision and of the working tree."""
     if not RULES:
-        spec = importlib.util.spec_from_file_location("control_evaluate", Path(control) / "experiment_evaluate.py")
-        old = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(old)
-        for module in (old, experiment_evaluate):
-            module._checked_artifacts = lambda row, root: {"x": DIGEST}
-        RULES.update(control=old.compare, current=experiment_evaluate.compare)
+        RULES.update(control=load(control), current=load(REPO / SCRIPTS))
     return RULES
 
 
@@ -56,58 +65,92 @@ def row(side, key, **metrics):
             "status": "completed", "gates": {"g": True}, "metrics": metrics, "work_count": 1, "artifacts": []}
 
 
+def scheduled(search, evaluation, spec):
+    """Apply the revision's own default looks and retests, as its init action does."""
+    fill = getattr(search, "with_schedule", lambda value: value)
+    full = fill(evaluation)
+    return full, {**spec, **{key: full[key] for key in ("looks", "guardrail_retests") if key in full}}
+
+
+def search(module, compare, evaluation, spec, draw, names, budget=float("inf")):
+    """Run one planned round. Return trials used, and the accepted arm or None."""
+    baseline, arms, used = {}, {arm: {} for arm in names}, 0
+    while True:
+        step = module.plan(evaluation, baseline, arms)
+        if not step["trials"]:
+            break
+        used += len(step["trials"])
+        if used > budget:
+            return used, None
+        for trial in step["trials"]:
+            key, arm = (trial["case"], trial["rep"]), trial.get("arm")
+            (arms[arm] if arm else baseline)[key] = draw(arm, key)
+    limit = step.get("look", evaluation["repetitions"])
+    for arm in step["ready"]:
+        extra = [key for key in arms[arm] if key[1] >= evaluation["repetitions"]]
+        keys = [key for key in arms[arm] if key[1] < limit] + extra
+        result = compare(spec, [baseline[key] for key in keys], [arms[arm][key] for key in keys], ".")
+        if result["decision"] == "eligible":
+            return used, arm
+    return used, None
+
+
 def accept(job):
-    """Acceptance rate for one true effect, or for one regressing case under a guardrail."""
-    control, rule, cases, reps, gain, noise, loss, runs, seed = job
-    compare, rng, hits = rules(control)[rule], random.Random(seed), 0
-    names, keys, _, spec = design(cases, reps)
-    if loss is not None:
-        spec["guardrails"] = [{"metric": "g", "direction": "higher", "tolerance": 0.5}]
+    """Share of runs that accept one arm, and mean trials, for a known gain and one-case guardrail loss."""
+    control, rule, planned, cases, reps, gain, noise, loss, runs, seed = job
+    compare, module = rules(control)[rule]
+    rng, hits, spent = random.Random(seed), 0, 0
+    guards = {} if loss is None else {"guardrails": [{"metric": "g", "direction": "higher", "tolerance": 0.5}]}
+    names, keys, evaluation, spec = design(cases, reps, **guards)
+    if planned:
+        evaluation, spec = scheduled(module, evaluation, spec)
     for _ in range(runs):
-        shift = {case: gain + rng.gauss(0, 0.5) for case in names}
-        before = [row("baseline", key, m=rng.gauss(0, noise), g=rng.gauss(0, 0.4)) for key in keys]
-        after = [row("candidate", key, m=shift[key[0]] + rng.gauss(0, noise),
-                     g=rng.gauss(0, 0.4) - (loss or 0) * (key[0] == "c0")) for key in keys]
-        hits += compare(spec, before, after, ".")["decision"] == "eligible"
-    return hits / runs
+        # Center the case effects so that the tested gain is exact on these cases.
+        shift = [rng.gauss(0, 0.5) for _ in names]
+        shift = {case: gain + value - statistics.mean(shift) for case, value in zip(names, shift)}
+
+        def draw(arm, key):
+            hurt = (loss or 0) * (key[0] == "c0") if arm else 0
+            return row("candidate" if arm else "baseline", key, m=(shift[key[0]] if arm else 0) + rng.gauss(0, noise),
+                       g=rng.gauss(0, 0.4) - hurt)
+
+        if planned:
+            used, arm = search(module, compare, evaluation, spec, draw, ["a"])
+            hits, spent = hits + (arm is not None), spent + used
+        else:
+            hits += compare(spec, [draw(None, key) for key in keys], [draw("a", key) for key in keys], ".")["decision"] == "eligible"
+            spent += 2 * len(keys)
+    return hits / runs, spent / runs
 
 
 def climb(job):
     """Spend one trial budget on rounds of competing arms. Return the true gain reached."""
-    control, rule, race, cases, reps, count, noise, good, budget, seed = job
-    compare, rng = rules(control)[rule], random.Random(seed)
-    names, keys, evaluation, spec = design(cases, reps)
-    level, total, used, wins, harmful = dict.fromkeys(names, 0.0), 0.0, 0, 0, 0
+    control, rule, guarded, cases, reps, count, noise, good, budget, seed = job
+    compare, module = rules(control)[rule]
+    rng = random.Random(seed)
+    guards = {"guardrails": [{"metric": "g", "direction": "higher", "tolerance": 0.5}]} if guarded else {}
+    names, _, evaluation, spec = design(cases, reps, **guards)
+    evaluation, spec = scheduled(module, evaluation, spec)
+    level, total, used, wins, harmful, losses = dict.fromkeys(names, 0.0), 0.0, 0, 0, 0, 0
     while True:
         effect = {f"a{index}": rng.uniform(1.5, 5) if rng.random() < good else min(0, rng.gauss(-1, 1.5))
                   for index in range(count)}
         shift = {arm: {case: value + rng.gauss(0, 0.5) for case in names} for arm, value in effect.items()}
-        baseline, arms = {}, {arm: {} for arm in effect}
-        while True:
-            if race:
-                step = experiment_search.plan(evaluation, baseline, arms)
-                trials, ready = step["trials"], step["ready"]
-            else:
-                ready = list(effect)
-                trials = [] if baseline else [
-                    {"side": "candidate" if arm else "baseline", "arm": arm, "case": case, "rep": rep}
-                    for arm in (None, *effect) for case, rep in keys]
-            if not trials:
-                break
-            if used + len(trials) > budget:
-                return total, wins, harmful
-            used += len(trials)
-            for trial in trials:
-                key, arm = (trial["case"], trial["rep"]), trial.get("arm")
-                if trial["side"] == "baseline":
-                    baseline[key] = row("baseline", key, m=level[key[0]] + rng.gauss(0, noise))
-                else:
-                    arms[arm][key] = row("candidate", key, m=level[key[0]] + shift[arm][key[0]] + rng.gauss(0, noise))
-        results = {arm: compare(spec, list(baseline.values()), list(arms[arm].values()), ".") for arm in ready}
-        eligible = [arm for arm in results if results[arm]["decision"] == "eligible"]
-        if eligible:
-            best = max(eligible, key=lambda arm: results[arm]["target"]["gain"])
+        # A quarter of the arms break one case by three times the tolerance.
+        broken = {arm: rng.choice(names) if guarded and rng.random() < 0.25 else None for arm in effect}
+
+        def draw(arm, key):
+            return row("candidate" if arm else "baseline", key,
+                       m=level[key[0]] + (shift[arm][key[0]] if arm else 0) + rng.gauss(0, noise),
+                       g=rng.gauss(0, 0.4) - (1.5 if arm and broken[arm] == key[0] else 0))
+
+        spent, best = search(module, compare, evaluation, spec, draw, list(effect), budget - used)
+        used += spent
+        if used > budget:
+            return total, wins, harmful, losses
+        if best:
             wins, harmful, total = wins + 1, harmful + (effect[best] <= 0), total + effect[best]
+            losses += broken[best] is not None
             level = {case: level[case] + shift[best][case] for case in names}
 
 
@@ -204,39 +247,39 @@ def main():
             if name.endswith((".py", ".json")):
                 (control / name).write_bytes(subprocess.check_output(
                     ["git", "-C", str(REPO), "show", f"{revision}:{SCRIPTS}/{name}"]))
-        depth = [pool.submit(recursion, control, False), pool.submit(recursion, REPO / SCRIPTS, True)]
+        depth = [pool.submit(recursion, control, (control / "experiment_search.py").is_file()), pool.submit(recursion, REPO / SCRIPTS, True)]
 
-        shapes = [(cases, reps, noise) for noise in (1, 4) for cases, reps in ((5, 2), (20, 3), (20, 10), (60, 5))]
-        cells = [(shape, gain, rule) for shape in shapes for gain in (0, 1, 2, 3, 5) for rule in ("control", "current")]
-        rates = pool.map(accept, [(control, rule, *shape[:2], gain, shape[2], None, args.runs, args.seed + index)
+        shapes = [(cases, reps, noise) for noise in (1, 4) for cases, reps in ((5, 3), (20, 3), (20, 10), (60, 5))]
+        cells = [(shape, gain, rule) for shape in shapes for gain in (1, 2, 3, 5) for rule in ("control", "current")]
+        rates = pool.map(accept, [(control, rule, True, *shape[:2], gain, shape[2], None, args.runs, args.seed + index)
                                   for index, (shape, gain, rule) in enumerate(cells)])
         report["acceptance_min_gain_1"] = [
-            {"cases": shape[0], "reps": shape[1], "noise_sd": shape[2], "true_gain": gain, "rule": rule, "accepted": rate}
-            for (shape, gain, rule), rate in zip(cells, rates)]
+            {"cases": shape[0], "reps": shape[1], "noise_sd": shape[2], "true_gain": gain, "rule": rule,
+             "accepted": round(rate, 4), "trials": round(trials, 1)}
+            for (shape, gain, rule), (rate, trials) in zip(cells, rates)]
 
-        cells = [(shape, loss, rule) for shape in ((5, 3), (20, 3), (60, 5)) for loss in (0, 1, 3)
+        cells = [(shape, loss, rule) for shape in ((5, 3), (20, 3), (60, 5)) for loss in (0, 0.75, 1, 1.5)
                  for rule in ("control", "current")]
-        rates = pool.map(accept, [(control, rule, *shape, 5, 0.2, loss, args.runs, args.seed + index)
+        rates = pool.map(accept, [(control, rule, True, *shape, 5, 0.2, loss, args.runs, args.seed + index)
                                   for index, (shape, loss, rule) in enumerate(cells)])
         report["guardrail_tolerance_0.5_sd_0.4"] = [
-            {"cases": shape[0], "reps": shape[1], "one_case_loss": loss, "rule": rule, "blocked": round(1 - rate, 4)}
-            for (shape, loss, rule), rate in zip(cells, rates)]
+            {"cases": shape[0], "reps": shape[1], "one_case_loss": loss, "rule": rule, "blocked": round(1 - rate, 4),
+             "trials": round(trials, 1)} for (shape, loss, rule), (rate, trials) in zip(cells, rates)]
 
-        policies = (("control rule, full trials", "control", False), ("current rule, full trials", "current", False),
-                    ("current rule, planned trials", "current", True))
         report["climb_4000_trials"] = []
-        for good in (0.25, 0.0):
-            for cases, reps, count, noise in ((12, 4, 4, 1), (12, 4, 4, 3), (20, 3, 8, 3), (30, 5, 8, 6)):
-                for label, rule, race in policies:
-                    rows = list(pool.map(climb, [(control, rule, race, cases, reps, count, noise, good, 4000,
-                                                  args.seed + index) for index in range(args.climbs)], chunksize=4))
+        for guarded, good in ((False, 0.25), (True, 0.25), (False, 0.0)):
+            for cases, reps, count, noise in ((12, 4, 4, 1), (12, 4, 4, 3), (20, 3, 8, 3), (30, 5, 8, 6), (15, 10, 4, 3)):
+                for rule in ("control", "current"):
+                    rows = list(pool.map(climb, [(control, rule, guarded, cases, reps, count, noise, good, 4000,
+                                                  args.seed + index) for index in range(args.climbs)], chunksize=2))
                     gains = [item[0] for item in rows]
                     report["climb_4000_trials"].append({
-                        "useful_arm_share": good, "cases": cases, "reps": reps, "arms": count, "noise_sd": noise,
-                        "policy": label, "true_gain": round(statistics.mean(gains), 2),
+                        "useful_arm_share": good, "guardrail": guarded, "cases": cases, "reps": reps, "arms": count,
+                        "noise_sd": noise, "rule": rule, "true_gain": round(statistics.mean(gains), 2),
                         "ci95": round(1.96 * statistics.stdev(gains) / len(gains) ** 0.5, 2),
-                        "promotions": sum(item[1] for item in rows), "harmful_promotions": sum(item[2] for item in rows)})
-        report["recursion"] = {"control": depth[0].result(), "current_with_reserve": depth[1].result()}
+                        "promotions": sum(item[1] for item in rows), "harmful_promotions": sum(item[2] for item in rows),
+                        "broken_case_promotions": sum(item[3] for item in rows)})
+        report["recursion"] = {"control": depth[0].result(), "current": depth[1].result()}
     print(json.dumps(report, indent=1))
 
 

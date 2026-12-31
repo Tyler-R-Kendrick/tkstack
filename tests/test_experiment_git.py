@@ -48,6 +48,18 @@ class GitExperimentTests(unittest.TestCase):
         candidate = self.experiment.freeze("trial", arm, ["feature.txt"], "candidate")
         return worktree, candidate
 
+    def interrupt_retirement(self, step, candidate, *command):
+        """Stop a retirement right after the named step has taken effect."""
+        original = getattr(self.experiment, step)
+        def interrupted(*args, **kwargs):
+            result = original(*args, **kwargs)
+            if args[:len(command)] == command:
+                raise RuntimeError("simulated interruption")
+            return result
+        with patch.object(self.experiment, step, side_effect=interrupted):
+            with self.assertRaisesRegex(RuntimeError, "simulated"):
+                self.experiment.retire("trial", "one", candidate["commit"], archive=True)
+
     def test_source_is_unmodified_and_arm_commits_are_immutable(self):
         (self.source / "outside.txt").write_text("local user work\n")
         path, result = self.candidate("one", "first\n")
@@ -123,13 +135,7 @@ class GitExperimentTests(unittest.TestCase):
 
     def test_retire_resumes_after_archive_published(self):
         path, candidate = self.candidate("one", "one\n")
-        original = self.experiment._archive
-        def interrupted(*args, **kwargs):
-            original(*args, **kwargs)
-            raise RuntimeError("simulated interruption after archive")
-        with patch.object(self.experiment, "_archive", side_effect=interrupted):
-            with self.assertRaisesRegex(RuntimeError, "simulated"):
-                self.experiment.retire("trial", "one", candidate["commit"], archive=True)
+        self.interrupt_retirement("_archive", candidate)
         self.assertTrue(path.exists())
         receipt = module.GitExperiment.open(self.root / "experiments").retire(
             "trial", "one", candidate["commit"], archive=True)
@@ -140,15 +146,7 @@ class GitExperimentTests(unittest.TestCase):
 
     def test_retire_resumes_after_worktree_removal(self):
         path, candidate = self.candidate("one", "one\n")
-        original = self.experiment._git
-        def interrupted(*args, **kwargs):
-            result = original(*args, **kwargs)
-            if args[:2] == ("worktree", "remove"):
-                raise RuntimeError("simulated interruption after removal")
-            return result
-        with patch.object(self.experiment, "_git", side_effect=interrupted):
-            with self.assertRaisesRegex(RuntimeError, "simulated"):
-                self.experiment.retire("trial", "one", candidate["commit"], archive=True)
+        self.interrupt_retirement("_git", candidate, "worktree", "remove")
         self.assertFalse(path.exists())
         receipt = module.GitExperiment.open(self.root / "experiments").retire(
             "trial", "one", candidate["commit"], archive=True)
@@ -156,15 +154,7 @@ class GitExperimentTests(unittest.TestCase):
 
     def test_resume_rejects_changed_ref_and_mismatched_intent(self):
         _, candidate = self.candidate("one", "one\n")
-        original = self.experiment._git
-        def interrupted(*args, **kwargs):
-            result = original(*args, **kwargs)
-            if args[:2] == ("worktree", "remove"):
-                raise RuntimeError("simulated interruption after removal")
-            return result
-        with patch.object(self.experiment, "_git", side_effect=interrupted):
-            with self.assertRaisesRegex(RuntimeError, "simulated"):
-                self.experiment.retire("trial", "one", candidate["commit"], archive=True)
+        self.interrupt_retirement("_git", candidate, "worktree", "remove")
         with self.assertRaises((ValueError, RuntimeError)):
             self.experiment.retire("trial", "one", candidate["commit"], archive=False)
         self.experiment._git("update-ref", "refs/heads/exp/trial/one", self.base,
@@ -176,13 +166,7 @@ class GitExperimentTests(unittest.TestCase):
 
     def test_resume_rejects_external_removal_before_removal_intent(self):
         path, candidate = self.candidate("one", "one\n")
-        original = self.experiment._archive
-        def interrupted(*args, **kwargs):
-            original(*args, **kwargs)
-            raise RuntimeError("simulated interruption after archive")
-        with patch.object(self.experiment, "_archive", side_effect=interrupted):
-            with self.assertRaisesRegex(RuntimeError, "simulated"):
-                self.experiment.retire("trial", "one", candidate["commit"], archive=True)
+        self.interrupt_retirement("_archive", candidate)
         self.experiment._git("worktree", "remove", path)
         with self.assertRaisesRegex(ValueError, "without a matching removal intent"):
             self.experiment.retire("trial", "one", candidate["commit"], archive=True)
@@ -191,15 +175,7 @@ class GitExperimentTests(unittest.TestCase):
 
     def test_resume_refuses_missing_ref(self):
         _, candidate = self.candidate("one", "one\n")
-        original = self.experiment._git
-        def interrupted(*args, **kwargs):
-            result = original(*args, **kwargs)
-            if args[:2] == ("worktree", "remove"):
-                raise RuntimeError("simulated interruption after removal")
-            return result
-        with patch.object(self.experiment, "_git", side_effect=interrupted):
-            with self.assertRaisesRegex(RuntimeError, "simulated"):
-                self.experiment.retire("trial", "one", candidate["commit"], archive=True)
+        self.interrupt_retirement("_git", candidate, "worktree", "remove")
         self.experiment._git("update-ref", "-d", "refs/heads/exp/trial/one", candidate["commit"])
         with self.assertRaisesRegex(ValueError, "ambiguous"):
             self.experiment.retire("trial", "one", candidate["commit"], archive=True)

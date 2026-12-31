@@ -5,6 +5,9 @@ known true effect and runs the real comparison, planner and controller. The
 control is the version before this change. Seeds from 9000 were not used while
 tuning. The [full record](2026-12-31-hill-climb-search.json) holds every cell.
 
+Run it from revision `72e990d`. The script has since moved to planned trials for
+both versions.
+
 ```sh
 python3 evals/hill-climb/search_benchmark.py --control a29fde9 --seed 9000 --climbs 60
 ```
@@ -49,7 +52,8 @@ Share of candidates blocked, with tolerance 0.5 and noise SD 0.4:
 
 The old rule caught moderate losses because it blocked most candidates,
 including harmless ones. The new rule can miss a moderate loss in one of many
-cases. It lists those cases in `guardrail_watch`.
+cases. It lists those cases in `guardrail_watch`. Fresh retests later
+[removed this trade-off](2026-12-31-hill-climb-looks.md).
 
 ## Repeated promotion
 

@@ -20,6 +20,10 @@ _helper = importlib.util.module_from_spec(_helper_spec)
 _helper_spec.loader.exec_module(_helper)
 
 
+# The complete evidence keeps this share of the 2.5% error. Early looks split the rest.
+FINAL_SHARE = 0.65
+
+
 def _text(value, name):
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{name} must be nonempty text")
@@ -114,7 +118,24 @@ def _validate_spec(spec):
         if _number(guard.get("tolerance"), "guardrail tolerance") < 0:
             raise ValueError("guardrail tolerance must be nonnegative")
         guard_names.add(name)
+    check_schedule(spec, expected)
     return expected
+
+
+def check_schedule(rule, expected):
+    """Validate the optional early looks and guardrail retests against complete assignments."""
+    looks, retests = rule.get("looks", []), rule.get("guardrail_retests", 0)
+    if not isinstance(looks, list) or any(type(look) is not int for look in looks):
+        raise ValueError("looks must be a list of repetition counts")
+    if type(retests) is not int or retests not in (0, *range(2, 101)):
+        raise ValueError("guardrail_retests must be 0 or between 2 and 100")
+    if not looks and not retests:
+        return
+    reps = {rep for _, rep in expected}
+    if rule["deterministic"] or looks != sorted(set(looks)) or any(not 2 <= look < len(reps) for look in looks):
+        raise ValueError("looks must increase from 2 to below the repetitions of a stochastic evaluation")
+    if expected != {(case, rep) for case, _ in expected for rep in range(len(reps))}:
+        raise ValueError("looks and retests need the same repetitions for every case")
 
 
 def _checked_artifacts(row, root):
@@ -218,10 +239,125 @@ def _repeat_noise(baseline, candidate, metric):
     return math.sqrt(variances[0]), math.sqrt(sum(variances)), df
 
 
+def _observed(spec, expected, rows):
+    """Assignments one decision covers: a preregistered look plus complete guardrail retests."""
+    keys = {(row.get("case"), row.get("rep")) for row in rows if isinstance(row, dict) and type(row.get("rep")) is int}
+    cases = {case for case, _ in expected}
+    planned = len(expected) // len(cases)
+    reached = max((rep for _, rep in keys if rep < planned), default=-1) + 1
+    look = reached if reached in spec.get("looks", []) else planned
+    retested = {case for case, rep in keys if case in cases and rep >= planned}
+    fresh = range(planned, planned + spec.get("guardrail_retests", 0))
+    return planned, {key for key in expected if key[1] < look} | {(case, rep) for case in retested for rep in fresh}
+
+
+def judge(rule, planned, before, after):
+    """Decide from validated rows. The planner and compare() share this one rule.
+
+    Rows with rep < planned are the look. Later repetitions are guardrail
+    retests. Splitting 2.5% over every look bounds the chance of ever accepting
+    a gain below min_gain, whichever look stops the search (union bound).
+    """
+    main = [{key: row for key, row in rows.items() if key[1] < planned} for rows in (before, after)]
+    baseline, candidate = main
+    cases = sorted({case for case, _ in baseline})
+    early = len(rule.get("looks", []))
+    final = not early or max(rep for _, rep in baseline) + 1 == planned
+    share = 1 if not early else FINAL_SHARE if final else (1 - FINAL_SHARE) / early
+    stretch = _helper.t_stretch
+    target = _helper.paired_metric(baseline, candidate, rule["metric"], rule["direction"])
+    if not rule["deterministic"] and target["independent_cases"] < 2:
+        return {"decision": "inconclusive", "target": target, "reasons": ["insufficient independent cases"]}
+    observed_noise = gain_noise = 0.0
+    if not rule["deterministic"]:
+        repeats = [sum(key[0] == case for key in baseline) for case in cases]
+        if rule["noise_floor"] <= 0 or min(repeats) < 2:
+            return {"decision": "inconclusive", "target": target,
+                    "reasons": ["stochastic comparison needs a positive noise floor and repeated baseline for every case"]}
+        observed_noise, draw_noise, df = _repeat_noise(baseline, candidate, rule["metric"])
+        # The gain is a mean of case means, so its repeat noise shrinks as
+        # evidence grows. A single-draw SD would reject any true gain below it.
+        gain_noise = (_helper.t_critical(df) * stretch(df, share) * draw_noise *
+                      math.sqrt(sum(1 / count for count in repeats)) / len(cases))
+    guards, watch, retest, retested, detectable = {}, [], [], [], {}
+    retests, family = rule.get("guardrail_retests", 0), len(cases) * len(rule.get("guardrails", []))
+    for guard in rule.get("guardrails", []):
+        name, tolerance = guard["metric"], guard["tolerance"]
+        measured = _helper.paired_metric(baseline, candidate, name, guard["direction"])
+        guards[name] = measured
+        sign = 1 if guard["direction"] == "higher" else -1
+
+        def change(case, rows=main):
+            return statistics.mean(sign * (rows[1][key]["metrics"][name] - rows[0][key]["metrics"][name])
+                                   for key in rows[0] if key[0] == case)
+
+        margin = 0.0
+        if not rule["deterministic"]:
+            _, draw_noise, df = _repeat_noise(baseline, candidate, name)
+        if retests:
+            # Suspicion is cheap: half the tolerance. New trials alone decide,
+            # so the draw that raised suspicion cannot also convict.
+            limit = max(tolerance, _helper.t_quantile(1 - 0.025 / family, df) * draw_noise / math.sqrt(retests))
+            reach = _helper.t_quantile(1 - 0.0125 * share, df) * draw_noise
+            detectable[name] = max(tolerance / 2 + reach / math.sqrt(min(repeats)), limit + reach / math.sqrt(retests))
+            fresh = [{key: row for key, row in rows.items() if key[1] >= planned} for rows in (before, after)]
+            for case in cases:
+                if all(sum(key[0] == case for key in rows) == retests for rows in fresh):
+                    shift = change(case, fresh)
+                    retested.append({"metric": name, "case": case, "change": shift, "limit": limit,
+                                     "passed": shift >= -limit})
+                elif change(case) < -tolerance / 2:
+                    retest.append(case)
+        else:
+            if not rule["deterministic"]:
+                # A case blocks when its change is beyond tolerance and family-wise
+                # (2.5%) distinguishable from no change. Smaller observed declines
+                # are reported in guardrail_watch. The aggregate bound still holds.
+                normal = statistics.NormalDist()
+                margin = (_helper.t_critical(df) * normal.inv_cdf(1 - 0.025 / len(cases)) / normal.inv_cdf(0.975)
+                          * draw_noise / math.sqrt(min(repeats)))
+            for case in cases:
+                shift = change(case)
+                if -margin <= shift < -tolerance:
+                    watch.append({"metric": name, "case": case, "change": shift})
+                if shift < -max(tolerance, margin):
+                    return {"decision": "reject" if rule["deterministic"] else "inconclusive",
+                            "target": target, "guardrails": guards,
+                            "reasons": [f"guardrail {name} regressed for case {case}"]}
+        if final and measured["gain"] < -tolerance:
+            return {"decision": "reject", "target": target, "guardrails": guards,
+                    "reasons": [f"guardrail {name} regressed"]}
+        width = (measured["paired_95_half_width"] or 0) * stretch(len(cases) - 1, share)
+        if measured["gain"] - width < -tolerance:
+            return {"decision": "inconclusive", "target": target, "guardrails": guards,
+                    "reasons": [f"guardrail {name} not established"]}
+    failed = [item for item in retested if not item["passed"]]
+    if failed:
+        return {"decision": "reject", "target": target, "guardrails": guards, "guardrail_retests": retested,
+                "reasons": [f"guardrail {item['metric']} regressed for case {item['case']} on fresh trials"
+                            for item in failed]}
+    if final and target["gain"] < rule["min_gain"]:
+        return {"decision": "reject", "target": target, "reasons": ["gain below meaningful improvement"]}
+    uncertainty = max((target["paired_95_half_width"] or 0) * stretch(len(cases) - 1, share), gain_noise)
+    if target["gain"] - uncertainty < rule["min_gain"] or target["gain"] <= rule["noise_floor"]:
+        return {"decision": "inconclusive", "target": target, "observed_baseline_noise": observed_noise,
+                "gain_noise_half_width": gain_noise,
+                "reasons": ["gain not established beyond uncertainty"]}
+    if retest:
+        return {"decision": "inconclusive", "target": target, "guardrails": guards, "retest": sorted(set(retest)),
+                "reasons": ["possible guardrail loss needs fresh trials for " + ", ".join(sorted(set(retest)))]}
+    return {"decision": "eligible", "target": target, "guardrails": guards, "reasons": [],
+            "guardrail_watch": watch, **({"guardrail_retests": retested, "guardrail_detectable_loss": detectable}
+                                         if retests else {}),
+            "observed_baseline_noise": observed_noise, "gain_noise_half_width": gain_noise,
+            "limitations": "Numeric eligibility only; semantic correctness, evaluator independence and holdout isolation require separate review."}
+
+
 def compare(spec, baseline_rows, candidate_rows, evidence_root):
     """Compare complete paired records against a frozen spec; no side effects."""
     expected = _validate_spec(spec)
     try:
+        planned, expected = _observed(spec, expected, candidate_rows)
         baseline = _rows(spec, baseline_rows, "baseline", expected, evidence_root)
         candidate = _rows(spec, candidate_rows, "candidate", expected, evidence_root)
     except (OSError, ValueError, TypeError, KeyError) as error:
@@ -233,63 +369,7 @@ def compare(spec, baseline_rows, candidate_rows, evidence_root):
         return {"decision": "reject", "reasons": ["candidate required gate failed"]}
     if any(baseline[key]["work_count"] != candidate[key]["work_count"] for key in expected):
         return {"decision": "inconclusive", "reasons": ["paired trials performed different amounts of work"]}
-    target = _helper.paired_metric(baseline, candidate, spec["metric"], spec["direction"])
-    if not spec["deterministic"] and target["independent_cases"] < 2:
-        return {"decision": "inconclusive", "target": target, "reasons": ["insufficient independent cases"]}
-    observed_noise = gain_noise = 0.0
-    cases = sorted({case for case, _ in expected})
-    if not spec["deterministic"]:
-        repeats = [sum(key[0] == case for key in expected) for case in cases]
-        if spec["noise_floor"] <= 0 or min(repeats) < 2:
-            return {"decision": "inconclusive", "target": target,
-                    "reasons": ["stochastic comparison needs a positive noise floor and repeated baseline for every case"]}
-        observed_noise, draw_noise, df = _repeat_noise(baseline, candidate, spec["metric"])
-        # The gain is a mean of case means, so its repeat noise shrinks as
-        # evidence grows. A single-draw SD would reject any true gain below it.
-        gain_noise = (_helper.t_critical(df) * draw_noise *
-                      math.sqrt(sum(1 / count for count in repeats)) / len(cases))
-    guards, watch = {}, []
-    for guard in spec.get("guardrails", []):
-        measured = _helper.paired_metric(baseline, candidate, guard["metric"], guard["direction"])
-        guards[guard["metric"]] = measured
-        sign = 1 if guard["direction"] == "higher" else -1
-        if spec["deterministic"]:
-            margin = 0.0
-        else:
-            # A case blocks when its change is beyond tolerance and family-wise
-            # (2.5%) distinguishable from no change. Smaller observed declines
-            # are reported in guardrail_watch. The aggregate bound still holds.
-            _, draw_noise, df = _repeat_noise(baseline, candidate, guard["metric"])
-            normal = statistics.NormalDist()
-            margin = (_helper.t_critical(df) * normal.inv_cdf(1 - 0.025 / len(cases)) / normal.inv_cdf(0.975)
-                      * draw_noise / math.sqrt(min(repeats)))
-        for case in cases:
-            changes = [sign * (candidate[key]["metrics"][guard["metric"]] - baseline[key]["metrics"][guard["metric"]])
-                       for key in expected if key[0] == case]
-            change = statistics.mean(changes)
-            if -margin <= change < -guard["tolerance"]:
-                watch.append({"metric": guard["metric"], "case": case, "change": change})
-            if change < -max(guard["tolerance"], margin):
-                return {"decision": "reject" if spec["deterministic"] else "inconclusive",
-                        "target": target, "guardrails": guards,
-                        "reasons": [f"guardrail {guard['metric']} regressed for case {case}"]}
-        if measured["gain"] < -guard["tolerance"]:
-            return {"decision": "reject", "target": target, "guardrails": guards,
-                    "reasons": [f"guardrail {guard['metric']} regressed"]}
-        if measured["gain"] - (measured["paired_95_half_width"] or 0) < -guard["tolerance"]:
-            return {"decision": "inconclusive", "target": target, "guardrails": guards,
-                    "reasons": [f"guardrail {guard['metric']} not established"]}
-    if target["gain"] < spec["min_gain"]:
-        return {"decision": "reject", "target": target, "reasons": ["gain below meaningful improvement"]}
-    uncertainty = max(target["paired_95_half_width"] or 0, gain_noise)
-    if target["gain"] - uncertainty < spec["min_gain"] or target["gain"] <= spec["noise_floor"]:
-        return {"decision": "inconclusive", "target": target, "observed_baseline_noise": observed_noise,
-                "gain_noise_half_width": gain_noise,
-                "reasons": ["gain not established beyond uncertainty"]}
-    return {"decision": "eligible", "target": target, "guardrails": guards, "reasons": [],
-            "guardrail_watch": watch,
-            "observed_baseline_noise": observed_noise, "gain_noise_half_width": gain_noise,
-            "limitations": "Numeric eligibility only; semantic correctness, evaluator independence and holdout isolation require separate review."}
+    return judge(spec, planned, baseline, candidate)
 
 
 def feedback_revision(feedback_id, observation, interpretation, counterexample, old_contract, new_contract, changes):
