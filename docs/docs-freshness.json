@@ -926,7 +926,7 @@
         },
         "docs/hill-climb.md": {
           "mode": "100644",
-          "oid": "3b3fb094997747e2abf1e1b5f3073b71fc7a5b6a"
+          "oid": "e72619a7dd851ab830f464a47b9d406b436d869b"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -1013,6 +1013,10 @@
         "evals/headroom/tasks.json": {
           "mode": "100644",
           "oid": "312a4290bbda874283b040c7df3e1a1e52af10e9"
+        },
+        "evals/hill-climb/search_benchmark.py": {
+          "mode": "100644",
+          "oid": "1fb2b5ec2fc310d919da7770f868abba038798f2"
         },
         "evals/hill-climb/tasks.json": {
           "mode": "100644",
@@ -1105,6 +1109,14 @@
         "evals/results/2026-11-18-mutation-test-value.md": {
           "mode": "100644",
           "oid": "3efc05db6cfccb15ad6725dddfcc8f1e244d46cc"
+        },
+        "evals/results/2026-12-31-hill-climb-search.json": {
+          "mode": "100644",
+          "oid": "c410ca89875d8fdb54ac2685a59a2b2259046388"
+        },
+        "evals/results/2026-12-31-hill-climb-search.md": {
+          "mode": "100644",
+          "oid": "9c027d4f12d6eab2e879f245e3919ec7e50b4620"
         },
         "evals/reusify/tasks.json": {
           "mode": "100644",
@@ -3208,7 +3220,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed for hill-climb next and history: updated docs/hill-climb.md; other mapped docs do not list its actions"
+      "reason": "Linked the known-truth hill-climb benchmark from docs/hill-climb.md; other mapped docs unaffected"
     }
   },
   "object_format": "sha1",
