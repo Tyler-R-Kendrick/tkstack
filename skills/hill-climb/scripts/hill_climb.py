@@ -2,6 +2,7 @@
 """Compare paired experiment receipts; never run, edit, or adopt a candidate."""
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -104,6 +105,35 @@ def t_critical(df):
              2.049, 2.046, 2.043]
     return (table[df - 1] if df <= 30 else 2.040 if df < 40 else
             2.022 if df < 60 else 2.001 if df < 120 else 1.980)
+
+
+@functools.lru_cache(maxsize=None)
+def t_quantile(probability, df):
+    """Upper Student t quantile from the finite series for integer df, rounded upward by bisection."""
+    df = min(df, 1000)  # Fewer degrees of freedom only widen an interval.
+
+    def cdf(value):
+        cosine = 1 / math.sqrt(1 + value * value / df)
+        sine = math.sqrt(1 - cosine * cosine)
+        term = total = cosine if df % 2 else 1.0
+        for step in range(3 if df % 2 else 2, df, 2):
+            term *= cosine * cosine * (step - 1) / step
+            total += term
+        area = 2 / math.pi * (math.acos(cosine) + (sine * total if df > 1 else 0)) if df % 2 else sine * total
+        return 0.5 + area / 2
+
+    low, high = 0.0, 1.0
+    while cdf(high) < probability:
+        high *= 2
+    for _ in range(50):
+        middle = (low + high) / 2
+        low, high = (middle, high) if cdf(middle) < probability else (low, middle)
+    return high
+
+
+def t_stretch(df, share):
+    """Factor that turns a 97.5% bound into one that errs with probability 0.025 * share."""
+    return 1.0 if share == 1 else t_quantile(1 - 0.025 * share, df) / t_quantile(0.975, df)
 
 
 def paired_metric(baseline, candidate, metric, direction):

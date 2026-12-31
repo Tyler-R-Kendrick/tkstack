@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "6111910e1fc6e09fb07122665a9fba0b846272a3"
+          "oid": "2735e82aca03fa58e085245b3887b9035ce888e4"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -623,7 +623,7 @@
         },
         "tests/test_experiment_evaluate.py": {
           "mode": "100644",
-          "oid": "26415a8f2fc644200e1971e978467fa722fc69e7"
+          "oid": "8251b8a5a7636c3c498cc02899e36f38a57f423d"
         },
         "tests/test_experiment_factory.py": {
           "mode": "100644",
@@ -635,7 +635,7 @@
         },
         "tests/test_experiment_git.py": {
           "mode": "100644",
-          "oid": "0361e86f6a12bf69e67349d3b89a30d2d29f9733"
+          "oid": "16e263d7f9890d1d9925c7338d4a5c5cbc20d577"
         },
         "tests/test_experiment_handoff.py": {
           "mode": "100644",
@@ -643,7 +643,7 @@
         },
         "tests/test_experiment_integration.py": {
           "mode": "100644",
-          "oid": "853c2e1997c60d707c62a362a984c674f919cd23"
+          "oid": "624e6379222ae6d5e874fe78702def013dfe9d86"
         },
         "tests/test_experiment_integrity.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Review wording only"
+      "reason": "No contract change in this area"
     },
     "execution": {
       "docs": {
@@ -926,7 +926,7 @@
         },
         "docs/hill-climb.md": {
           "mode": "100644",
-          "oid": "e72619a7dd851ab830f464a47b9d406b436d869b"
+          "oid": "ea3f82e19b6f14d2a0b60a07df72b99224150566"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -1016,7 +1016,7 @@
         },
         "evals/hill-climb/search_benchmark.py": {
           "mode": "100644",
-          "oid": "1fb2b5ec2fc310d919da7770f868abba038798f2"
+          "oid": "de5692e3781aed8401a24e81bcc0647f7f2163e2"
         },
         "evals/hill-climb/tasks.json": {
           "mode": "100644",
@@ -1110,13 +1110,21 @@
           "mode": "100644",
           "oid": "3efc05db6cfccb15ad6725dddfcc8f1e244d46cc"
         },
+        "evals/results/2026-12-31-hill-climb-looks.json": {
+          "mode": "100644",
+          "oid": "16e067b1eaa0970ebaeab840c7d2c9d0296c0d74"
+        },
+        "evals/results/2026-12-31-hill-climb-looks.md": {
+          "mode": "100644",
+          "oid": "1d831d231dd8a6bb60505089cea0cba22c4412c8"
+        },
         "evals/results/2026-12-31-hill-climb-search.json": {
           "mode": "100644",
           "oid": "c410ca89875d8fdb54ac2685a59a2b2259046388"
         },
         "evals/results/2026-12-31-hill-climb-search.md": {
           "mode": "100644",
-          "oid": "9c027d4f12d6eab2e879f245e3919ec7e50b4620"
+          "oid": "f2c48cb3b5668bb95cd603d5bfea3f0de074956d"
         },
         "evals/reusify/tasks.json": {
           "mode": "100644",
@@ -1472,7 +1480,7 @@
         },
         "skills/hill-climb/references/git-experiments.md": {
           "mode": "100644",
-          "oid": "c4252692fa87692a018bdb2d65f68d71c52f8b31"
+          "oid": "d0ecc4b3af328f1741e1b229d856443e3a368380"
         },
         "skills/hill-climb/references/git-handoff.md": {
           "mode": "100644",
@@ -1504,7 +1512,7 @@
         },
         "skills/hill-climb/scripts/experiment.py": {
           "mode": "100644",
-          "oid": "b6bf880a5bdee3654c217a829edfe5a17dce6fc1"
+          "oid": "163930787ea17bf242fa778af5e5c4048fe9cfdb"
         },
         "skills/hill-climb/scripts/experiment_agent_arm.py": {
           "mode": "100644",
@@ -1512,7 +1520,7 @@
         },
         "skills/hill-climb/scripts/experiment_evaluate.py": {
           "mode": "100644",
-          "oid": "80435d988604ebc468040e45ba0868ab5f7db54a"
+          "oid": "6a41f61337aa44433279b46c83de407f89101de5"
         },
         "skills/hill-climb/scripts/experiment_gepa.py": {
           "mode": "100644",
@@ -1536,7 +1544,7 @@
         },
         "skills/hill-climb/scripts/experiment_parallel.py": {
           "mode": "100644",
-          "oid": "c71dbe3228af8b98176e59e6dc2b41d9677d4120"
+          "oid": "b4d04de8911b8e5fcbe38c6207ac1d3785ad0243"
         },
         "skills/hill-climb/scripts/experiment_proposer.py": {
           "mode": "100644",
@@ -1552,11 +1560,11 @@
         },
         "skills/hill-climb/scripts/experiment_search.py": {
           "mode": "100644",
-          "oid": "3afaad64ea86251e14a1260d823615cf74bbdb5a"
+          "oid": "316135e8d2a3e643b0eeec896a6b833f3bad9d28"
         },
         "skills/hill-climb/scripts/hill_climb.py": {
           "mode": "100644",
-          "oid": "0a4374c452a0381d8e9612a1f90d03f4204edcb0"
+          "oid": "93a72c43ef5b03f2e5c79fff7236d7e2215b4efb"
         },
         "skills/hill-climb/scripts/json_contract.py": {
           "mode": "100644",
@@ -1592,7 +1600,7 @@
         },
         "skills/hill-climb/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "b52b1939b54bb43388c6b4c6c1b665540fda6e9b"
+          "oid": "43eb085d9e8fdb36f2beeddbc966cda660342d8a"
         },
         "skills/hill-climb/templates/plan.json": {
           "mode": "100644",
@@ -3220,7 +3228,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Linked the known-truth hill-climb benchmark from docs/hill-climb.md; other mapped docs unaffected"
+      "reason": "Documented early looks, guardrail retests and the new benchmark record"
     }
   },
   "object_format": "sha1",

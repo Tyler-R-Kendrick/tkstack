@@ -309,11 +309,36 @@ repeat noise of both sides over all trials. More cases or repetitions therefore
 make a real gain easier to establish. This assumes independent repetitions and
 does not replace a domain-specific uncertainty analysis.
 
-A stochastic guardrail blocks one case when its decline exceeds the tolerance
-and is larger than repeat noise explains across all guarded cases. A decline
-past the tolerance that noise could explain appears in `guardrail_watch`
-without blocking. Read that list, and add repetitions for a case that matters:
-a moderate loss in one of many cases can pass with few repetitions.
+### Stop early and retest
+
+`init` adds two fields to a stochastic evaluation unless you set them:
+
+| Field | Default | Effect |
+| --- | --- | --- |
+| `looks` | 2, 3, 5, 8, … below `repetitions` | Repetition counts at which a comparison may already accept a clear gain. `[]` turns this off. |
+| `guardrail_retests` | 10 with guardrails, else 0 | Fresh repetitions that decide a suspected guardrail loss. 0 turns this off. |
+
+**Why stopping early is safe.** A false win means accepting a gain below
+`min_gain`. The full comparison may err with probability 0.65 × 2.5%. The early
+looks share the other 0.35 × 2.5% equally. The chance that any of them errs is
+at most the sum, 2.5%, however the looks depend on each other. An early look can
+accept, or reject for a failed gate or retest. It never rejects for a weak gain.
+
+**Why retests are safe.** A case whose guardrail falls by more than half the
+tolerance is only suspected. It runs again on both sides, and those fresh trials
+alone decide it. The unlucky draw that raised suspicion cannot also convict, and
+a real loss cannot hide behind a lucky one. Fresh trials reject a loss beyond the
+tolerance and beyond what noise explains across all guarded cases (2.5%). A
+comparison that leaves out finished retests fails.
+
+`guardrail_detectable_loss` in the result is the size of loss in one case that
+these trials catch at least 97.5% of the time. Add repetitions or retests when it
+is larger than you can accept. All of this assumes independent, roughly normal
+repeats with one noise level per side.
+
+With `guardrail_retests` at 0, one case blocks when its decline exceeds both the
+tolerance and repeat noise. A decline that noise could explain appears in
+`guardrail_watch` without blocking. Confirmation always uses this simpler form.
 
 ### Search with fewer trials
 
@@ -326,11 +351,13 @@ Use `next` in place of a hand-written trial list:
    `next` without that arm.
 5. Read `history` before writing the next hypothesis.
 
-`next` measures an eighth of the assignments, then a quarter, a half, and all of
-them. After each step it keeps the leading half of the arms and drops any arm
-that failed a required gate or whose interval already excludes `min_gain`.
-Dropping an arm saves budget and proves nothing about it. Only a full set of
-trials can be compared, so planning does not loosen the decision.
+`next` starts with a small share of the assignments and grows it. After each step
+it keeps the leading half of the arms and drops any arm that failed a required
+gate or whose interval already excludes `min_gain`. At each look it applies the
+same rule as `compare`. It returns the leader when that is already eligible, asks
+for guardrail retests when one is suspected, and drops an arm that fails them.
+Dropping an arm for being behind proves nothing about it. If the leader fails,
+call `next` again without it.
 
 `history` lists each attempt with its hypothesis, gain, failed gates, best and
 worst selection cases, and holdout verdict. It never shows holdout cases or scores.

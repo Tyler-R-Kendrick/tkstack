@@ -94,12 +94,12 @@
   },
   "tests/test_experiment_evaluate.py": {
     "risk": "An ineligible, incomplete, substituted or regressing result could be promoted as an improvement.",
-    "oracle": "Provenance, receipts and noisy paired measurements must give the correct eligibility. A real gain must become provable with more trials, small noisy samples stay inconclusive, and a real single-case loss blocks while an unclear one is listed.",
+    "oracle": "Provenance, receipts and noisy paired measurements must give the correct eligibility. Small noisy samples stay inconclusive, a real case loss blocks, only a full registered look accepts early, and new trials decide.",
     "kinds": [
       "contract"
     ],
     "overlap": "Pure paired evaluation and regrade decisions; higher-layer tests exercise persisted controller receipts.",
-    "sha256": "864e4abe0e6fb9b6d793ae330226362d5dcd64e6e53be9b8a4e8a8532b95b78b"
+    "sha256": "49d9d28228ac0fb634d0f4458d70c5c2c468b5388b27d4b8f7262e48efa302c7"
   },
   "tests/test_experiment_factory.py": {
     "sha256": "2cc92b8b966c6af67000318cd8e9b0d70ea9fd1bbaa0a6abbcf62bc02a57c7b4",
@@ -129,7 +129,7 @@
       "functional"
     ],
     "overlap": "Exercises Git ownership and lifecycle; controller tests separately cover decisions and evidence.",
-    "sha256": "03cd1e80a6455a3cf018c97aa8cfe49fa2f6c3b14491fdb0b8c71177f2ff2b47"
+    "sha256": "6639d15b0287b47ae31221d7bf0e373792b94a514e0f47f2ec40c8b562eda3a1"
   },
   "tests/test_experiment_handoff.py": {
     "sha256": "a71c52d360ab34898c85c69690f053c9c8666f3d6648f4966a70f908161c7bc3",
@@ -142,9 +142,9 @@
     "overlap": "Exercises the separate-worktree handoff boundary; promotion and controller tests validate the private ref and retained decision."
   },
   "tests/test_experiment_integration.py": {
-    "sha256": "605edbb01ff5413f527d9830c8deecee20dc98f66bd480f6ecc76d2eccaad5a4",
+    "sha256": "27db051f078e3f91dc5a174b35b15796f032854cb8cb6a7145988f1ce0c2bc20",
     "risk": "Stale evidence, invalid confirmation, changed evaluator inputs or interrupted promotion could advance the wrong candidate.",
-    "oracle": "CLI, Git and SQLite fixtures check feedback, regrading, confirmation, recovery, provenance and tampering against retained decisions and refs. Planned search drops weak arms at the exact trial count, bars a failed finalist and hides fresh holdouts. Alternate harness requests fail before initialization. The compiled skill compares a host arm.",
+    "oracle": "CLI, Git and SQLite fixtures check feedback, regrading, confirmation, recovery, provenance and tampering against retained decisions and refs. Planned search drops weak arms at the exact trial count, bars a failed finalist and hides fresh holdouts. Search cannot hide retests. Alternate harness requests fail before initialization. The compiled skill compares a host arm.",
     "kinds": [
       "contract",
       "functional"

@@ -51,7 +51,7 @@ def digest(path):
 def check_evaluation_fields(evaluation):
     allowed = {"case", "cases", "repetitions", "required_gates", "candidate_only_gates",
                "required_qualitative", "metric", "direction", "min_gain", "noise_floor",
-               "deterministic", "guardrails"}
+               "deterministic", "guardrails", "looks", "guardrail_retests"}
     if not isinstance(evaluation, dict) or set(evaluation) - allowed:
         raise ValueError("unknown or reserved evaluation fields")
 
@@ -508,13 +508,18 @@ def approved_identity(root, config, git, arm):
     return identity
 
 
+def repetition_limit(assignments):
+    """Planned repetitions plus the guardrail retests that only selection has."""
+    return assignments["repetitions"] + assignments.get("guardrail_retests", 0)
+
+
 def evaluation_spec(config, baseline, candidate, split="selection", confirmation=None):
     evaluation = config["evaluation"]
     check_evaluation_fields(evaluation)
     assignments = evaluation if split == "selection" else confirmation or config["confirmation"]
     return {
         **{key: value for key, value in evaluation.items()
-           if key not in ("cases", "repetitions")},
+           if key not in ("cases", "repetitions", *(() if split == "selection" else ("looks", "guardrail_retests")))},
         "version": 1,
         "contract": config["contract"]["sha256"],
         "evaluator": config["evaluator"]["sha256"],
@@ -556,7 +561,8 @@ def initialize(request, root):
     repetitions = evaluation.get("repetitions")
     if type(repetitions) is not int or not 1 <= repetitions <= 100:
         raise ValueError("repetitions must be between 1 and 100")
-    evaluation = dict(evaluation)
+    from experiment_search import with_schedule
+    evaluation = dict(with_schedule(evaluation))
     if "case" in evaluation:
         if "cases" in evaluation:
             raise ValueError("choose case or cases, not both")
@@ -722,6 +728,11 @@ def compare_runs(root, config, git, arm, baseline_keys, candidate_keys, split="s
     spec = evaluation_spec(config, baseline, candidate, split,
                            confirmation_round(root, config, selection_path(root, git, config))
                            if split == "confirmation" else None)
+    if split == "selection" and config["evaluation"].get("guardrail_retests"):
+        from experiment_search import omitted_retests
+        omitted = omitted_retests(sys.modules[__name__], root, config, git, baseline, candidate, candidate_keys)
+        if omitted:
+            raise ValueError("comparison leaves out finished guardrail retests for " + ", ".join(omitted))
     before = rows_for(root, config, baseline_keys, "baseline", baseline, split)
     after = rows_for(root, config, candidate_keys, "candidate", candidate, split)
     result = compare(spec, before, after, root / "evidence")
@@ -852,7 +863,7 @@ def run(request, root, config, git, ledger):
     rep = request["rep"]
     if side not in ("baseline", "candidate"):
         raise ValueError("side must be baseline or candidate")
-    if type(rep) is not int or not 0 <= rep < assignments["repetitions"]:
+    if type(rep) is not int or not 0 <= rep < repetition_limit(assignments):
         raise ValueError("rep outside the frozen assignment")
     cases = assignments["cases"]
     case = request.get("case", cases[0] if len(cases) == 1 else None)
@@ -1520,6 +1531,9 @@ def execute_locked(request, root):
         # Preserve the comparison rules unless a new one is explicitly supplied.
         updated["evaluation"] = dict(request.get("evaluation", config["evaluation"]))
         check_evaluation_fields(updated["evaluation"])
+        if "evaluation" in request:
+            from experiment_search import with_schedule
+            updated["evaluation"] = dict(with_schedule(updated["evaluation"]))
         if "case" in updated["evaluation"]:
             if "cases" in updated["evaluation"]:
                 raise ValueError("choose case or cases, not both")
@@ -1562,7 +1576,7 @@ def execute_locked(request, root):
         old_command_hash = target_digest(config["registry"], config["executable"],
                                          config.get("evaluator_dependencies", []), config.get("backend"))
         score_fields = ("metric", "direction", "min_gain", "noise_floor", "deterministic",
-                        "guardrails", "required_qualitative")
+                        "guardrails", "required_qualitative", "looks", "guardrail_retests")
         scores_changed = (updated["contract"]["sha256"] != config["contract"]["sha256"] or
                           updated["evaluator"]["sha256"] != config["evaluator"]["sha256"] or
                           command_hash != old_command_hash or

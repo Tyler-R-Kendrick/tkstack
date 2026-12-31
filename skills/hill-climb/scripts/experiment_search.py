@@ -9,15 +9,28 @@ import json
 import math
 import statistics
 
-from experiment_evaluate import _helper
+from experiment_evaluate import _helper, judge
 
-RUNGS = (0.125, 0.25, 0.5, 1.0)
+RUNGS = (1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2)
 
 
-def rung_sizes(assignments):
-    """Cumulative trial counts per arm. The first rung covers at least four pairs."""
-    total = len(assignments)
-    return sorted({min(total, max(4, math.ceil(total * share))) for share in RUNGS})
+def with_schedule(evaluation):
+    """Fill in the early looks and guardrail retests that a stochastic evaluation omitted."""
+    if evaluation.get("deterministic") is not False or type(evaluation.get("repetitions")) is not int:
+        return evaluation
+    looks, following = [], (2, 3)
+    while following[0] < evaluation["repetitions"]:
+        looks.append(following[0])
+        following = following[1], sum(following)
+    return {"looks": looks, "guardrail_retests": 10 if evaluation.get("guardrails") else 0, **evaluation}
+
+
+def rung_sizes(evaluation, total):
+    """Cumulative trial counts per arm: small shares first, then every look, then all trials."""
+    cases, looks = len(evaluation["cases"]), evaluation.get("looks", [])
+    shares = {max(4, math.ceil(total * share)) for share in RUNGS}
+    return sorted({size for size in shares if size < (cases if looks else total)}
+                  | {cases * look for look in looks} | {total})
 
 
 def standing(evaluation, baseline, rows, keys):
@@ -34,47 +47,73 @@ def standing(evaluation, baseline, rows, keys):
             "half_width": measured["paired_95_half_width"]}
 
 
+def _retested(evaluation, cases, *sides):
+    """Cases with every guardrail retest measured on each side."""
+    fresh = range(evaluation["repetitions"], evaluation["repetitions"] + evaluation.get("guardrail_retests", 0))
+    return [case for case in cases if fresh and all((case, rep) in rows for rows in sides for rep in fresh)]
+
+
 def plan(evaluation, baseline, arms):
     """Return the next paired trials, dropped arms, and arms ready to compare.
 
     Rows map (case, rep) to a completed measurement. Successive halving compares
     arms on identical assignments. An arm is also dropped when its interval
     already excludes the minimum gain. Dropping never makes an arm eligible.
+    At each look the shared decision rule may accept the leader early or ask for
+    fresh trials of cases with a possible guardrail loss.
     """
-    keys = [(case, rep) for rep in range(evaluation["repetitions"]) for case in evaluation["cases"]]
-    sizes = rung_sizes(keys)
+    repetitions, cases = evaluation["repetitions"], evaluation["cases"]
+    keys = [(case, rep) for rep in range(repetitions) for case in cases]
+    fresh = range(repetitions, repetitions + evaluation.get("guardrail_retests", 0))
+    looks = {len(cases) * look: look for look in (*evaluation.get("looks", []), repetitions)}
     alive, dropped = sorted(arms), {}
-    for index, size in enumerate(sizes):
-        block = keys[:size]
-        waiting = [{"side": "baseline", "case": case, "rep": rep}
-                   for case, rep in block if (case, rep) not in baseline]
-        waiting += [{"side": "candidate", "arm": arm, "case": case, "rep": rep}
-                    for arm in alive for case, rep in block if (case, rep) not in arms[arm]]
-        scores = {}
+
+    def missing(block, names):
+        return ([{"side": "baseline", "case": case, "rep": rep} for case, rep in block if (case, rep) not in baseline]
+                + [{"side": "candidate", "arm": arm, "case": case, "rep": rep}
+                   for arm in names for case, rep in block if (case, rep) not in arms[arm]])
+
+    def answer(trials=(), ready=(), look=repetitions):
+        return {"trials": list(trials), "alive": alive, "dropped": dropped, "ready": list(ready), "look": look}
+
+    def drop(arm, reason, **facts):
+        dropped[arm] = {"reason": reason, "rung": index, **facts}
+        alive.remove(arm)
+
+    for index, size in enumerate(rung_sizes(evaluation, len(keys))):
+        block, scores = keys[:size], {}
         for arm in list(alive):
-            score = standing(evaluation, baseline, arms[arm], block)
-            if score["failed"]:
-                dropped[arm] = {"reason": "required gate failed", "rung": index, **score}
-                alive.remove(arm)
-            scores[arm] = score
-        waiting = [trial for trial in waiting if trial.get("arm") not in dropped]
+            scores[arm] = standing(evaluation, baseline, arms[arm], block)
+            if scores[arm]["failed"]:
+                drop(arm, "required gate failed", **scores[arm])
+        waiting = missing(block, alive) if alive else []
         if waiting:
-            return {"trials": waiting if alive else [], "alive": alive, "dropped": dropped, "ready": []}
+            return answer(waiting)
         for arm in list(alive):
             score = scores[arm]
             if score["half_width"] is not None and score["gain"] + score["half_width"] < evaluation["min_gain"]:
-                dropped[arm] = {"reason": "interval excludes the minimum gain", "rung": index, **score}
-                alive.remove(arm)
+                drop(arm, "interval excludes the minimum gain", **score)
+        # Strongest first. Only the leader may need retests, which saves trials.
+        ranked = sorted(alive, key=lambda name: (-scores[name]["gain"], name))
+        if size in looks and not evaluation["deterministic"]:
+            for arm in ranked:
+                chosen = [*block, *((case, rep) for case in _retested(evaluation, cases, baseline, arms[arm])
+                                    for rep in fresh)]
+                verdict = judge(evaluation, repetitions, {key: baseline[key] for key in chosen},
+                                {key: arms[arm][key] for key in chosen})
+                if verdict["decision"] == "eligible":
+                    return answer(ready=[arm], look=looks[size])
+                if "retest" in verdict:
+                    return answer(missing([(case, rep) for case in verdict["retest"] for rep in fresh], [arm]))
+                if "guardrail_retests" in verdict:
+                    drop(arm, verdict["reasons"][0], **scores[arm])
         if size < len(keys):
-            keep = max(1, math.ceil(len(alive) / 2))
-            for arm in sorted(alive, key=lambda name: (-scores[name]["gain"], name))[keep:]:
-                dropped[arm] = {"reason": "behind the leading half on the same trials", "rung": index, **scores[arm]}
-                alive.remove(arm)
+            for arm in [name for name in ranked if name in alive][max(1, math.ceil(len(alive) / 2)):]:
+                drop(arm, "behind the leading half on the same trials", **scores[arm])
         if not alive:
             break
     # Fully measured arms, strongest first.
-    ready = sorted(alive, key=lambda name: (-scores[name]["gain"], name))
-    return {"trials": [], "alive": alive, "dropped": dropped, "ready": ready}
+    return answer(ready=sorted(alive, key=lambda name: (-scores[name]["gain"], name)))
 
 
 MAX_BATCH = 128
@@ -103,6 +142,15 @@ def _measured(root, core, config, git, keys, side, identity):
            or not isinstance(row["metrics"], dict) for row in rows):
         return None
     return {(row["case"], row["rep"]): row for row in rows}
+
+
+def omitted_retests(core, root, config, git, baseline, candidate, used):
+    """Cases whose finished guardrail retests are missing from the supplied candidate run keys."""
+    evaluation = config["evaluation"]
+    groups, _, _ = _settled(root, core, config, core.config_digest(root), git.generation(config["experiment"]))
+    base, own = groups.get(("baseline", baseline["tree"]), {}), groups.get(("candidate", candidate["tree"]), {})
+    return [case for case in _retested(evaluation, evaluation["cases"], base, own)
+            if own[(case, evaluation["repetitions"])] not in used]
 
 
 def next_trials(core, root, config, git, names):
@@ -142,8 +190,15 @@ def next_trials(core, root, config, git, names):
     result["remaining_trials"] = status["max_trials"] - status["settled_trials"] - status["reserved_trials"]
     result["within_budget"] = len(result["trials"]) <= result["remaining_trials"]
     result["trials"] = result["trials"][:MAX_BATCH]
-    result["ready"] = [{"arm": arm, "baseline": sorted(base_keys.values()),
-                        "candidate": sorted(keys[arm].values())} for arm in result["ready"]]
+    evaluation, look = config["evaluation"], result.pop("look")
+    ready = []
+    for arm in result["ready"]:
+        again = _retested(evaluation, evaluation["cases"], base_keys, keys[arm])
+        used = [key for key in sorted(keys[arm]) if key[1] < look or
+                key[1] >= evaluation["repetitions"] and key[0] in again]
+        ready.append({"arm": arm, "baseline": [base_keys[key] for key in used],
+                      "candidate": [keys[arm][key] for key in used]})
+    result["ready"] = ready
     return result
 
 
