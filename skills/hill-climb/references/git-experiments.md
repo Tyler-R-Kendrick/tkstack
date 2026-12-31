@@ -284,6 +284,7 @@ each JSON response before continuing.
 | `run` | `side` (`baseline` or `candidate`), `rep`, unique `run_key`, and `arm` for a candidate. Use `split: confirmation` for a selected finalist. | Reserve one trial, execute the target on the frozen tree, and retain output and accounting. |
 | `compare` | `arm`, `baseline` and `candidate` arrays of run keys, unique `decision` | Save a paired comparison. Incomplete or mismatched evidence is inconclusive. |
 | `select` | `decision` | Lock the eligible finalist before running configured confirmation cases. |
+| `reopen` | none | After a failed confirmation, retain the failure and continue with the other arms. Requires a `per_round` reserve. |
 | `confirm` | `baseline` and `candidate` arrays of confirmation run keys | Compare the selected finalist with its baseline on the disjoint confirmation assignments. |
 | `promote` | `arm`, `decision` | Revalidate the eligible evidence and advance a private integration ref with a generation and receipt ref in a Git ref transaction. |
 | `handoff` | `decision`, `delivery`, `writers_stopped: true` | Revalidate the promoted result and stage its exact tree into an owned clean delivery worktree. |
@@ -311,6 +312,11 @@ and is larger than repeat noise explains across all guarded cases. A decline
 past the tolerance that noise could explain appears in `guardrail_watch`
 without blocking. Read that list, and add repetitions for a case that matters:
 a moderate loss in one of many cases can pass with few repetitions.
+
+Set `per_round` in `confirmation` to climb more than once under one contract:
+`{"cases": [...], "repetitions": 2, "per_round": 4}`. Each finalist gets the next
+four unexposed cases, fixed at `select`. The whole pool stays barred from
+selection. When too few remain, `revise` with fresh cases.
 
 After comparing the same two Git commits before and after an evaluator revision,
 capture the controller's four-cell evidence:
@@ -361,7 +367,8 @@ edits until the comparison finishes. Each confirmation assignment can run once.
 If confirmation fails, use `feedback` and `revise` with fresh confirmation
 cases and the same remaining ledger budget. Previously exposed confirmation
 cases are not reusable for that purpose. After a confirmed champion advances,
-a further round also needs fresh confirmation cases in a revised configuration.
+a further round also needs fresh confirmation cases, from a `per_round` reserve
+or a revised configuration.
 Case history compares identifiers and exact input digests, but cannot detect
 semantic duplicates. The local setup does not hide its files from a host user
 or agent.

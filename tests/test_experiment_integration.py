@@ -288,6 +288,48 @@ def print(*args, **kwargs):
         self.call("promote", arm="fix", decision="rev-pick")
         self.assertEqual(self.call("status")["ledger"]["settled_trials"], 10)
 
+    def test_reserve_supports_reopen_and_repeated_promotion(self):
+        self.grader.write_text(
+            "import json,sys\nfrom pathlib import Path\n"
+            "shown, real = map(int, Path('product.txt').read_text().split())\n"
+            "value = real if sys.argv[1].startswith('hold') else shown\n"
+            "print(json.dumps({'gates': {'submit': shown != 99}, 'metrics': {'recovery': value}, 'work_count': 1}))\n")
+        (self.source / "product.txt").write_text("0 0")
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qam", "scores")
+        self.base = self.git("rev-parse", "HEAD")
+        self._init("reserve", 60, registry=self._check_registry("{{case}}"),
+                   confirmation={"cases": ["hold1", "hold2", "hold3"], "repetitions": 1, "per_round": 1})
+
+        def freeze(**arms):
+            for arm, text in arms.items():
+                made = self.call("allocate", arm=arm)
+                (Path(made["worktree"]) / "product.txt").write_text(text)
+                self.call("freeze", arm=arm, message=arm, writers_stopped=True)
+
+        def climb(arm, decision, case, base):
+            ready = {"arm": arm, "baseline": [base], "candidate": [decision + "-new"]}
+            if base.startswith(decision):
+                self.call("run", side="baseline", rep=0, run_key=base)
+            self.call("run", side="candidate", arm=arm, rep=0, run_key=decision + "-new")
+            self.assertEqual(self.call("compare", decision=decision, **ready)["decision"], "eligible")
+            self.call("select", decision=decision)
+            self.assert_call_fails("reopen")
+            runs = {"baseline": decision + "-b", "candidate": decision + "-c"}
+            for side, key in runs.items():
+                self.call("run", side=side, arm=ready["arm"], split="confirmation", case=case, rep=0, run_key=key)
+            return self.call("confirm", **{side: [key] for side, key in runs.items()})["decision"]
+
+        freeze(overfit="9 0", real="5 5")
+        self.assertEqual(climb("overfit", "one", "hold1", "one-old"), "reject")
+        self.call("reopen")
+        self.assertIn("already failed confirmation", self.assert_call_fails("select", decision="one"))
+        self.assertEqual(climb("real", "two", "hold2", "one-old"), "eligible")
+        self.call("promote", arm="real", decision="two")
+        freeze(better="8 8")
+        self.assertEqual(climb("better", "three", "hold3", "three-old"), "eligible")
+        self.call("promote", arm="better", decision="three")
+        self.assertIn("reserve is exhausted", self.assert_call_fails("run", side="baseline", rep=0, run_key="late"))
+
     def test_same_contract_evaluator_revision_rebaselines_old_runs(self):
         self._init("same", 6)
         self._fixed()

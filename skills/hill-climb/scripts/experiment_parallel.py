@@ -107,7 +107,7 @@ def _prepare(root, config, git, trials):
         _, decision = experiment.selected_finalist(root, config, git)
         if experiment.confirmation_path(root, git, config).exists():
             raise ValueError("confirmation has already been evaluated")
-        assignments = config["confirmation"]
+        assignments = experiment.confirmation_round(root, config, experiment.selection_path(root, git, config))
     prepared = []
     seen = set()
     for trial in trials:

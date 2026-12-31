@@ -486,7 +486,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "f8cffe30dff56d4247d72624896f05aa97f013da"
+          "oid": "4e9c83742d02bd0951b8e4ba37b737f634cd1c8c"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -558,11 +558,11 @@
       "inputs": {
         ".constrain/config.json": {
           "mode": "100644",
-          "oid": "5caae818ff6dae106a039a46570c10526969fe56"
+          "oid": "d58b0a22de0e7d4a6985a9fbd8d70e4f9acf0bd4"
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "20f2c1765fe20bad9adaf0cc05fb33f760a79f0b"
+          "oid": "edbc1f7eccc50d085d386e0f458c7490f64e9607"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -643,7 +643,7 @@
         },
         "tests/test_experiment_integration.py": {
           "mode": "100644",
-          "oid": "97b7c631275f0a64d409e241e44c498e178def82"
+          "oid": "eecc6d27377caa90b4f46c3feb1018f266b19b68"
         },
         "tests/test_experiment_integrity.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Only the hill-climb version changed in the marketplace; mapped docs state no skill versions"
+      "reason": "Review wording only"
     },
     "execution": {
       "docs": {
@@ -926,7 +926,7 @@
         },
         "docs/hill-climb.md": {
           "mode": "100644",
-          "oid": "88ac367348c7b0796507581d009bdafff277a6f6"
+          "oid": "5632630fb55c74d8c8afd29524d335505eb146a5"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -1372,7 +1372,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "8334aa69dbe51f5727f81138b29e7d0e2a26ef79"
+          "oid": "f6282f6455da80da088430c702296011ef2951bb"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -1460,7 +1460,7 @@
         },
         "skills/hill-climb/references/git-experiments.md": {
           "mode": "100644",
-          "oid": "c8324004f26777e51350a857321ad9264add2b21"
+          "oid": "da6f63112b85063492c2d48052d2aed0829eecb4"
         },
         "skills/hill-climb/references/git-handoff.md": {
           "mode": "100644",
@@ -1492,7 +1492,7 @@
         },
         "skills/hill-climb/scripts/experiment.py": {
           "mode": "100644",
-          "oid": "54d5c31c352934ad9d06b1f30901ef4e121e3da2"
+          "oid": "fb83aafade87d8744507ad7b6b448f8619c7d514"
         },
         "skills/hill-climb/scripts/experiment_agent_arm.py": {
           "mode": "100644",
@@ -1512,7 +1512,7 @@
         },
         "skills/hill-climb/scripts/experiment_handoff.py": {
           "mode": "100644",
-          "oid": "fafac54e09649fc50865ce213a5daabfbc5e608d"
+          "oid": "fcc6ea11dd2a96bbf26c95fc9a53a6bba45dc775"
         },
         "skills/hill-climb/scripts/experiment_ledger.py": {
           "mode": "100644",
@@ -1524,7 +1524,7 @@
         },
         "skills/hill-climb/scripts/experiment_parallel.py": {
           "mode": "100644",
-          "oid": "d545808be5bf16dddd307060d8045199424b980c"
+          "oid": "c71dbe3228af8b98176e59e6dc2b41d9677d4120"
         },
         "skills/hill-climb/scripts/experiment_proposer.py": {
           "mode": "100644",
@@ -1576,7 +1576,7 @@
         },
         "skills/hill-climb/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "fcffa6438d331773bca5ca9f61d8a9255e5cd639"
+          "oid": "c138055780212a2de184d39c71bde961431203a5"
         },
         "skills/hill-climb/templates/plan.json": {
           "mode": "100644",
@@ -3204,7 +3204,7 @@
         }
       },
       "no_doc_impact": false,
-      "reason": "Reviewed for the hill-climb pooled-noise decision rule: updated docs/hill-climb.md; other mapped docs name the skill without stating the rule and stay accurate"
+      "reason": "Reviewed for the hill-climb holdout reserve and reopen action: updated docs/hill-climb.md; other mapped docs name the skill without its actions and stay accurate"
     }
   },
   "object_format": "sha1",
