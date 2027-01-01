@@ -1900,7 +1900,7 @@
         },
         "skills/learn/skills/evalify/requirements/package-lock.json": {
           "mode": "100644",
-          "oid": "718ea13f290ddc994015901f66dca661121453cc"
+          "oid": "bb03861cf335d482475f46bb9c0f79f573f52d83"
         },
         "skills/learn/skills/evalify/requirements/package.json": {
           "mode": "100644",
@@ -1948,7 +1948,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "70f9e07af7ab9183d0c6a69a08e907426b6549f3"
+          "oid": "7b3c79a3576ec5eeaaf17d3635b390556b6bac80"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -3227,8 +3227,8 @@
           "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Documented early looks, guardrail retests and the new benchmark record"
+      "no_doc_impact": true,
+      "reason": "Reviewed Evalify\u2019s minimatch 11.0.31 and nonrecursive-glob-match 1.1.14 transitive dependency update and rebuilt its workflow. Commands, setup and evaluation procedures are unchanged."
     }
   },
   "object_format": "sha1",
