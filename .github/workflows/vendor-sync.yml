@@ -146,9 +146,16 @@ jobs:
 
           notes = Path(sys.argv[1]).read_text()
           blocks = re.split(r"(?m)(?=^(?:REVIEW|advanced|copied|recompiled) )", notes)
-          notes = "".join(sorted(blocks, key=lambda block: not block.startswith("REVIEW ")))
-          print(notes[:12000])
-          if len(notes) > 12000:
+          reviews = [block for block in blocks if block.startswith("REVIEW ")]
+          rest = "".join(block for block in blocks if not block.startswith("REVIEW "))
+          limit = 12000
+          if sum(map(len, reviews)) > limit:
+              # Reserve room for later warnings even if the first diagnostic is huge.
+              share = limit // len(reviews)
+              reviews = [block if len(block) <= share else block[:max(0, share - 2)] + "…\n"
+                         for block in reviews]
+          print(("".join(reviews) + rest)[:limit])
+          if len(notes) > limit:
               print("\nNotes truncated. See the PR diff for the complete lock changes.")
           PYNOTES
           } > "$body"

@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "df380a3715452cceaa52e07ef5dff23959ca4c6e"
+          "oid": "6952b76d2e268fbf2dde8687bb1fb8bb4e3e63fa"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -787,11 +787,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "d482cc607828f2dc7279336577e9d8d2d0b1f671"
+          "oid": "531076210b4f2a38054004a3319e2a76418b6171"
         }
       },
       "no_doc_impact": true,
-      "reason": "Exercised the publication script against stubbed GitHub responses. Rejected closed PR lookup, branch edits, incorrect draft conversion, missing truncation and split review blocks. The docs process is unchanged."
+      "reason": "Reproduced loss of the second warning on the old script with a 70,000-character first diagnostic. Confirmed both warnings appear after the change. Review mechanics are unchanged."
     },
     "execution": {
       "docs": {
@@ -860,7 +860,7 @@
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "ea462798477fe59c4e314071bfd9e03579eda71b"
+          "oid": "37d84e470b1fc32436271102a22226c06e435026"
         },
         "install.sh": {
           "mode": "100755",
@@ -900,7 +900,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Verified that review notices retain their continuation lines within the documented 12,000-character excerpt."
+      "reason": "The 12,000-character review excerpt now reserves space for later warnings when review details alone exceed the cap. The operator procedure is unchanged."
     },
     "skills": {
       "docs": {

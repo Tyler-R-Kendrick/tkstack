@@ -298,8 +298,8 @@ class VendorSyncTests(unittest.TestCase):
       dispatched=run.rindex("gh workflow run skills.yml --ref automation/vendor-sync")
       self.assertLess(run.rindex("git rev-parse HEAD"),dispatched)
       self.assertLess(dispatched,run.rindex("ls-remote --heads origin automation/vendor-sync"))
-      notice="REVIEW a\ndetail\nREVIEW b"
-      (self.work/"lock-notes.txt").write_text("漢"*70000+"\n"+notice)
+      notice="REVIEW a\ndetail\n"
+      (self.work/"lock-notes.txt").write_text(notice+"漢"*70000+"\nREVIEW b")
       stub="""set -eu
 gh(){
   if [[ $2 == list ]]; then
@@ -316,9 +316,9 @@ gh(){
           env=dict(PATH=os.environ["PATH"],RUNNER_TEMP=self.work,DEFAULT_BRANCH="trunk",RUN_URL="url",PR=value),text=True,capture_output=True,timeout=10)
         self.assertEq((result.returncode,result.stdout.strip()),(3 if value=="fail" else 0,out))
       body=(self.work/"pr-body.md").read_text()
-      self.assertIn(notice,body)
+      self.assertIn(notice+"漢",body)
       self.assertLess(len(body.encode()),65536)
-      self.assertEq(body.count("漢"),12000-len(notice))
+      self.assertIn("REVIEW b",body)
     with self.subTest("skills"):
       skills=(ROOT/".github/workflows/skills.yml").read_text()
       parsed=yaml.safe_load(skills)
