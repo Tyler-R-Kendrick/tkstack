@@ -139,13 +139,28 @@ jobs:
               "" \
               "Lock notes:" \
               ""
-            cat "$RUNNER_TEMP/lock-notes.txt"
+            # uv may include the full generated locks. Keep review notices first.
+            python3 - "$RUNNER_TEMP/lock-notes.txt" <<'PYNOTES'
+          import sys
+          from pathlib import Path
+
+          lines = Path(sys.argv[1]).read_text().splitlines()
+          lines.sort(key=lambda line: not line.startswith("REVIEW "))
+          notes = "\n".join(lines)
+          print(notes[:12000])
+          if len(notes) > 12000:
+              print("\nNotes truncated. See the PR diff for the complete lock changes.")
+          PYNOTES
           } > "$body"
           title="chore: sync vendor snapshots and hash locks"
-          if state="$(gh pr view automation/vendor-sync --json isDraft --jq .isDraft 2>/dev/null)"; then
-            gh pr edit automation/vendor-sync --title "$title" --body-file "$body"
-            if [ "$state" = "false" ]; then
-              gh pr ready automation/vendor-sync --undo
+          # A branch lookup with gh pr view can return a previously merged PR.
+          open_pr="$(gh pr list --state open --base "$DEFAULT_BRANCH" --head automation/vendor-sync \
+            --json number,isDraft --jq '.[] | [.number, .isDraft] | @tsv')"
+          if [ -n "$open_pr" ]; then
+            read -r number draft <<< "$open_pr"
+            gh pr edit "$number" --title "$title" --body-file "$body"
+            if [ "$draft" = "false" ]; then
+              gh pr ready "$number" --undo
             fi
           else
             gh pr create --base "$DEFAULT_BRANCH" --head automation/vendor-sync --title "$title" --body-file "$body" --draft

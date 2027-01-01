@@ -313,8 +313,9 @@ class VendorSyncTests(unittest.TestCase):
       dispatched=run.rindex("gh workflow run skills.yml --ref automation/vendor-sync")
       self.assertLess(run.rindex("git rev-parse HEAD"),dispatched)
       self.assertLess(dispatched,run.rindex("ls-remote --heads origin automation/vendor-sync"))
-      self.assertIn("gh pr ready automation/vendor-sync --undo",publish[0]["run"])
-      self.assertNotIn("gh pr ready automation/vendor-sync\n",publish[0]["run"])
+      self.assertIn("gh pr list --state open",run)
+      self.assertIn('gh pr ready "$number" --undo',run)
+      self.assertEqual(run.count("gh pr ready"),1)
     with self.subTest("skills"):
       skills=(ROOT/".github/workflows/skills.yml").read_text()
       parsed=yaml.safe_load(skills)
