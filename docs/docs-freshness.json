@@ -138,7 +138,7 @@
         },
         "skills/learn/skills/codify/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "9cd3c8936d8ea73ed58293e6d7b24024e09ed08e"
+          "oid": "72c1dca9b313906f444ff862e1886404330f4ce8"
         },
         "skills/learn/skills/codify/scripts/codify.py": {
           "mode": "100644",
@@ -190,7 +190,7 @@
         },
         "skills/learn/skills/codify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "7a53d65cb3ad30e57b3de5cd2beb795b9bcf0d26"
+          "oid": "2a3132e7eb24d0ed8ce1668bf32aca7ad74647ce"
         },
         "skills/learn/skills/codify/scripts/workflow_authoring.py": {
           "mode": "100644",
@@ -322,7 +322,7 @@
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "9cd3c8936d8ea73ed58293e6d7b24024e09ed08e"
+          "oid": "72c1dca9b313906f444ff862e1886404330f4ce8"
         },
         "skills/learn/skills/skillify/scripts/codify_runtime/scripts/codify.py": {
           "mode": "100644",
@@ -426,7 +426,7 @@
         },
         "skills/learn/skills/skillify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "afd1f1c319945aa183bab4c1b4b12e64e7ed9e46"
+          "oid": "a9710865586fc3db217b1d57ef5eccd997af9541"
         },
         "skills/learn/skills/skillify/templates/SKILL.md.tmpl": {
           "mode": "100644",
@@ -445,8 +445,8 @@
           "oid": "a9b0ac87ba1c50c57e335b6de7791eb177a0b353"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Reviewed the 17 remaining Emil skills and motion routing, Copier 9.19.3 and Cosmic Ray 8.10.0 pins, and the five recompiled workflows including the bundled Codify runtime."
+      "no_doc_impact": true,
+      "reason": "Recompiled Codify and Skillify for synchronized attrs hash locks. Runtime inventories and authoring procedures remain unchanged."
     },
     "catalog": {
       "docs": {
@@ -476,7 +476,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "1da23e3d1951ca0e7984516ef6831b47d791e737"
+          "oid": "91eba05ab403a9996aa8adfd9307ab0a064985eb"
         },
         "docs/t3code.md": {
           "mode": "100644",
@@ -538,11 +538,11 @@
         },
         "sources.lock.json": {
           "mode": "100644",
-          "oid": "d63e1a64ee868bfb1c7c3baf07968700de2ed122"
+          "oid": "cd6c559f106169c7bf8ac04ed163294b2542de90"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Only the hill-climb version changed in the marketplace; mapped docs state no skill versions"
+      "no_doc_impact": false,
+      "reason": "Checked eight upstream inventories, Git modes and license identities. Recorded Headroom 0.47.0 and Graphify 0.9.139 and verified routing after rebuilding all five dependency snapshots."
     },
     "documentation": {
       "docs": {
@@ -958,7 +958,7 @@
         },
         "docs/skill-distillation.md": {
           "mode": "100644",
-          "oid": "ed1ffb82b241b4aefd42562abe67e6d702535097"
+          "oid": "f5fd55ca336821c1e4b6e2148360a84ae79546c6"
         },
         "docs/skill-evolution.md": {
           "mode": "100644",
@@ -966,7 +966,7 @@
         },
         "docs/skills.md": {
           "mode": "100644",
-          "oid": "1da23e3d1951ca0e7984516ef6831b47d791e737"
+          "oid": "91eba05ab403a9996aa8adfd9307ab0a064985eb"
         },
         "docs/standards.md": {
           "mode": "100644",
@@ -1248,7 +1248,7 @@
         },
         "skills/constrain/requirements/requirements.lock": {
           "mode": "100644",
-          "oid": "603c31edfb29625687e5a5194a56b24a1bae995d"
+          "oid": "a111683bfa0c1bd0dfb31c5fa2ed046570aa5ef3"
         },
         "skills/constrain/scripts/boundaries.py": {
           "mode": "100644",
@@ -1304,7 +1304,7 @@
         },
         "skills/constrain/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "08150cee2d600102996e019908a241f79c02d10e"
+          "oid": "2ade0e3bb59915dffe8c5067a5d6c78ecdf4f656"
         },
         "skills/document/LICENSE": {
           "mode": "100644",
@@ -2056,7 +2056,7 @@
         },
         "skills/learn/skills/flowify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "c6a632b9bc8be5e2877f97541d9161dffd4afa1d"
+          "oid": "72570cb54dc8c18d8cc076d4fd268b5837e793ae"
         },
         "skills/learn/skills/flowify/templates/maf/README.md.tmpl": {
           "mode": "100644",
@@ -2072,7 +2072,7 @@
         },
         "skills/learn/skills/flowify/templates/maf/requirements.lock": {
           "mode": "100644",
-          "oid": "49c0bb290e754f7e39987654ea6bf3946d4c027c"
+          "oid": "ff3f743ce3e0d36186e185b7763ace24fc13987a"
         },
         "skills/learn/skills/flowify/templates/maf/requirements.txt": {
           "mode": "100644",
@@ -2504,7 +2504,7 @@
         },
         "skills/learn/skills/reusify/examples/copier/requirements.lock": {
           "mode": "100644",
-          "oid": "0242f923933f60c89f909a059b2e1d34f3899662"
+          "oid": "3b0fd023630923ad44cc1c418beb82a8062d938b"
         },
         "skills/learn/skills/reusify/examples/copier/requirements.txt": {
           "mode": "100644",
@@ -2608,7 +2608,7 @@
         },
         "skills/learn/skills/reusify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "4cbde4da540a82e7182e11fd9dbcffc91b0ad3a8"
+          "oid": "5cabd5b26dc3cf7336ae53681ce93c437cb62af0"
         },
         "skills/learn/skills/testify/LICENSE": {
           "mode": "100644",
@@ -3227,8 +3227,8 @@
           "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": true,
-      "reason": "Reviewed Evalify\u2019s minimatch 11.0.31 and nonrecursive-glob-match 1.1.14 transitive dependency update and rebuilt its workflow. Commands, setup and evaluation procedures are unchanged."
+      "no_doc_impact": false,
+      "reason": "Checked eight upstream inventories, Git modes and license identities. Recorded Headroom 0.47.0 and Graphify 0.9.139 and verified routing after rebuilding all five dependency snapshots."
     }
   },
   "object_format": "sha1",
