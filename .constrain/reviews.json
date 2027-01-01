@@ -506,7 +506,7 @@
     "overlap": "Owns grading coverage/catalog semantics; shared correction persistence is exercised only at its feature integration boundary."
   },
   "tests/test_vendor_sync.py": {
-    "sha256": "30aa6a53cb2d4df289c5b5b4fca9645be915462f35048de65878c03641d25051",
+    "sha256": "b17a8ffe0a52b7b277d70a74157719390ff6ee5b8f3735e87799ab034fe04f09",
     "risk": "A re-sync could publish a partial vendor tree, the wrong revision, or an unaccepted license change.",
     "oracle": "Git fixtures prove restore after rename and lock faults, one writer, full license hashes, check and dry-run without the writer lock or a leftover generation, and a poisoned cache kept.",
     "kinds": [

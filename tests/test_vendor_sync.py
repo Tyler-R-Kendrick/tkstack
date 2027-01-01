@@ -254,19 +254,12 @@ class VendorSyncTests(unittest.TestCase):
       npm=("skills/learn/skills/evalify/requirements","skills/learn/skills/lintify/templates/eslint")
       rows={(u["package-ecosystem"],u["directory"]):u for u in dep["updates"]}
       self.assertEq(set(rows),{("github-actions","/"),*(("npm","/"+n) for n in npm),*(("pip","/"+n) for n in pip)})
-      for gone in ("/skills/constrain/requirements","/skills/learn/skills/codify/requirements","/skills/learn/skills/skillify/scripts/codify_runtime/requirements"):
-        self.assertNotIn(("pip",gone),rows)
       for (eco,directory),item in rows.items():
         self.assertEq(item["schedule"]["interval"],"weekly")
         self.assertTrue(item["groups"])
         folder=ROOT/directory.lstrip("/")
-        self.assertTrue(folder.is_dir(),directory)
-        if eco=="pip":
-          self.assertTrue((folder/"requirements.txt").is_file(),directory)
-        elif eco=="npm":
-          self.assertTrue((folder/"package.json").is_file())
-        else:
-          self.assertTrue(any((folder/".github/workflows").glob("*.yml")))
+        pattern={"pip":"requirements.txt","npm":"package.json","github-actions":".github/workflows/*.yml"}[eco]
+        self.assertTrue(any(f.is_file() for f in folder.glob(pattern)),directory)
       hit=rows[("npm","/"+npm[1])]["ignore"]
       self.assertTrue(any(row.get("dependency-name")=="eslint" and "version-update:semver-major" in row.get("update-types",[]) for row in hit))
     flow=(ROOT/".github/workflows/vendor-sync.yml").read_text()
@@ -278,14 +271,9 @@ class VendorSyncTests(unittest.TestCase):
       self.assertEq(parsed["jobs"]["sync"]["timeout-minutes"],15)
       self.assertIs(parsed["jobs"]["sync"]["steps"][0]["with"]["persist-credentials"],False)
       self.assertNotIn("uses: ./.github/workflows/skills.yml",flow)
-      self.assertIn('cron: "17 6 * * 1"',flow)
-      self.assertIn("workflow_dispatch:",flow)
-      self.assertIn("--require-hashes",flow)
-      self.assertIn("--draft",flow)
+      for marker in ('cron: "17 6 * * 1"',"workflow_dispatch:","--require-hashes","--draft","uv_pin=","integrations/uv-requirements.txt","grep -c"):
+        self.assertIn(marker,flow)
       self.assertNotRegex(flow,r"uv \d+\.\d+\.\d+")
-      self.assertIn("uv_pin=",flow)
-      self.assertIn("integrations/uv-requirements.txt",flow)
-      self.assertIn("grep -c",flow)
     with self.subTest("credentials"):
       blanked=0
       for step in runs:
@@ -298,23 +286,39 @@ class VendorSyncTests(unittest.TestCase):
           self.assertEq(step["env"].get("GITHUB_TOKEN"),"")
       self.assertEq(blanked,2)
     with self.subTest("publish"):
-      publish=[step for step in runs if "gh pr create" in step["run"]]
-      self.assertEq(len(publish),1)
-      self.assertEq(publish[0]["env"]["GH_TOKEN"],"${{ github.token }}")
-      run=publish[0]["run"]
+      publish,=[step for step in runs if "gh pr create" in step["run"]]
+      self.assertEq(publish["env"]["GH_TOKEN"],"${{ github.token }}")
+      run=publish["run"]
       self.assertIn("printf 'x-access-token:%s' \"$GH_TOKEN\" | base64 -w0",run)
       self.assertIn('hdr="AUTHORIZATION: basic ${basic}"',run)
       self.assertNotIn("bearer",run)
       self.assertIn('echo "::add-mask::$basic"',run)
-      self.assertEqual(run.count("echo "),1)
-      self.assertEq(run.count('http.extraheader=$hdr'),4)
-      self.assertEq(run.count("ls-remote"),2)
-      self.assertEq(run.count(" push "),2)
+      for key,n in (("echo ",1),("http.extraheader=$hdr",4),("ls-remote",2),(" push ",2)):
+        self.assertEq(run.count(key),n)
       dispatched=run.rindex("gh workflow run skills.yml --ref automation/vendor-sync")
       self.assertLess(run.rindex("git rev-parse HEAD"),dispatched)
       self.assertLess(dispatched,run.rindex("ls-remote --heads origin automation/vendor-sync"))
-      self.assertIn("gh pr ready automation/vendor-sync --undo",publish[0]["run"])
-      self.assertNotIn("gh pr ready automation/vendor-sync\n",publish[0]["run"])
+      notice="REVIEW a\ndetail\n"
+      (self.work/"lock-notes.txt").write_text(notice+"漢"*70000+"\nREVIEW b")
+      stub="""set -eu
+gh(){
+  if [[ $2 == list ]]; then
+    [[ $* == 'pr list --state open --base trunk --head automation/vendor-sync '* ]] || return 2
+    [[ $PR != fail ]] || return 3
+    printf %s "$PR"
+  else
+    echo "$2 $3 $4"
+  fi
+}
+"""
+      for value,out in [("","create --base trunk"),("42 true","edit 42 --title"),("42 false","edit 42 --title\nready 42 --undo"),("fail","")]:
+        result=subprocess.run(["bash"],input=stub+run[run.index("uv_count="):run.index("expected=")],cwd=ROOT,
+          env=dict(PATH=os.environ["PATH"],RUNNER_TEMP=self.work,DEFAULT_BRANCH="trunk",RUN_URL="url",PR=value),text=True,capture_output=True,timeout=10)
+        self.assertEq((result.returncode,result.stdout.strip()),(3 if value=="fail" else 0,out))
+      body=(self.work/"pr-body.md").read_text()
+      self.assertIn(notice+"漢",body)
+      self.assertLess(len(body.encode()),65536)
+      self.assertIn("REVIEW b",body)
     with self.subTest("skills"):
       skills=(ROOT/".github/workflows/skills.yml").read_text()
       parsed=yaml.safe_load(skills)

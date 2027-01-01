@@ -562,7 +562,7 @@
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "2735e82aca03fa58e085245b3887b9035ce888e4"
+          "oid": "6952b76d2e268fbf2dde8687bb1fb8bb4e3e63fa"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -787,11 +787,11 @@
         },
         "tests/test_vendor_sync.py": {
           "mode": "100644",
-          "oid": "90be5ddee58ec6fd5c98c56054a4bc018fa3051f"
+          "oid": "531076210b4f2a38054004a3319e2a76418b6171"
         }
       },
       "no_doc_impact": true,
-      "reason": "No contract change in this area"
+      "reason": "Reproduced loss of the second warning on the old script with a 70,000-character first diagnostic. Confirmed both warnings appear after the change. Review mechanics are unchanged."
     },
     "execution": {
       "docs": {
@@ -834,7 +834,7 @@
         },
         "docs/bootstrap.md": {
           "mode": "100644",
-          "oid": "6412488042f3d4220110222669df12559e3ebb8c"
+          "oid": "d107471d6029913711df46d333cb8bb8c24226f1"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -860,7 +860,7 @@
         },
         ".github/workflows/vendor-sync.yml": {
           "mode": "100644",
-          "oid": "633f062f393404f7d88836e37d5f0cf777570f07"
+          "oid": "37d84e470b1fc32436271102a22226c06e435026"
         },
         "install.sh": {
           "mode": "100755",
@@ -900,7 +900,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Vendor-sync requires exactly one single-line uv pin in integrations/uv-requirements.txt. Mapped setup docs were not edited."
+      "reason": "The 12,000-character review excerpt now reserves space for later warnings when review details alone exceed the cap. The operator procedure is unchanged."
     },
     "skills": {
       "docs": {
