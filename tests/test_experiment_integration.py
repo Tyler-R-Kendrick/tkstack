@@ -117,20 +117,14 @@ def print(*args, **kwargs):
 
     def confirmation_setup(self, max_trials=4):
         self._init("confirm", max_trials, registry=self._check_registry("{{case}}"),
-                   evaluation={"cases": ["selection"], "repetitions": 1,
-                               "required_gates": ["submit"], "metric": "recovery",
-                               "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                               "deterministic": True},
+                   evaluation=self._gate("selection"),
                    confirmation={"cases": ["holdout"], "repetitions": 1})
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        frozen = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
-        self.call("run", side="baseline", rep=0, run_key="old")
-        self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
+        frozen = self._fixed()
         self.call("compare", arm="fix", baseline=["old"], candidate=["new"], decision="pick")
         return frozen
 
-    def assert_call_fails(self, action, **fields):
+    def refusal(self, action, **fields):
+        """Return the message of a request that must fail."""
         fields = self._prepare(action, fields)
         request = self.directory / "failed-request.json"
         request.write_text(json.dumps({"action": action, "root": str(self.root), **fields}))
@@ -142,10 +136,12 @@ def print(*args, **kwargs):
     def _check_registry(self, *suffix):
         return {"check": {"argv": [sys.executable, str(self.grader), *suffix], "cwd": "."}}
 
-    def _gate(self):
-        return {"case": "one", "repetitions": 1, "required_gates": ["submit"],
+    def _gate(self, *cases, **extra):
+        return {"cases": list(cases) or ["one"], "repetitions": 1, "required_gates": ["submit"],
                 "metric": "recovery", "direction": "higher", "min_gain": 1,
-                "noise_floor": 0, "deterministic": True}
+                "noise_floor": 0, "deterministic": True, **extra}
+
+    assert_call_fails = refusal
 
     def _init(self, experiment, trials=2, **extra):
         fields = dict(source=str(self.source), experiment=experiment, base=self.base,
@@ -154,6 +150,12 @@ def print(*args, **kwargs):
                       evaluation=self._gate(), max_trials=trials, max_tokens=0)
         fields.update(extra)
         self.call("init", **fields)
+
+    def _fixed(self):
+        frozen = self._arm("fix", "preserves fields")
+        self.call("run", side="baseline", rep=0, run_key="old")
+        self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
+        return frozen
 
     def _calibration(self, grader, registry):
         with sqlite3.connect(self.root / "ledger.sqlite3") as db:
@@ -188,30 +190,12 @@ def print(*args, **kwargs):
         self.assertEqual(self.call("promote", arm="fix", decision="pick")["commit"], frozen["commit"])
         self.assertEqual(self.call("status")["ledger"]["settled_trials"], 4)
 
-    def test_confirmation_rejects_regression_and_reused_selection(self):
-        self.grader.write_text(
-            "import json,sys\nfrom pathlib import Path\n"
-            "good = Path('product.txt').read_text() == 'preserves fields'\n"
-            "case = sys.argv[1]\n"
-            "print(json.dumps({'gates': {'submit': case != 'holdout' or not good}, "
-            "'metrics': {'recovery': 3 if good else 1}, 'work_count': 1}))\n")
-        self.confirmation_setup()
-        self.call("select", decision="pick")
-        self.assert_call_fails("confirm", baseline=["old"], candidate=["new"])
-        self.call("run", side="baseline", split="confirmation", rep=0, run_key="hold-old")
-        self.call("run", side="candidate", arm="fix", split="confirmation", rep=0, run_key="hold-new")
-        self.assertEqual(self.call("confirm", baseline=["hold-old"], candidate=["hold-new"])["decision"], "reject")
-        self.assert_call_fails("promote", arm="fix", decision="pick")
-
     def test_confirmation_cases_must_be_disjoint(self):
         error = self.assert_call_fails("init", source=str(self.source), experiment="overlap", base=self.base,
                   paths=["product.txt"], target="check",
                   registry=self._check_registry("{{case}}"),
                   contract_file=str(self.contract), evaluator_file=str(self.grader),
-                  evaluation={"case": "same", "repetitions": 1,
-                              "required_gates": ["submit"], "metric": "recovery",
-                              "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                              "deterministic": True},
+                  evaluation=self._gate("same"),
                   confirmation={"cases": ["same"], "repetitions": 1},
                   max_trials=4, max_tokens=0)
         self.assertIn("disjoint", error)
@@ -223,10 +207,7 @@ def print(*args, **kwargs):
                   counterexample="leaked holdout", old_contract=current, new_contract=current, changes=["cases"])
         registry = {"check": {"argv": [sys.executable, str(self.grader), "{{case}}"], "cwd": "."}}
         calibration = self._calibration(self.grader, registry)
-        evaluation = {"cases": ["holdout"], "repetitions": 1, "required_gates": ["submit"],
-                      "candidate_only_gates": ["preserves"],
-                      "metric": "recovery", "direction": "higher", "min_gain": 1,
-                      "noise_floor": 0, "deterministic": True}
+        evaluation = self._gate("holdout", candidate_only_gates=["preserves"])
         error = self.assert_call_fails("revise", feedback="scope", contract_file=str(self.contract),
             evaluator_file=str(self.grader), registry=registry, evaluation=evaluation, calibration=calibration)
         self.assertIn("selection and confirmation cases contain the same input bytes", error)
@@ -245,9 +226,7 @@ def print(*args, **kwargs):
         registry = {"check": {"argv": [sys.executable, str(self.grader), "{{case}}"], "cwd": "."}}
         calibration = self._calibration(self.grader, registry)
         calibration = [{key: value for key, value in row.items() if key != "metrics"} for row in calibration]
-        evaluation = {"cases": ["selection"], "repetitions": 1, "required_gates": ["submit"],
-                      "candidate_only_gates": ["preserves"], "metric": "recovery", "direction": "higher",
-                      "min_gain": 1, "noise_floor": 0, "deterministic": True}
+        evaluation = self._gate("selection", candidate_only_gates=["preserves"])
         args = dict(feedback="next", contract_file=str(self.contract), evaluator_file=str(self.grader),
                     registry=registry, calibration=calibration, evaluation=evaluation)
         self.assert_call_fails("revise", **args, confirmation={"cases": ["holdout"], "repetitions": 1})
@@ -265,10 +244,7 @@ def print(*args, **kwargs):
                   counterexample="same input repeated", old_contract=current, new_contract=current, changes=["cases"])
         registry = {"check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}}
         calibration = self._calibration(self.grader, registry)
-        evaluation = {"cases": ["one", "two"], "repetitions": 1, "required_gates": ["submit"],
-                      "candidate_only_gates": ["preserves"],
-                      "metric": "recovery", "direction": "higher", "min_gain": 1,
-                      "noise_floor": 0, "deterministic": True}
+        evaluation = self._gate("one", "two", candidate_only_gates=["preserves"])
         error = self.assert_call_fails("revise", feedback="args", contract_file=str(self.contract),
             evaluator_file=str(self.grader), registry=registry, evaluation=evaluation, calibration=calibration)
         self.assertIn("multi-case targets must pass {{case}}", error)
@@ -282,10 +258,12 @@ def print(*args, **kwargs):
             "'metrics': {'recovery': 3 if good else 1}, 'work_count': 1}))\n")
         self.confirmation_setup(max_trials=10)
         self.call("select", decision="pick")
+        self.assert_call_fails("confirm", baseline=["old"], candidate=["new"])
         self.call("run", side="baseline", split="confirmation", rep=0, run_key="h-old")
         self.call("run", side="candidate", arm="fix", split="confirmation", rep=0, run_key="h-new")
         self.assertEqual(self.call("confirm", baseline=["h-old"], candidate=["h-new"])["decision"], "reject")
         self.assertEqual(self.call("status")["confirmation"]["decision"], "reject")
+        self.assert_call_fails("promote", arm="fix", decision="pick")
         self.assert_call_fails("run", side="baseline", split="confirmation", rep=0, run_key="retry")
         revised = self.directory / "contract-next.txt"
         revised.write_text("updated recovery contract")
@@ -296,9 +274,7 @@ def print(*args, **kwargs):
                   changes=["contract"])
         registry = {"check": {"argv": [sys.executable, str(self.grader), "{{case}}"], "cwd": "."}}
         calibration = self._calibration(self.grader, registry)
-        evaluation = {"cases": ["selection"], "repetitions": 1, "required_gates": ["submit"],
-                      "candidate_only_gates": ["preserves"], "metric": "recovery", "direction": "higher",
-                      "min_gain": 1, "noise_floor": 0, "deterministic": True}
+        evaluation = self._gate("selection", candidate_only_gates=["preserves"])
         args = dict(feedback="F2", contract_file=str(revised), evaluator_file=str(self.grader),
                     registry=registry, evaluation=evaluation, calibration=calibration)
         self.assert_call_fails("revise", **args, confirmation={"cases": ["holdout"], "repetitions": 1})
@@ -313,13 +289,93 @@ def print(*args, **kwargs):
         self.call("promote", arm="fix", decision="rev-pick")
         self.assertEqual(self.call("status")["ledger"]["settled_trials"], 10)
 
+    def test_reserve_supports_search_reopen_and_repeated_promotion(self):
+        self.grader.write_text(
+            "import json,sys\nfrom pathlib import Path\n"
+            "shown, real = map(int, Path('product.txt').read_text().split())\n"
+            "value = real if sys.argv[1].startswith('hold') else shown\n"
+            "print(json.dumps({'gates': {'submit': shown != 99}, 'metrics': {'recovery': value}, 'work_count': 1}))\n")
+        (self.source / "product.txt").write_text("0 0")
+        self._commit_scores()
+        self._init("reserve", 60, registry=self._check_registry("{{case}}"), evaluation=self._gate(*"abcdefgh"),
+                   confirmation={"cases": ["hold1", "hold2", "hold3"], "repetitions": 1, "per_round": 1})
+
+        def freeze(**arms):
+            for arm, text in arms.items():
+                made = self.call("allocate", arm=arm)
+                (Path(made["worktree"]) / "product.txt").write_text(text)
+                self.call("freeze", arm=arm, message=arm, writers_stopped=True)
+
+        def climb(arms, decision, case):
+            while (step := self.call("next", arms=arms))["trials"]:
+                self.assertEqual(self.call("parallel", batch=decision + str(len(step["trials"])) + step["trials"][0]["case"],
+                                           max_workers=4, trials=step["trials"])["status"], "complete")
+            ready = step["ready"][0]
+            self.assertEqual(self.call("compare", decision=decision, **ready)["decision"], "eligible")
+            self.call("select", decision=decision)
+            self.assert_call_fails("reopen")
+            runs = {"baseline": decision + "-b", "candidate": decision + "-c"}
+            for side, key in runs.items():
+                self.call("run", side=side, arm=ready["arm"], split="confirmation", case=case, rep=0, run_key=key)
+            return ready["arm"], step, self.call("confirm", **{side: [key] for side, key in runs.items()})["decision"]
+
+        freeze(overfit="9 0", real="5 5", weak="2 2", broken="99 99")
+        arms = ["overfit", "real", "weak", "broken"]
+        winner, step, verdict = climb(arms, "one", "hold1")
+        self.assertEqual((winner, verdict), ("overfit", "reject"))
+        self.assertEqual({arm: item["reason"].split()[0] for arm, item in step["dropped"].items()},
+                         {"broken": "required", "weak": "behind"})
+        self.assertEqual(self.call("status")["ledger"]["settled_trials"], 3 * 8 + 4 + 4 + 2)
+        self.call("reopen")
+        self.assertIn("already failed confirmation", self.refusal("select", decision="one"))
+        self.assertEqual(climb(arms[1:], "two", "hold2")[::2], ("real", "eligible"))
+        self.call("promote", arm="real", decision="two")
+        freeze(better="8 8")
+        self.assertEqual(climb(["better"], "three", "hold3")[::2], ("better", "eligible"))
+        self.call("promote", arm="better", decision="three")
+        log = self.call("history")
+        self.assertEqual({row["arm"]: (row["confirmation"], row["promoted"]) for row in log["attempts"]},
+                         {"overfit": ("reject", False), "real": ("eligible", True), "better": ("eligible", True),
+                          "weak": ("not run", False), "broken": ("not run", False)})
+        self.assertNotIn("hold", json.dumps(log["attempts"]))
+        self.assertIn("reserve is exhausted", self.refusal("next", arms=["better"]))
+
+    def test_stochastic_search_stops_early_and_retests_a_suspected_loss(self):
+        self.grader.write_text(
+            "import json,sys\nfrom pathlib import Path\n"
+            "gain, loss = map(float, Path('product.txt').read_text().split())\n"
+            "print(json.dumps({'gates': {'submit': True}, 'work_count': 1,\n"
+            " 'metrics': {'recovery': gain, 'safety': -loss if sys.argv[1] == 'a' else 0}}))\n")
+        (self.source / "product.txt").write_text("0 0")
+        self._commit_scores()
+        rule = self._gate(*"abcdefgh", repetitions=3, deterministic=False, noise_floor=0.1, guardrail_retests=2,
+                          guardrails=[{"metric": "safety", "direction": "higher", "tolerance": 0.5}])
+        self._init("early", 60, registry=self._check_registry("{{case}}"), evaluation=rule)
+        for arm, text in {"harmful": "9 0.6", "useful": "5 0.4"}.items():
+            self._arm(arm, text)
+        batches = []
+
+        def measure(*arms):
+            while (step := self.call("next", arms=list(arms)))["trials"]:
+                batches.append([(trial.get("arm"), trial["case"], trial["rep"]) for trial in step["trials"]])
+                self.call("parallel", batch=f"batch{len(batches)}", max_workers=4, trials=step["trials"])
+            return step
+
+        # Two of three repetitions suffice, and only the suspicious case is retried.
+        self.assertIn("safety regressed for case a", measure("harmful", "useful")["dropped"]["harmful"]["reason"])
+        self.assertEqual(batches[-1], [(None, "a", 3), (None, "a", 4), ("harmful", "a", 3), ("harmful", "a", 4)])
+        ready = measure("useful")["ready"][0]
+        self.assertEqual(batches[-1], [("useful", "a", 3), ("useful", "a", 4)])
+        self.assertEqual(self.call("status")["ledger"]["settled_trials"], 3 * (2 * 8 + 2))
+        looks = [self.root / "runs" / f"{key}.json" for key in ready["candidate"]]
+        planned = [path.stem for path in looks if json.loads(path.read_text())["rep"] < 3]
+        hidden = self.refusal("compare", decision="hidden", **{**ready, "candidate": planned})
+        self.assertIn("leaves out finished guardrail retests", hidden)
+        self.assertEqual(self.call("compare", decision="won", **ready)["decision"], "eligible")
+
     def test_same_contract_evaluator_revision_rebaselines_old_runs(self):
         self._init("same", 6)
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        self.call("freeze", arm="fix", message="fix", writers_stopped=True)
-        self.call("run", side="baseline", rep=0, run_key="old")
-        self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
+        self._fixed()
         old = hashlib.sha256(self.contract.read_bytes()).hexdigest()
         self.call("feedback", id="F3", observation="evaluation omitted a case",
                   interpretation="improve evaluator", counterexample="faulty result", old_contract=old,
@@ -328,9 +384,7 @@ def print(*args, **kwargs):
         revised.write_text(self.grader.read_text() + "# revised evaluator\n")
         registry = {"check": {"argv": [sys.executable, str(revised)], "cwd": "."}}
         calibration = self._calibration(revised, registry)
-        evaluation = {"cases": ["one"], "repetitions": 1, "required_gates": ["submit"],
-                      "candidate_only_gates": ["preserves"], "metric": "recovery", "direction": "higher",
-                      "min_gain": 1, "noise_floor": 0, "deterministic": True}
+        evaluation = self._gate("one", candidate_only_gates=["preserves"])
         self.call("revise", feedback="F3", contract_file=str(self.contract), evaluator_file=str(revised),
                   registry=registry, evaluation=evaluation, calibration=calibration)
         self.assert_call_fails("compare", arm="fix", baseline=["old"], candidate=["new"], decision="old-runs")
@@ -364,13 +418,8 @@ def print(*args, **kwargs):
         self.assertFalse((self.root / "ledger.sqlite3").exists())
 
     def test_feature_experiment_and_evidence_revalidation(self):
-        self._init("recovery", evaluation={"case": "invalid-field", "repetitions": 1,
-                                           "required_gates": ["submit"], "metric": "recovery",
-                                           "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                                           "deterministic": True})
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        frozen = self.call("freeze", arm="fix", message="Preserve fields", writers_stopped=True)
+        self._init("recovery", evaluation=self._gate("invalid-field"))
+        frozen = self._arm("fix", "preserves fields")
         self.call("run", side="baseline", rep=0, run_key="old")
         self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
         compared = self.call("compare", arm="fix", baseline=["old"], candidate=["new"],
@@ -388,13 +437,8 @@ def print(*args, **kwargs):
         self.grader.write_text(
             "import json\nprint(json.dumps({'gates': {'submit': True}, "
             "'metrics': {'recovery': 1}, 'work_count': 1}))\n")
-        self._init("feedback", 6, evaluation={"case": "invalid-field", "repetitions": 1,
-                                              "required_gates": ["submit"], "metric": "recovery",
-                                              "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                                              "deterministic": True})
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        source_identity = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
+        self._init("feedback", 6, evaluation=self._gate("invalid-field"))
+        source_identity = self._arm("fix", "preserves fields")
         twin = self.call("allocate", arm="twin")
         (Path(twin["worktree"]) / "product.txt").write_text("preserves fields")
         target_identity = self.call("freeze", arm="twin", message="twin", writers_stopped=True)
@@ -417,10 +461,7 @@ def print(*args, **kwargs):
         self.call("feedback", id="F1", observation="I must re-enter valid fields",
                   interpretation="Preserve valid entries", counterexample="Shorter flow drops values",
                   old_contract=old_hash, new_contract=new_hash, changes=["recovery rubric"])
-        new_evaluation = {"cases": ["invalid-field"], "repetitions": 1,
-                          "required_gates": ["submit"], "candidate_only_gates": ["preserves"],
-                          "metric": "recovery", "direction": "higher", "min_gain": 1,
-                          "noise_floor": 0, "deterministic": True}
+        new_evaluation = self._gate("invalid-field", candidate_only_gates=["preserves"])
         registry = {"check": {"argv": [sys.executable, str(revised_grader)], "cwd": "."}}
         calibration = self._calibration(revised_grader, registry)
         self.call("revise", feedback="F1", contract_file=str(revised_contract),
@@ -492,34 +533,42 @@ def print(*args, **kwargs):
 
     def _recover_compared(self):
         self._init("recover")
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        frozen = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
-        self.call("run", side="baseline", rep=0, run_key="old")
-        self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
+        frozen = self._fixed()
         self.call("compare", arm="fix", baseline=["old"], candidate=["new"], decision="choose")
         return frozen
 
-    def test_recover_pretransaction_intent_revalidates_and_retries(self):
-        candidate = self._recover_compared()
-        repo = self.root / "repo.git"
-        generation = subprocess.check_output(["git", "--git-dir", str(repo), "rev-parse",
-                         "refs/tkstack/generation/recover"], text=True).strip()
-        new_generation = subprocess.run(["git", "--git-dir", str(repo), "hash-object", "-w", "--stdin"],
-                             input="new generation", text=True, capture_output=True, check=True).stdout.strip()
-        intents = self.root / "promotions"
-        intents.mkdir()
-        intent = {"expected": self.base, "candidate": candidate["commit"],
-                  "expected_generation": generation, "new_generation": new_generation,
-                  "state": "intent",
-                  "decision_sha256": hashlib.sha256((self.root / "decisions/choose.json").read_bytes()).hexdigest(),
-                  "config_sha256": hashlib.sha256((self.root / "experiment.json").read_bytes()).hexdigest()}
+    def _commit_scores(self):
+        self.git("-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qam", "scores")
+        self.base = self.git("rev-parse", "HEAD")
+
+    def _arm(self, name, text):
+        made = self.call("allocate", arm=name)
+        (Path(made["worktree"]) / "product.txt").write_text(text)
+        return self.call("freeze", arm=name, message=name, writers_stopped=True)
+
+    def _write_intent(self, candidate):
+        repo = ["git", "--git-dir", str(self.root / "repo.git")]
+        digest = lambda path: hashlib.sha256((self.root / path).read_bytes()).hexdigest()
+        intent = {"expected": self.base, "candidate": candidate["commit"], "state": "intent",
+                  "expected_generation": subprocess.check_output(
+                      [*repo, "rev-parse", "refs/tkstack/generation/recover"], text=True).strip(),
+                  "new_generation": subprocess.run([*repo, "hash-object", "-w", "--stdin"], input="new generation",
+                      text=True, capture_output=True, check=True).stdout.strip(),
+                  "decision_sha256": digest("decisions/choose.json"), "config_sha256": digest("experiment.json")}
         payload = json.dumps(intent, sort_keys=True, separators=(",", ":"))
         with sqlite3.connect(self.root / "ledger.sqlite3") as db:
             db.execute("CREATE TABLE controller_promotion_intents "
                        "(decision TEXT PRIMARY KEY, payload TEXT NOT NULL, sha256 TEXT NOT NULL)")
             db.execute("INSERT INTO controller_promotion_intents VALUES (?, ?, ?)",
                        ("choose", payload, hashlib.sha256(payload.encode()).hexdigest()))
+        (self.root / "promotions").mkdir()
+        return intent, payload
+
+    def test_recover_pretransaction_intent_revalidates_and_retries(self):
+        candidate = self._recover_compared()
+        intents = self.root / "promotions"
+        intent, payload = self._write_intent(candidate)
+        generation, new_generation = intent["expected_generation"], intent["new_generation"]
         # A crash between the database commit and readable file publication is recoverable.
         self.assertEqual(self.call("recover", decision="choose")["state"], "unresolved")
         self.assertEqual(json.loads((intents / "choose.json").read_text()), intent)
@@ -549,31 +598,12 @@ def print(*args, **kwargs):
 
     def test_recovery_rejects_intent_not_bound_to_saved_decision(self):
         self._init("recover")
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        good = self.call("freeze", arm="fix", message="fix", writers_stopped=True)
-        bad_arm = self.call("allocate", arm="bad")
-        (Path(bad_arm["worktree"]) / "product.txt").write_text("loses more fields")
-        bad = self.call("freeze", arm="bad", message="bad", writers_stopped=True)
+        good = self._arm("fix", "preserves fields")
+        bad = self._arm("bad", "loses more fields")
         self.call("run", side="baseline", rep=0, run_key="old")
         self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
         self.call("compare", arm="fix", baseline=["old"], candidate=["new"], decision="choose")
-        repo = self.root / "repo.git"
-        gen = subprocess.check_output(["git", "--git-dir", str(repo), "rev-parse",
-            "refs/tkstack/generation/recover"], text=True).strip()
-        new_gen = subprocess.run(["git", "--git-dir", str(repo), "hash-object", "-w", "--stdin"],
-            input="next generation", text=True, capture_output=True, check=True).stdout.strip()
-        intent = {"expected": self.base, "candidate": bad["commit"], "expected_generation": gen,
-                  "new_generation": new_gen, "state": "intent",
-                  "decision_sha256": hashlib.sha256((self.root / "decisions/choose.json").read_bytes()).hexdigest(),
-                  "config_sha256": hashlib.sha256((self.root / "experiment.json").read_bytes()).hexdigest()}
-        payload = json.dumps(intent, sort_keys=True, separators=(",", ":"))
-        with sqlite3.connect(self.root / "ledger.sqlite3") as db:
-            db.execute("CREATE TABLE controller_promotion_intents "
-                       "(decision TEXT PRIMARY KEY, payload TEXT NOT NULL, sha256 TEXT NOT NULL)")
-            db.execute("INSERT INTO controller_promotion_intents VALUES (?, ?, ?)",
-                       ("choose", payload, hashlib.sha256(payload.encode()).hexdigest()))
-        (self.root / "promotions").mkdir()
+        intent, _ = self._write_intent(bad)
         (self.root / "promotions/choose.json").write_text(json.dumps(intent))
         self.assert_call_fails("recover", decision="choose", retry=True)
         self.assertEqual(self.call("status")["integration"], self.base)
@@ -652,13 +682,8 @@ def print(*args, **kwargs):
             "{'recovery': (3 if good else 1) + (1 if sys.argv[1] == 'second' else 0)}, "
             "'work_count': 1}))\n")
         self._init("cases", 4, registry=self._check_registry("{{case}}"),
-                   evaluation={"cases": ["first", "second"], "repetitions": 1,
-                               "required_gates": ["submit"], "metric": "recovery",
-                               "direction": "higher", "min_gain": 1, "noise_floor": 0,
-                               "deterministic": True})
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        self.call("freeze", arm="fix", message="fix", writers_stopped=True)
+                   evaluation=self._gate("first", "second"))
+        self._arm("fix", "preserves fields")
         for case in ("first", "second"):
             self.call("run", side="baseline", case=case, rep=0, run_key="old-" + case)
             self.call("run", side="candidate", arm="fix", case=case, rep=0, run_key="new-" + case)
@@ -669,11 +694,7 @@ def print(*args, **kwargs):
 
     def test_modified_receipt_cannot_inflate_result(self):
         self._init("receipts")
-        arm = self.call("allocate", arm="fix")
-        (Path(arm["worktree"]) / "product.txt").write_text("preserves fields")
-        self.call("freeze", arm="fix", message="fix", writers_stopped=True)
-        self.call("run", side="baseline", rep=0, run_key="old")
-        self.call("run", side="candidate", arm="fix", rep=0, run_key="new")
+        self._fixed()
         receipt = self.root / "runs" / "new.json"
         record = json.loads(receipt.read_text())
         record["result"]["stdout"] = '{"gates":{"submit":true},"metrics":{"recovery":100},"work_count":1}'
@@ -681,13 +702,8 @@ def print(*args, **kwargs):
         artifact.write_text(record["result"]["stdout"])
         record["artifact_sha256"] = hashlib.sha256(artifact.read_bytes()).hexdigest()
         receipt.write_text(json.dumps(record))
-        request = self.directory / "bad-receipt.json"
-        request.write_text(json.dumps({"action":"compare", "root":str(self.root), "arm":"fix",
-                                       "baseline":["old"], "candidate":["new"], "decision":"bad"}))
-        result = subprocess.run([sys.executable, str(SCRIPT), "--request", str(request)],
-                                text=True, capture_output=True)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("settled ledger", result.stderr)
+        self.assertIn("settled ledger", self.refusal(
+            "compare", arm="fix", baseline=["old"], candidate=["new"], decision="bad"))
 
     def test_manual_commit_outside_scope_cannot_be_trialed(self):
         self._init("scope")
@@ -698,13 +714,8 @@ def print(*args, **kwargs):
         subprocess.run(["git", "-C", str(worktree), "add", "."], check=True)
         subprocess.run(["git", "-C", str(worktree), "-c", "user.name=T",
                         "-c", "user.email=t@example.invalid", "commit", "-qm", "outside"], check=True)
-        request = self.directory / "scope.json"
-        request.write_text(json.dumps({"action":"run", "root":str(self.root), "side":"candidate",
-                                       "arm":"fix", "rep":0, "run_key":"bad"}))
-        result = subprocess.run([sys.executable, str(SCRIPT), "--request", str(request)],
-                                text=True, capture_output=True)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("scoped freeze", result.stderr)
+        self.assertIn("scoped freeze", self.refusal(
+            "run", side="candidate", arm="fix", rep=0, run_key="bad"))
         self.assertEqual(self.call("status")["ledger"]["reserved_trials"], 0)
 
     def test_declared_evaluator_dependency_drift_stops_execution(self):
@@ -712,13 +723,7 @@ def print(*args, **kwargs):
         dependency.write_text("original")
         self._init("dependency", evaluator_dependencies=[str(dependency)])
         dependency.write_text("changed")
-        request = self.directory / "dependency.json"
-        request.write_text(json.dumps({"action":"run", "root":str(self.root), "side":"baseline",
-                                       "rep":0, "run_key":"bad"}))
-        result = subprocess.run([sys.executable, str(SCRIPT), "--request", str(request)],
-                                text=True, capture_output=True)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("dependency changed", result.stderr)
+        self.assertIn("dependency changed", self.refusal("run", side="baseline", rep=0, run_key="bad"))
         self.assertEqual(self.call("status")["ledger"]["reserved_trials"], 0)
 
     def test_completed_receipt_can_recover_interrupted_settlement(self):
@@ -757,9 +762,7 @@ def print(*args, **kwargs):
             "target": "check", "registry": {
                 "check": {"argv": [sys.executable, str(self.grader)], "cwd": "."}},
             "contract_file": str(self.contract), "evaluator_file": str(self.grader),
-            "evaluation": {"case": "one", "repetitions": 1, "required_gates": ["submit"],
-                           "metric": "recovery", "direction": "higher", "min_gain": 1,
-                           "noise_floor": 0, "deterministic": True},
+            "evaluation": self._gate("one"),
             "max_trials": 2, "max_tokens": 0})
         def invoke(action, **fields):
             request.write_text(json.dumps({"action": action, "root": str(self.root), **fields}))

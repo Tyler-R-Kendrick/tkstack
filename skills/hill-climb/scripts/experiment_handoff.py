@@ -31,8 +31,8 @@ def _delivery_git(delivery, *args, index=None, text=True):
     return result.stdout
 
 
-def _assessment(core, root, config, saved, base, candidate, generation, split):
-    spec = core.evaluation_spec(config, base, candidate, split)
+def _assessment(core, root, config, saved, base, candidate, generation, split, assignments=None):
+    spec = core.evaluation_spec(config, base, candidate, split, assignments)
     before = core.rows_for(root, config, saved['baseline_keys'], 'baseline', base,
                            split, revision=core.config_digest(root), generation=generation)
     after = core.rows_for(root, config, saved['candidate_keys'], 'candidate', candidate,
@@ -74,7 +74,8 @@ def handoff_locked(core, root, config, git, decision_id, delivery):
                 confirmation['selection_digest'] != core.digest(selection_path)):
             raise ValueError('confirmation does not match the promoted decision')
         verified = _assessment(core, root, config, confirmation, base, candidate,
-                               intent['expected_generation'], 'confirmation')
+                               intent['expected_generation'], 'confirmation',
+                               core.confirmation_round(root, config, selection_path))
         if (verified['result']['decision'] != 'eligible' or
                 verified != {key: confirmation[key] for key in ('result', 'spec', 'baseline', 'candidate')}):
             raise ValueError('confirmation evidence changed since promotion')

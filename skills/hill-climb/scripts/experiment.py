@@ -51,7 +51,7 @@ def digest(path):
 def check_evaluation_fields(evaluation):
     allowed = {"case", "cases", "repetitions", "required_gates", "candidate_only_gates",
                "required_qualitative", "metric", "direction", "min_gain", "noise_floor",
-               "deterministic", "guardrails"}
+               "deterministic", "guardrails", "looks", "guardrail_retests"}
     if not isinstance(evaluation, dict) or set(evaluation) - allowed:
         raise ValueError("unknown or reserved evaluation fields")
 
@@ -232,6 +232,41 @@ def config_for(root):
     if "backend" in config:
         raise ValueError("A separate evaluation harness is not supported")
     return config
+
+
+def check_confirmation(confirmation):
+    """Validate holdout assignments. per_round draws a fresh slice for each finalist."""
+    if not isinstance(confirmation, dict) or set(confirmation) - {"per_round"} != {"cases", "repetitions"}:
+        raise ValueError("confirmation must specify cases and repetitions")
+    cases, repetitions = confirmation["cases"], confirmation["repetitions"]
+    if (not isinstance(cases, list) or not cases or
+            any(not isinstance(case, str) or not case.strip() for case in cases) or
+            len(set(cases)) != len(cases)):
+        raise ValueError("confirmation cases must be nonempty and unique")
+    if type(repetitions) is not int or not 1 <= repetitions <= 100:
+        raise ValueError("confirmation repetitions must be between 1 and 100")
+    size = confirmation.get("per_round", len(cases))
+    if type(size) is not int or not 1 <= size <= len(cases):
+        raise ValueError("per_round must be between 1 and the number of confirmation cases")
+
+
+def exposed_confirmation(root):
+    return {read(path)["case"] for path in (root / "confirmation-claims").glob("*/*.json")}
+
+
+def confirmation_round(root, config, selection=None):
+    """Assignments for one finalist, fixed by its selection record before any exposure."""
+    confirmation = config["confirmation"]
+    if "per_round" not in confirmation:
+        return confirmation
+    if selection is not None and selection.is_file():
+        cases = read(selection)["confirmation_cases"]
+    else:
+        used = exposed_confirmation(root)
+        cases = [case for case in confirmation["cases"] if case not in used][:confirmation["per_round"]]
+        if len(cases) < confirmation["per_round"]:
+            raise ValueError("confirmation reserve is exhausted; revise with fresh cases")
+    return {"cases": cases, "repetitions": confirmation["repetitions"]}
 
 
 def check_inputs(config):
@@ -473,13 +508,18 @@ def approved_identity(root, config, git, arm):
     return identity
 
 
-def evaluation_spec(config, baseline, candidate, split="selection"):
+def repetition_limit(assignments):
+    """Planned repetitions plus the guardrail retests that only selection has."""
+    return assignments["repetitions"] + assignments.get("guardrail_retests", 0)
+
+
+def evaluation_spec(config, baseline, candidate, split="selection", confirmation=None):
     evaluation = config["evaluation"]
     check_evaluation_fields(evaluation)
-    assignments = evaluation if split == "selection" else config["confirmation"]
+    assignments = evaluation if split == "selection" else confirmation or config["confirmation"]
     return {
         **{key: value for key, value in evaluation.items()
-           if key not in ("cases", "repetitions")},
+           if key not in ("cases", "repetitions", *(() if split == "selection" else ("looks", "guardrail_retests")))},
         "version": 1,
         "contract": config["contract"]["sha256"],
         "evaluator": config["evaluator"]["sha256"],
@@ -521,7 +561,8 @@ def initialize(request, root):
     repetitions = evaluation.get("repetitions")
     if type(repetitions) is not int or not 1 <= repetitions <= 100:
         raise ValueError("repetitions must be between 1 and 100")
-    evaluation = dict(evaluation)
+    from experiment_search import with_schedule
+    evaluation = dict(with_schedule(evaluation))
     if "case" in evaluation:
         if "cases" in evaluation:
             raise ValueError("choose case or cases, not both")
@@ -533,15 +574,9 @@ def initialize(request, root):
         raise ValueError("cases must be a nonempty unique list of strings")
     confirmation = request.get("confirmation")
     if confirmation is not None:
-        if not isinstance(confirmation, dict) or set(confirmation) != {"cases", "repetitions"}:
-            raise ValueError("confirmation must specify cases and repetitions")
-        heldout = confirmation["cases"]
-        if (not isinstance(heldout, list) or not heldout or
-                any(not isinstance(case, str) or not case.strip() for case in heldout) or
-                len(set(heldout)) != len(heldout) or set(heldout) & set(cases)):
-            raise ValueError("confirmation cases must be nonempty, unique, and disjoint from selection")
-        if type(confirmation["repetitions"]) is not int or not 1 <= confirmation["repetitions"] <= 100:
-            raise ValueError("confirmation repetitions must be between 1 and 100")
+        check_confirmation(confirmation)
+        if set(confirmation["cases"]) & set(cases):
+            raise ValueError("confirmation cases must be disjoint from selection")
     if entry is not None and (len(cases) > 1 or confirmation is not None) and "{{case}}" not in entry["argv"]:
         raise ValueError("multi-case targets must pass {{case}} as an argument")
     if entry is not None and "{{case_file}}" not in entry["argv"]:
@@ -690,7 +725,14 @@ def compare_runs(root, config, git, arm, baseline_keys, candidate_keys, split="s
     candidate = approved_identity(root, config, git, arm)
     if candidate["tree"] == baseline["tree"]:
         raise ValueError("candidate tree is identical to baseline")
-    spec = evaluation_spec(config, baseline, candidate, split)
+    spec = evaluation_spec(config, baseline, candidate, split,
+                           confirmation_round(root, config, selection_path(root, git, config))
+                           if split == "confirmation" else None)
+    if split == "selection" and config["evaluation"].get("guardrail_retests"):
+        from experiment_search import omitted_retests
+        omitted = omitted_retests(sys.modules[__name__], root, config, git, baseline, candidate, candidate_keys)
+        if omitted:
+            raise ValueError("comparison leaves out finished guardrail retests for " + ", ".join(omitted))
     before = rows_for(root, config, baseline_keys, "baseline", baseline, split)
     after = rows_for(root, config, candidate_keys, "candidate", candidate, split)
     result = compare(spec, before, after, root / "evidence")
@@ -708,8 +750,9 @@ def confirmation_path(root, git, config):
 def check_case_separation(root, config):
     """Reject cases already exposed on the opposite side, across generations."""
     selection = set(config["evaluation"]["cases"])
-    confirmation = set(config.get("confirmation", {}).get("cases", []))
-    if selection & confirmation:
+    pool = set(config.get("confirmation", {}).get("cases", []))
+    confirmation = set(confirmation_round(root, config)["cases"]) if pool else set()
+    if selection & pool:
         raise ValueError("selection and confirmation cases must be disjoint")
     exposed_confirmation = set()
     exposed_confirmation_inputs = set()
@@ -754,13 +797,7 @@ def validate_revised_cases(config):
         raise ValueError("invalid selection assignments")
     confirmation = config.get("confirmation")
     if confirmation is not None:
-        if not isinstance(confirmation, dict) or set(confirmation) != {"cases", "repetitions"}:
-            raise ValueError("confirmation must specify cases and repetitions")
-        cases2, reps2 = confirmation["cases"], confirmation["repetitions"]
-        if (not isinstance(cases2, list) or not cases2 or
-                any(not isinstance(case, str) or not case.strip() for case in cases2) or
-                len(cases2) != len(set(cases2)) or type(reps2) is not int or not 1 <= reps2 <= 100):
-            raise ValueError("invalid confirmation assignments")
+        check_confirmation(confirmation)
     if "backend" not in config:
         entry = config["registry"][config["target"]]
         if (not isinstance(entry, dict) or set(entry) != {"argv", "cwd"} or
@@ -821,12 +858,12 @@ def run(request, root, config, git, ledger):
             raise ValueError("confirmation has already been evaluated")
         if request.get("side") == "candidate" and request.get("arm") != decision["arm"]:
             raise ValueError("confirmation requires the selected arm")
-        assignments = config["confirmation"]
+        assignments = confirmation_round(root, config, selection_path(root, git, config))
     side = request["side"]
     rep = request["rep"]
     if side not in ("baseline", "candidate"):
         raise ValueError("side must be baseline or candidate")
-    if type(rep) is not int or not 0 <= rep < assignments["repetitions"]:
+    if type(rep) is not int or not 0 <= rep < repetition_limit(assignments):
         raise ValueError("rep outside the frozen assignment")
     cases = assignments["cases"]
     case = request.get("case", cases[0] if len(cases) == 1 else None)
@@ -1055,7 +1092,7 @@ def execute(request):
     root = Path(request["root"]).resolve()
     if action == "init":
         return initialize(request, root)
-    exclusive = action not in ("status", "compare", "calibrate", "regrade")
+    exclusive = action not in ("status", "compare", "calibrate", "regrade", "next", "history")
     with controller_lock(root, exclusive):
         return execute_locked(request, root)
 
@@ -1334,6 +1371,12 @@ def execute_locked(request, root):
             raise ValueError("selection decision no longer qualifies")
         selection = {"decision": decision_id, "decision_digest": digest(decision_path),
                      "config_digest": config_digest(root)}
+        failed = [read(path) for path in (root / "failed-confirmations").glob("*.json")]
+        if any(item["tree"] == decision["spec"]["candidate"]["tree"] and
+               item["config_digest"] == config_digest(root) for item in failed):
+            raise ValueError("this candidate already failed confirmation")
+        if "per_round" in config["confirmation"]:
+            selection["confirmation_cases"] = confirmation_round(root, config)["cases"]
         write_new(selection_path(root, git, config), selection)
         return {"decision": decision_id, "candidate": decision["spec"]["candidate"]}
     if action == "confirm":
@@ -1344,6 +1387,34 @@ def execute_locked(request, root):
             "baseline_keys": request["baseline"], "candidate_keys": request["candidate"], **assessment,
         })
         return assessment["result"]
+    if action == "reopen":
+        # A failed finalist stays failed. Its cases stay exposed. Continue the
+        # same frozen comparison only with unexposed cases from the reserve.
+        chosen, outcome = selection_path(root, git, config), confirmation_path(root, git, config)
+        if "per_round" not in config.get("confirmation", {}):
+            raise ValueError("reopen requires a confirmation reserve")
+        if not outcome.is_file() or read(outcome)["result"]["decision"] == "eligible":
+            raise ValueError("reopen requires a failed confirmation")
+        confirmation_round(root, config)
+        failed = read(outcome)
+        saved = root / "failed-confirmations" / (digest(outcome) + ".json")
+        if not saved.exists():
+            write_new(saved, {"tree": failed["spec"]["candidate"]["tree"], "config_digest": config_digest(root),
+                              "selection": read(chosen), "confirmation": failed})
+        # The outcome goes last so an interrupted reopen can be repeated.
+        chosen.unlink(missing_ok=True)
+        outcome.unlink()
+        return {"reopened": True, "failed_candidate": failed["spec"]["candidate"]}
+    if action == "next":
+        from experiment_search import next_trials
+        if selection_path(root, git, config).exists():
+            raise ValueError("selection is locked after selecting a finalist")
+        check_inputs(config)
+        check_case_separation(root, config)
+        return next_trials(sys.modules[__name__], root, config, git, request["arms"])
+    if action == "history":
+        from experiment_search import history
+        return history(sys.modules[__name__], root, config, git, request.get("limit", 20))
     if action == "promote":
         if "confirmation" in config:
             require_confirmation(root, config, git, name(request["decision"]))
@@ -1460,6 +1531,9 @@ def execute_locked(request, root):
         # Preserve the comparison rules unless a new one is explicitly supplied.
         updated["evaluation"] = dict(request.get("evaluation", config["evaluation"]))
         check_evaluation_fields(updated["evaluation"])
+        if "evaluation" in request:
+            from experiment_search import with_schedule
+            updated["evaluation"] = dict(with_schedule(updated["evaluation"]))
         if "case" in updated["evaluation"]:
             if "cases" in updated["evaluation"]:
                 raise ValueError("choose case or cases, not both")
@@ -1470,15 +1544,8 @@ def execute_locked(request, root):
             updated["confirmation"] = request["confirmation"]
         if selection_path(root, git, config).exists():
             confirmation = request["confirmation"]
-            if not isinstance(confirmation, dict) or set(confirmation) != {"cases", "repetitions"}:
-                raise ValueError("confirmation must specify cases and repetitions")
+            check_confirmation(confirmation)
             new_cases = confirmation["cases"]
-            if (not isinstance(new_cases, list) or not new_cases or
-                    any(not isinstance(case, str) or not case.strip() for case in new_cases) or
-                    len(set(new_cases)) != len(new_cases) or
-                    type(confirmation["repetitions"]) is not int or
-                    not 1 <= confirmation["repetitions"] <= 100):
-                raise ValueError("invalid fresh confirmation assignments")
             used_cases = set()
             for path in [root / "experiment.json", *(root / "revisions").glob("*.json")]:
                 previous = read(path)
@@ -1509,7 +1576,7 @@ def execute_locked(request, root):
         old_command_hash = target_digest(config["registry"], config["executable"],
                                          config.get("evaluator_dependencies", []), config.get("backend"))
         score_fields = ("metric", "direction", "min_gain", "noise_floor", "deterministic",
-                        "guardrails", "required_qualitative")
+                        "guardrails", "required_qualitative", "looks", "guardrail_retests")
         scores_changed = (updated["contract"]["sha256"] != config["contract"]["sha256"] or
                           updated["evaluator"]["sha256"] != config["evaluator"]["sha256"] or
                           command_hash != old_command_hash or

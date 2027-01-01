@@ -21,7 +21,7 @@
       },
       {
         "rule": "tests.constant-oracle",
-        "path": "tests/test_experiment_integration.py:ExperimentIntegrationTests.test_confirmation_rejects_regression_and_reused_selection",
+        "path": "tests/test_experiment_integration.py:ExperimentIntegrationTests.test_reserve_supports_search_reopen_and_repeated_promotion",
         "reason": "assert_call_fails executes the controller and asserts its nonzero exit; this test also checks the relevant state or diagnostic."
       },
       {

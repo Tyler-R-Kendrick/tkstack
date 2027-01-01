@@ -107,7 +107,7 @@ def _prepare(root, config, git, trials):
         _, decision = experiment.selected_finalist(root, config, git)
         if experiment.confirmation_path(root, git, config).exists():
             raise ValueError("confirmation has already been evaluated")
-        assignments = config["confirmation"]
+        assignments = experiment.confirmation_round(root, config, experiment.selection_path(root, git, config))
     prepared = []
     seen = set()
     for trial in trials:
@@ -120,7 +120,7 @@ def _prepare(root, config, git, trials):
             raise ValueError("side must be baseline or candidate")
         if side == "baseline" and "arm" in trial:
             raise ValueError("baseline trial must not name an arm")
-        if type(rep) is not int or not 0 <= rep < assignments["repetitions"]:
+        if type(rep) is not int or not 0 <= rep < experiment.repetition_limit(assignments):
             raise ValueError("rep outside the frozen assignment")
         cases = assignments["cases"]
         case = trial.get("case", cases[0] if len(cases) == 1 else None)

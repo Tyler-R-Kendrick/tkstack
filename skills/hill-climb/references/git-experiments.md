@@ -284,6 +284,9 @@ each JSON response before continuing.
 | `run` | `side` (`baseline` or `candidate`), `rep`, unique `run_key`, and `arm` for a candidate. Use `split: confirmation` for a selected finalist. | Reserve one trial, execute the target on the frozen tree, and retain output and accounting. |
 | `compare` | `arm`, `baseline` and `candidate` arrays of run keys, unique `decision` | Save a paired comparison. Incomplete or mismatched evidence is inconclusive. |
 | `select` | `decision` | Lock the eligible finalist before running configured confirmation cases. |
+| `next` | `arms` | Return the next paired selection trials with run keys, the dropped arms, and arms ready to compare. Read-only. |
+| `history` | optional `limit` (default 20) | Summarize earlier attempts for the next hypothesis. Read-only. |
+| `reopen` | none | After a failed confirmation, retain the failure and continue with the other arms. Requires a `per_round` reserve. |
 | `confirm` | `baseline` and `candidate` arrays of confirmation run keys | Compare the selected finalist with its baseline on the disjoint confirmation assignments. |
 | `promote` | `arm`, `decision` | Revalidate the eligible evidence and advance a private integration ref with a generation and receipt ref in a Git ref transaction. |
 | `handoff` | `decision`, `delivery`, `writers_stopped: true` | Revalidate the promoted result and stage its exact tree into an owned clean delivery worktree. |
@@ -299,10 +302,70 @@ each JSON response before continuing.
 | `regrade-capture` | `capture`, `old_decision`, `new_decision` | Reconstruct Git submission snapshots, retain the case inputs, and build a four-cell matrix from settled controller receipts. |
 
 For a stochastic metric, each case requires at least two baseline repetitions
-and a positive `noise_floor`. The comparator checks gain against both that floor
-and the largest observed within-case baseline standard deviation. This is a
-conservative screen; it does not establish independent samples or replace a
-domain-specific uncertainty analysis.
+and a positive `noise_floor`. The gain minus its uncertainty must reach
+`min_gain`, and the gain must exceed the floor. Uncertainty is the larger of the
+paired case-level 95% half-width and `gain_noise_half_width`, which pools the
+repeat noise of both sides over all trials. More cases or repetitions therefore
+make a real gain easier to establish. This assumes independent repetitions and
+does not replace a domain-specific uncertainty analysis.
+
+### Stop early and retest
+
+`init` adds two fields to a stochastic evaluation unless you set them:
+
+| Field | Default | Effect |
+| --- | --- | --- |
+| `looks` | 2, 3, 5, 8, … below `repetitions` | Repetition counts at which a comparison may already accept a clear gain. `[]` turns this off. |
+| `guardrail_retests` | 10 with guardrails, else 0 | Fresh repetitions that decide a suspected guardrail loss. 0 turns this off. |
+
+**Why stopping early is safe.** A false win means accepting a gain below
+`min_gain`. The full comparison may err with probability 0.65 × 2.5%. The early
+looks share the other 0.35 × 2.5% equally. The chance that any of them errs is
+at most the sum, 2.5%, however the looks depend on each other. An early look can
+accept, or reject for a failed gate or retest. It never rejects for a weak gain.
+
+**Why retests are safe.** A case whose guardrail falls by more than half the
+tolerance is only suspected. It runs again on both sides, and those fresh trials
+alone decide it. The unlucky draw that raised suspicion cannot also convict, and
+a real loss cannot hide behind a lucky one. Fresh trials reject a loss beyond the
+tolerance and beyond what noise explains across all guarded cases (2.5%). A
+comparison that leaves out finished retests fails.
+
+`guardrail_detectable_loss` in the result is the size of loss in one case that
+these trials catch at least 97.5% of the time. Add repetitions or retests when it
+is larger than you can accept. All of this assumes independent, roughly normal
+repeats with one noise level per side.
+
+With `guardrail_retests` at 0, one case blocks when its decline exceeds both the
+tolerance and repeat noise. A decline that noise could explain appears in
+`guardrail_watch` without blocking. Confirmation always uses this simpler form.
+
+### Search with fewer trials
+
+Use `next` in place of a hand-written trial list:
+
+1. Freeze several arms and call `next` with their names.
+2. Send its `trials` to `parallel` with a new `batch`. Repeat until `trials` is empty.
+3. Call `compare` with a `ready` entry, strongest first, and a new `decision`.
+4. `select`, `confirm`, then `promote`. If confirmation fails, `reopen` and call
+   `next` without that arm.
+5. Read `history` before writing the next hypothesis.
+
+`next` starts with a small share of the assignments and grows it. After each step
+it keeps the leading half of the arms and drops any arm that failed a required
+gate or whose interval already excludes `min_gain`. At each look it applies the
+same rule as `compare`. It returns the leader when that is already eligible, asks
+for guardrail retests when one is suspected, and drops an arm that fails them.
+Dropping an arm for being behind proves nothing about it. If the leader fails,
+call `next` again without it.
+
+`history` lists each attempt with its hypothesis, gain, failed gates, best and
+worst selection cases, and holdout verdict. It never shows holdout cases or scores.
+
+Set `per_round` in `confirmation` to climb more than once under one contract:
+`{"cases": [...], "repetitions": 2, "per_round": 4}`. Each finalist gets the next
+four unexposed cases, fixed at `select`. The whole pool stays barred from
+selection. When too few remain, `revise` with fresh cases.
 
 After comparing the same two Git commits before and after an evaluator revision,
 capture the controller's four-cell evidence:
@@ -353,7 +416,8 @@ edits until the comparison finishes. Each confirmation assignment can run once.
 If confirmation fails, use `feedback` and `revise` with fresh confirmation
 cases and the same remaining ledger budget. Previously exposed confirmation
 cases are not reusable for that purpose. After a confirmed champion advances,
-a further round also needs fresh confirmation cases in a revised configuration.
+a further round also needs fresh confirmation cases, from a `per_round` reserve
+or a revised configuration.
 Case history compares identifiers and exact input digests, but cannot detect
 semantic duplicates. The local setup does not hide its files from a host user
 or agent.

@@ -157,5 +157,12 @@ performance gain is claimed from creating this skill.
 The ledger can enforce one claim for each frozen selection assignment when
 the controller supplies the candidate tree, case and repetition identity.
 Nondeterministic comparisons require repeated baseline observations for every
-case and a positive declared noise floor. Regrading binds submitted source and
+case and a positive declared noise floor. A gain must clear its pooled repeat
+noise and its case-level interval. The controller's `next` action drops weak
+arms early, `history` summarizes attempts for the next hypothesis, and a
+`per_round` holdout reserve supports several confirmed promotions. It stops at preregistered looks
+once a gain is clear and settles a suspected guardrail loss on fresh trials.
+Synthetic known-truth benchmarks measure the
+[search](../evals/results/2026-12-31-hill-climb-search.md) and the
+[early looks and retests](../evals/results/2026-12-31-hill-climb-looks.md). Regrading binds submitted source and
 case bytes separately from grading receipts, which may legitimately change.

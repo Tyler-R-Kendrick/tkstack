@@ -486,7 +486,7 @@
       "inputs": {
         ".claude-plugin/marketplace.json": {
           "mode": "100644",
-          "oid": "c32fc179ff6a71b0673257152df82cea9d1c6095"
+          "oid": "fbabcc61820a70e71a78a86d2a3e7f63ef64382e"
         },
         ".claude-plugin/plugin.json": {
           "mode": "100644",
@@ -541,8 +541,8 @@
           "oid": "d63e1a64ee868bfb1c7c3baf07968700de2ed122"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
+      "no_doc_impact": true,
+      "reason": "Only the hill-climb version changed in the marketplace; mapped docs state no skill versions"
     },
     "documentation": {
       "docs": {
@@ -558,11 +558,11 @@
       "inputs": {
         ".constrain/config.json": {
           "mode": "100644",
-          "oid": "71124b267225577a22a89baca052d87ac126b1e9"
+          "oid": "c7d711c39463fd81424f52c5ac6e1d420017012e"
         },
         ".constrain/reviews.json": {
           "mode": "100644",
-          "oid": "402d3883f8fd91978bdfa1066804e4520a8f0902"
+          "oid": "2735e82aca03fa58e085245b3887b9035ce888e4"
         },
         ".githooks/pre-commit": {
           "mode": "100755",
@@ -623,7 +623,7 @@
         },
         "tests/test_experiment_evaluate.py": {
           "mode": "100644",
-          "oid": "8be4cc6f75d17be85905661466c17e74a69dc0e5"
+          "oid": "8251b8a5a7636c3c498cc02899e36f38a57f423d"
         },
         "tests/test_experiment_factory.py": {
           "mode": "100644",
@@ -635,7 +635,7 @@
         },
         "tests/test_experiment_git.py": {
           "mode": "100644",
-          "oid": "0361e86f6a12bf69e67349d3b89a30d2d29f9733"
+          "oid": "16e263d7f9890d1d9925c7338d4a5c5cbc20d577"
         },
         "tests/test_experiment_handoff.py": {
           "mode": "100644",
@@ -643,7 +643,7 @@
         },
         "tests/test_experiment_integration.py": {
           "mode": "100644",
-          "oid": "783e904f9403d4e1505c78a50cefbfe7f573e1b2"
+          "oid": "624e6379222ae6d5e874fe78702def013dfe9d86"
         },
         "tests/test_experiment_integrity.py": {
           "mode": "100644",
@@ -791,7 +791,7 @@
         }
       },
       "no_doc_impact": true,
-      "reason": "Checked the duplicate-path and Cosmic Ray fixtures against an unlisted duplicate and an outdated engine version. Both faults failed and the restored checks passed. The documentation review process is unchanged."
+      "reason": "No contract change in this area"
     },
     "execution": {
       "docs": {
@@ -926,7 +926,7 @@
         },
         "docs/hill-climb.md": {
           "mode": "100644",
-          "oid": "7de6561f513e672b41393656327a4fe4eab6c386"
+          "oid": "ea3f82e19b6f14d2a0b60a07df72b99224150566"
         },
         "docs/integrations.md": {
           "mode": "100644",
@@ -1013,6 +1013,10 @@
         "evals/headroom/tasks.json": {
           "mode": "100644",
           "oid": "312a4290bbda874283b040c7df3e1a1e52af10e9"
+        },
+        "evals/hill-climb/search_benchmark.py": {
+          "mode": "100644",
+          "oid": "de5692e3781aed8401a24e81bcc0647f7f2163e2"
         },
         "evals/hill-climb/tasks.json": {
           "mode": "100644",
@@ -1105,6 +1109,22 @@
         "evals/results/2026-11-18-mutation-test-value.md": {
           "mode": "100644",
           "oid": "3efc05db6cfccb15ad6725dddfcc8f1e244d46cc"
+        },
+        "evals/results/2026-12-31-hill-climb-looks.json": {
+          "mode": "100644",
+          "oid": "16e067b1eaa0970ebaeab840c7d2c9d0296c0d74"
+        },
+        "evals/results/2026-12-31-hill-climb-looks.md": {
+          "mode": "100644",
+          "oid": "1d831d231dd8a6bb60505089cea0cba22c4412c8"
+        },
+        "evals/results/2026-12-31-hill-climb-search.json": {
+          "mode": "100644",
+          "oid": "c410ca89875d8fdb54ac2685a59a2b2259046388"
+        },
+        "evals/results/2026-12-31-hill-climb-search.md": {
+          "mode": "100644",
+          "oid": "f2c48cb3b5668bb95cd603d5bfea3f0de074956d"
         },
         "evals/reusify/tasks.json": {
           "mode": "100644",
@@ -1372,7 +1392,7 @@
         },
         "skills/hill-climb/SKILL.md": {
           "mode": "100644",
-          "oid": "6c9aeac6c733d25193dff85dd3b9385d555297ad"
+          "oid": "111cdad75b78730cd28ce473fe2798ff424a93de"
         },
         "skills/hill-climb/commands/help.md": {
           "mode": "100644",
@@ -1460,7 +1480,7 @@
         },
         "skills/hill-climb/references/git-experiments.md": {
           "mode": "100644",
-          "oid": "0f9acfb11f02b4ef44a2a5ac5920a00e0cddbb1f"
+          "oid": "d0ecc4b3af328f1741e1b229d856443e3a368380"
         },
         "skills/hill-climb/references/git-handoff.md": {
           "mode": "100644",
@@ -1492,7 +1512,7 @@
         },
         "skills/hill-climb/scripts/experiment.py": {
           "mode": "100644",
-          "oid": "54d5c31c352934ad9d06b1f30901ef4e121e3da2"
+          "oid": "163930787ea17bf242fa778af5e5c4048fe9cfdb"
         },
         "skills/hill-climb/scripts/experiment_agent_arm.py": {
           "mode": "100644",
@@ -1500,7 +1520,7 @@
         },
         "skills/hill-climb/scripts/experiment_evaluate.py": {
           "mode": "100644",
-          "oid": "5d14bc571112fec8b6f9ed1938c31cecdec1377b"
+          "oid": "6a41f61337aa44433279b46c83de407f89101de5"
         },
         "skills/hill-climb/scripts/experiment_gepa.py": {
           "mode": "100644",
@@ -1512,7 +1532,7 @@
         },
         "skills/hill-climb/scripts/experiment_handoff.py": {
           "mode": "100644",
-          "oid": "fafac54e09649fc50865ce213a5daabfbc5e608d"
+          "oid": "fcc6ea11dd2a96bbf26c95fc9a53a6bba45dc775"
         },
         "skills/hill-climb/scripts/experiment_ledger.py": {
           "mode": "100644",
@@ -1524,7 +1544,7 @@
         },
         "skills/hill-climb/scripts/experiment_parallel.py": {
           "mode": "100644",
-          "oid": "d545808be5bf16dddd307060d8045199424b980c"
+          "oid": "b4d04de8911b8e5fcbe38c6207ac1d3785ad0243"
         },
         "skills/hill-climb/scripts/experiment_proposer.py": {
           "mode": "100644",
@@ -1538,9 +1558,13 @@
           "mode": "100644",
           "oid": "446a3968323252169ec1af54aead63c05823ba3d"
         },
+        "skills/hill-climb/scripts/experiment_search.py": {
+          "mode": "100644",
+          "oid": "316135e8d2a3e643b0eeec896a6b833f3bad9d28"
+        },
         "skills/hill-climb/scripts/hill_climb.py": {
           "mode": "100644",
-          "oid": "1617a44e554774db6fa529990da1a7ca46c79d4f"
+          "oid": "93a72c43ef5b03f2e5c79fff7236d7e2215b4efb"
         },
         "skills/hill-climb/scripts/json_contract.py": {
           "mode": "100644",
@@ -1548,7 +1572,7 @@
         },
         "skills/hill-climb/scripts/lock-runtime.json": {
           "mode": "100644",
-          "oid": "ce7df570fa53a30d7638e410a58ea18fee63c026"
+          "oid": "3210b18dbf65ddc6beb85547d44d96fa50b7b238"
         },
         "skills/hill-climb/scripts/normalization.json": {
           "mode": "100644",
@@ -1576,7 +1600,7 @@
         },
         "skills/hill-climb/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "3824cefc703ba915c7ae79f9a8db8800c034b54a"
+          "oid": "43eb085d9e8fdb36f2beeddbc966cda660342d8a"
         },
         "skills/hill-climb/templates/plan.json": {
           "mode": "100644",
@@ -1876,7 +1900,7 @@
         },
         "skills/learn/skills/evalify/requirements/package-lock.json": {
           "mode": "100644",
-          "oid": "718ea13f290ddc994015901f66dca661121453cc"
+          "oid": "bb03861cf335d482475f46bb9c0f79f573f52d83"
         },
         "skills/learn/skills/evalify/requirements/package.json": {
           "mode": "100644",
@@ -1924,7 +1948,7 @@
         },
         "skills/learn/skills/evalify/scripts/workflow.lock.json": {
           "mode": "100644",
-          "oid": "70f9e07af7ab9183d0c6a69a08e907426b6549f3"
+          "oid": "7b3c79a3576ec5eeaaf17d3635b390556b6bac80"
         },
         "skills/learn/skills/flowify/LICENSE": {
           "mode": "100644",
@@ -3203,8 +3227,8 @@
           "oid": "c1ec69aa34c287481ff0dc6e740526509a1ac78d"
         }
       },
-      "no_doc_impact": false,
-      "reason": "Verified Graphify 0.9.137 and its 32 pinned files against the new revision, the reduced Emil catalog and routing, and the updated Copier and Cosmic Ray examples."
+      "no_doc_impact": true,
+      "reason": "Reviewed Evalify\u2019s minimatch 11.0.31 and nonrecursive-glob-match 1.1.14 transitive dependency update and rebuilt its workflow. Commands, setup and evaluation procedures are unchanged."
     }
   },
   "object_format": "sha1",
