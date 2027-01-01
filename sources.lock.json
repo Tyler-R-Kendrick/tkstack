@@ -3549,7 +3549,7 @@
     },
     "impeccable": {
       "repository": "https://github.com/pbakaus/impeccable",
-      "revision": "af94057be30c3c1363977fe945dbef530aad1c37",
+      "revision": "e61499416c2ba80859b505233b423997b538ab8e",
       "path": ".",
       "version": "4.13.22",
       "license": "Apache-2.0",
@@ -5397,7 +5397,7 @@
     },
     "headroom": {
       "repository": "https://github.com/headroomlabs-ai/headroom",
-      "revision": "c47e3d7e634ff12cfefda50259e5e0c7210de679",
+      "revision": "2d0fb057b7fdd7367197bf9ee972603c181d06a9",
       "path": ".",
       "version": "0.47.0",
       "license": "Apache-2.0",
