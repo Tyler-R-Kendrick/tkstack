@@ -141,12 +141,12 @@ jobs:
               ""
             # uv may include the full generated locks. Keep review notices first.
             python3 - "$RUNNER_TEMP/lock-notes.txt" <<'PYNOTES'
-          import sys
+          import re, sys
           from pathlib import Path
 
-          lines = Path(sys.argv[1]).read_text().splitlines()
-          lines.sort(key=lambda line: not line.startswith("REVIEW "))
-          notes = "\n".join(lines)
+          notes = Path(sys.argv[1]).read_text()
+          blocks = re.split(r"(?m)(?=^(?:REVIEW|advanced|copied|recompiled) )", notes)
+          notes = "".join(sorted(blocks, key=lambda block: not block.startswith("REVIEW ")))
           print(notes[:12000])
           if len(notes) > 12000:
               print("\nNotes truncated. See the PR diff for the complete lock changes.")
