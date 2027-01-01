@@ -88,7 +88,7 @@ choices, conditional references, and retained native specialists.
 
 The official Graphify Labs skill uses matching native Codex/Claude variants and
 its generic Agent Skills variant for Cursor. The pinned snapshot is graphifyy
-0.9.137, with the same eight reference sidecars and unchanged `graphify-mcp`
+0.9.139, with the same eight reference sidecars and unchanged `graphify-mcp`
 entry. This repository does not commit a PyPI lock for the host `graphifyy`
 package. MCP, hooks, state conventions, and native validation are described in
 [Graphify setup](graphify.md).
